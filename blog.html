@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog — Kabarnit Pro-Tech</title>
-  <meta name="description" content="Insights from the field — news and analysis from Kabarnit Pro-Tech.">
+  <script>
+    (function () {
+      var lang = localStorage.getItem('kabarnit-lang') || 'en';
+      document.documentElement.lang = lang === 'he' ? 'he' : 'en';
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    })();
+  </script>
+  <title data-i18n="blog.meta.title">Blog — Kabarnit Pro-Tech</title>
+  <meta name="description" content="Insights from the field — news and analysis from Kabarnit Pro-Tech." data-i18n-content="blog.meta.description">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,22 +25,23 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/blog.css">
+  <link rel="stylesheet" href="css/rtl.css">
 </head>
 <body>
 
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
 
   <!-- ============ Floating Pill Navbar ============ -->
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
-      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home">
+      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home" data-i18n-aria-label="nav.logoAria">
         <img src="images/logo.svg" alt="Kabarnit Pro-Tech" onerror="this.outerHTML='<span class=&quot;navbar__logo-fallback&quot;>KABARNIT</span>'">
       </a>
       <nav class="navbar__nav" aria-label="Primary">
         <ul class="navbar__links">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
         <li class="has-dropdown">
-          <a href="index.html#systems" aria-haspopup="true">Systems
+          <a href="index.html#systems" aria-haspopup="true"><span data-i18n="nav.systems">Systems</span>
             <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
           <div class="navbar__dropdown">
@@ -41,44 +49,62 @@
               <img class="navbar__dropdown-thumb" src="images/desert-bird/desert-bird-main.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
               <span>
                 <span class="navbar__dropdown-name">Desert Bird</span>
-                <span class="navbar__dropdown-desc">Mobile surveillance station</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.desertBirdDesc">Mobile surveillance station</span>
               </span>
             </a>
             <a href="orion.html">
               <span class="navbar__dropdown-thumb navbar__dropdown-thumb--placeholder">ORION</span>
               <span>
                 <span class="navbar__dropdown-name">ORION</span>
-                <span class="navbar__dropdown-desc">Drone simulation platform</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.orionDesc">Drone simulation platform</span>
               </span>
             </a>
           </div>
         </li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html" aria-current="page">Blog</a></li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" aria-current="page" data-i18n="nav.blog">Blog</a></li>
       </ul>
       </nav>
       <div class="navbar__actions">
-        <a href="contact.html" class="btn btn--primary navbar__cta">Contact</a>
-        <a href="careers.html" class="navbar__careers">Careers</a>
+        <a href="contact.html" class="btn btn--primary navbar__cta" data-i18n="nav.contact">Contact</a>
+        <a href="careers.html" class="navbar__careers" data-i18n="nav.careers">Careers</a>
+        <div class="navbar__lang">
+          <button class="navbar__lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Change language" data-i18n-aria-label="nav.changeLanguage">
+            <svg class="navbar__lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+            <span data-lang-current>EN</span>
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="navbar__lang-dropdown">
+            <button class="navbar__lang-option" data-lang-option="en" type="button">English</button>
+            <button class="navbar__lang-option" data-lang-option="he" type="button">עברית</button>
+          </div>
+        </div>
       </div>
-      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false" data-i18n-aria-label="nav.toggleMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
     <nav class="navbar__mobile" id="navMobile" aria-label="Mobile">
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
         <li class="navbar__mobile-group">
-          <span class="navbar__mobile-label">Systems</span>
+          <span class="navbar__mobile-label" data-i18n="nav.systems">Systems</span>
           <ul class="navbar__mobile-sublist">
             <li><a href="desert-bird.html" class="navbar__mobile-sub">Desert Bird</a></li>
             <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
           </ul>
         </li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html" aria-current="page">Blog</a></li>
-        <li><a href="careers.html">Careers</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" aria-current="page" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label" data-i18n="nav.language">Language</span>
+          <div class="navbar__mobile-lang">
+            <button class="navbar__mobile-lang-option" data-lang-option="en" type="button">English</button>
+            <button class="navbar__mobile-lang-option" data-lang-option="he" type="button">עברית</button>
+          </div>
+        </li>
       </ul>
     </nav>
   </header>
@@ -88,9 +114,9 @@
     <!-- ============ Page Header — White ============ -->
     <section class="page-header">
       <div class="container">
-        <span class="eyebrow fade-up">Insights</span>
-        <h1 class="fade-up">From the Field.</h1>
-        <p class="page-header__sub fade-up">News, analysis, and lessons learned from operations and engineering. [PLACEHOLDER — client to fill in]</p>
+        <span class="eyebrow fade-up" data-i18n="home.blog.eyebrow">Insights</span>
+        <h1 class="fade-up" data-i18n="home.blog.title">From the Field.</h1>
+        <p class="page-header__sub fade-up" data-i18n="blog.header.sub">News, analysis, and lessons learned from operations and engineering. [PLACEHOLDER — client to fill in]</p>
       </div>
     </section>
 
@@ -104,12 +130,12 @@
               <img src="images/blog/post-1-dfr.webp" alt="Aerial drone view at dusk" loading="lazy">
             </div>
             <div class="blog-post__body">
-              <span class="tag">Field Notes</span>
-              <h3>[PLACEHOLDER — Post title one]</h3>
-              <p class="blog-post__excerpt">[PLACEHOLDER — client to fill in. Two-line excerpt of the post content.]</p>
+              <span class="tag" data-i18n="home.blog.tag1">Field Notes</span>
+              <h3 data-i18n="home.blog.post1Title">[PLACEHOLDER — Post title one]</h3>
+              <p class="blog-post__excerpt" data-i18n="blog.post.excerpt">[PLACEHOLDER — client to fill in. Two-line excerpt of the post content.]</p>
               <div class="blog-post__meta">
-                <span>June 2026</span>
-                <span class="text-link">Read &rarr;</span>
+                <span data-i18n="home.blog.date1">June 2026</span>
+                <span class="text-link" data-i18n="home.blog.read">Read &rarr;</span>
               </div>
             </div>
           </a>
@@ -119,24 +145,24 @@
               <img src="images/blog/post-2-night-ops.webp" alt="Drone silhouette against a dark sky" loading="lazy">
             </div>
             <div class="blog-post__body">
-              <span class="tag">Technology</span>
-              <h3>[PLACEHOLDER — Post title two]</h3>
-              <p class="blog-post__excerpt">[PLACEHOLDER — client to fill in. Two-line excerpt of the post content.]</p>
+              <span class="tag" data-i18n="home.blog.tag2">Technology</span>
+              <h3 data-i18n="home.blog.post2Title">[PLACEHOLDER — Post title two]</h3>
+              <p class="blog-post__excerpt" data-i18n="blog.post.excerpt">[PLACEHOLDER — client to fill in. Two-line excerpt of the post content.]</p>
               <div class="blog-post__meta">
-                <span>May 2026</span>
-                <span class="text-link">Read &rarr;</span>
+                <span data-i18n="home.blog.date2">May 2026</span>
+                <span class="text-link" data-i18n="home.blog.read">Read &rarr;</span>
               </div>
             </div>
           </a>
 
           <div class="card blog-post blog-post--soon">
             <div class="blog-post__image">
-              <div class="img-placeholder blog-post__image-fallback">More coming soon</div>
+              <div class="img-placeholder blog-post__image-fallback" data-i18n="home.blog.moreComingSoon">More coming soon</div>
             </div>
             <div class="blog-post__body">
-              <span class="tag tag--teal">Coming Soon</span>
-              <h3>New insights are on the way</h3>
-              <p class="blog-post__excerpt">We are preparing more stories from the field. Check back soon.</p>
+              <span class="tag tag--teal" data-i18n="home.blog.comingSoonTag">Coming Soon</span>
+              <h3 data-i18n="home.blog.comingSoonTitle">New insights are on the way</h3>
+              <p class="blog-post__excerpt" data-i18n="blog.post.soonExcerpt">We are preparing more stories from the field. Check back soon.</p>
             </div>
           </div>
 
@@ -147,11 +173,11 @@
     <!-- ============ Subscribe CTA — Dark ============ -->
     <section class="blog-cta">
       <div class="container text-center reveal">
-        <h2>Stay in the Loop.</h2>
-        <p class="blog-cta__sub">Follow us on LinkedIn or get in touch to hear about new releases and field reports.</p>
+        <h2 data-i18n="blog.cta.title">Stay in the Loop.</h2>
+        <p class="blog-cta__sub" data-i18n="blog.cta.sub">Follow us on LinkedIn or get in touch to hear about new releases and field reports.</p>
         <div class="blog-cta__buttons">
-          <a href="#" class="btn btn--white">Follow on LinkedIn</a>
-          <a href="contact.html" class="btn btn--primary">Contact Us</a>
+          <a href="#" class="btn btn--white" data-i18n="blog.cta.linkedin">Follow on LinkedIn</a>
+          <a href="contact.html" class="btn btn--primary" data-i18n="blog.cta.contact">Contact Us</a>
         </div>
       </div>
     </section>
@@ -163,26 +189,26 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <span class="footer__logo-fallback">KABARNIT</span>
-        <p class="footer__tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
+        <p class="footer__tagline" data-i18n="footer.tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
       </div>
       <div>
-        <h4 class="footer__heading">Products</h4>
+        <h4 class="footer__heading" data-i18n="footer.products">Products</h4>
         <ul class="footer__links">
           <li><a href="desert-bird.html">Desert Bird</a></li>
           <li><a href="orion.html">ORION</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer__heading">Company</h4>
+        <h4 class="footer__heading" data-i18n="footer.company">Company</h4>
         <ul class="footer__links">
-          <li><a href="about.html">About</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer__heading">Contact</h4>
+        <h4 class="footer__heading" data-i18n="footer.contactHeading">Contact</h4>
         <p class="footer__contact"><a href="mailto:sales@kabarnitltd.com">sales@kabarnitltd.com</a></p>
         <div class="footer__social">
           <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
@@ -196,13 +222,15 @@
     </div>
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
-        <span>&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
-        <a href="#">Privacy Policy</a>
+        <span data-i18n="footer.copyright">&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
+        <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
       </div>
     </div>
   </footer>
 
   <script src="js/navbar.js"></script>
   <script src="js/scroll-reveal.js"></script>
+  <script src="js/i18n/he.js"></script>
+  <script src="js/i18n.js"></script>
 </body>
 </html>

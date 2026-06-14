@@ -215,6 +215,88 @@
   transform: translateY(-1px);
 }
 
+/* ---- Language switcher ---- */
+
+.navbar__lang {
+  position: relative;
+}
+
+.navbar__lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--grey-900);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  transition: color 0.2s ease;
+}
+
+.navbar__lang-toggle:hover {
+  color: #000;
+}
+
+.navbar__lang-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.navbar__lang:hover .navbar__lang-dropdown,
+.navbar__lang:focus-within .navbar__lang-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.navbar__lang:hover .navbar__lang-toggle .navbar__chevron {
+  transform: rotate(180deg);
+}
+
+.navbar__lang-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 140px;
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+  padding: var(--space-1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.navbar__lang-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey-700);
+  background: none;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar__lang-option:hover {
+  background: var(--grey-100);
+  color: var(--grey-900);
+}
+
+.navbar__lang-option.active {
+  color: var(--blue-600);
+  font-weight: 600;
+}
+
 /* ---- Hamburger ---- */
 
 .navbar__hamburger {
@@ -306,6 +388,31 @@
 .navbar__mobile-sub {
   font-size: 15px;
   color: var(--grey-700);
+}
+
+.navbar__mobile-lang {
+  display: flex;
+  gap: var(--space-2);
+  padding-top: 6px;
+}
+
+.navbar__mobile-lang-option {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--grey-700);
+  background: var(--grey-100);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar__mobile-lang-option.active {
+  background: var(--grey-900);
+  color: var(--white);
 }
 
 /* ---- Mobile (< 900px): always solid for legibility ---- */

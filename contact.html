@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Kabarnit Pro-Tech</title>
-  <meta name="description" content="Request a demo, ask about our systems, or start a conversation with Kabarnit Pro-Tech.">
+  <script>
+    (function () {
+      var lang = localStorage.getItem('kabarnit-lang') || 'en';
+      document.documentElement.lang = lang === 'he' ? 'he' : 'en';
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    })();
+  </script>
+  <title data-i18n="contact.meta.title">Contact — Kabarnit Pro-Tech</title>
+  <meta name="description" content="Request a demo, ask about our systems, or start a conversation with Kabarnit Pro-Tech." data-i18n-content="contact.meta.description">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,22 +25,23 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/rtl.css">
 </head>
 <body>
 
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
 
   <!-- ============ Floating Pill Navbar ============ -->
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
-      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home">
+      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home" data-i18n-aria-label="nav.logoAria">
         <img src="images/logo.svg" alt="Kabarnit Pro-Tech" onerror="this.outerHTML='<span class=&quot;navbar__logo-fallback&quot;>KABARNIT</span>'">
       </a>
       <nav class="navbar__nav" aria-label="Primary">
         <ul class="navbar__links">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
         <li class="has-dropdown">
-          <a href="index.html#systems" aria-haspopup="true">Systems
+          <a href="index.html#systems" aria-haspopup="true"><span data-i18n="nav.systems">Systems</span>
             <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
           <div class="navbar__dropdown">
@@ -41,44 +49,62 @@
               <img class="navbar__dropdown-thumb" src="images/desert-bird/desert-bird-main.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
               <span>
                 <span class="navbar__dropdown-name">Desert Bird</span>
-                <span class="navbar__dropdown-desc">Mobile surveillance station</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.desertBirdDesc">Mobile surveillance station</span>
               </span>
             </a>
             <a href="orion.html">
               <span class="navbar__dropdown-thumb navbar__dropdown-thumb--placeholder">ORION</span>
               <span>
                 <span class="navbar__dropdown-name">ORION</span>
-                <span class="navbar__dropdown-desc">Drone simulation platform</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.orionDesc">Drone simulation platform</span>
               </span>
             </a>
           </div>
         </li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
       </ul>
       </nav>
       <div class="navbar__actions">
-        <a href="contact.html" class="btn btn--primary navbar__cta" aria-current="page">Contact</a>
-        <a href="careers.html" class="navbar__careers">Careers</a>
+        <a href="contact.html" class="btn btn--primary navbar__cta" aria-current="page" data-i18n="nav.contact">Contact</a>
+        <a href="careers.html" class="navbar__careers" data-i18n="nav.careers">Careers</a>
+        <div class="navbar__lang">
+          <button class="navbar__lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Change language" data-i18n-aria-label="nav.changeLanguage">
+            <svg class="navbar__lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+            <span data-lang-current>EN</span>
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="navbar__lang-dropdown">
+            <button class="navbar__lang-option" data-lang-option="en" type="button">English</button>
+            <button class="navbar__lang-option" data-lang-option="he" type="button">עברית</button>
+          </div>
+        </div>
       </div>
-      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false" data-i18n-aria-label="nav.toggleMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
     <nav class="navbar__mobile" id="navMobile" aria-label="Mobile">
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
         <li class="navbar__mobile-group">
-          <span class="navbar__mobile-label">Systems</span>
+          <span class="navbar__mobile-label" data-i18n="nav.systems">Systems</span>
           <ul class="navbar__mobile-sublist">
             <li><a href="desert-bird.html" class="navbar__mobile-sub">Desert Bird</a></li>
             <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
           </ul>
         </li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="careers.html">Careers</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+        <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a></li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label" data-i18n="nav.language">Language</span>
+          <div class="navbar__mobile-lang">
+            <button class="navbar__mobile-lang-option" data-lang-option="en" type="button">English</button>
+            <button class="navbar__mobile-lang-option" data-lang-option="he" type="button">עברית</button>
+          </div>
+        </li>
       </ul>
     </nav>
   </header>
@@ -87,8 +113,8 @@
     <section class="section contact">
       <div class="container">
         <div class="contact__header reveal">
-          <h1>Get in Touch.</h1>
-          <p class="contact__sub">Request a demo, ask about our systems, or start a conversation.</p>
+          <h1 data-i18n="contact.header.title">Get in Touch.</h1>
+          <p class="contact__sub" data-i18n="contact.header.sub">Request a demo, ask about our systems, or start a conversation.</p>
         </div>
 
         <div class="contact__grid">
@@ -96,44 +122,44 @@
           <form class="contact__form reveal" id="contactForm" novalidate>
             <div class="form-row">
               <div class="form-field">
-                <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+                <label for="fullName" data-i18n="contact.form.fullName">Full Name <span aria-hidden="true">*</span></label>
                 <input type="text" id="fullName" name="fullName" autocomplete="name" required>
                 <span class="form-error" id="fullNameError" role="alert"></span>
               </div>
               <div class="form-field">
-                <label for="company">Company <span aria-hidden="true">*</span></label>
+                <label for="company" data-i18n="contact.form.company">Company <span aria-hidden="true">*</span></label>
                 <input type="text" id="company" name="company" autocomplete="organization" required>
                 <span class="form-error" id="companyError" role="alert"></span>
               </div>
             </div>
             <div class="form-row">
               <div class="form-field">
-                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <label for="email" data-i18n="contact.form.email">Email <span aria-hidden="true">*</span></label>
                 <input type="email" id="email" name="email" autocomplete="email" required>
                 <span class="form-error" id="emailError" role="alert"></span>
               </div>
               <div class="form-field">
-                <label for="phone">Phone</label>
+                <label for="phone" data-i18n="contact.form.phone">Phone</label>
                 <input type="tel" id="phone" name="phone" autocomplete="tel">
                 <span class="form-error" id="phoneError" role="alert"></span>
               </div>
             </div>
             <div class="form-field">
-              <label for="subject">Subject</label>
+              <label for="subject" data-i18n="contact.form.subject">Subject</label>
               <select id="subject" name="subject">
-                <option value="Demo Request" selected>Demo Request</option>
-                <option value="General">General</option>
-                <option value="Partnership">Partnership</option>
-                <option value="Press">Press</option>
+                <option value="Demo Request" selected data-i18n="contact.form.subjectDemo">Demo Request</option>
+                <option value="General" data-i18n="contact.form.subjectGeneral">General</option>
+                <option value="Partnership" data-i18n="contact.form.subjectPartnership">Partnership</option>
+                <option value="Press" data-i18n="contact.form.subjectPress">Press</option>
               </select>
             </div>
             <div class="form-field">
-              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <label for="message" data-i18n="contact.form.message">Message <span aria-hidden="true">*</span></label>
               <textarea id="message" name="message" rows="6" required></textarea>
               <span class="form-error" id="messageError" role="alert"></span>
             </div>
-            <button type="submit" class="btn btn--primary contact__submit">Send Message</button>
-            <p class="contact__success" id="contactSuccess" role="status" hidden>
+            <button type="submit" class="btn btn--primary contact__submit" data-i18n="contact.form.submit">Send Message</button>
+            <p class="contact__success" id="contactSuccess" role="status" hidden data-i18n="contact.form.success">
               Thank you — your message is ready to send. We typically respond within 1 business day.
             </p>
           </form>
@@ -141,18 +167,18 @@
           <!-- ---- Info column ---- -->
           <aside class="contact__info reveal">
             <div class="contact__info-block">
-              <h3>Email</h3>
+              <h3 data-i18n="contact.info.emailHeading">Email</h3>
               <a href="mailto:sales@kabarnitltd.com" class="text-link">sales@kabarnitltd.com</a>
             </div>
             <div class="contact__info-block">
-              <h3>LinkedIn</h3>
-              <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" class="text-link" target="_blank" rel="noopener noreferrer">Kabarnit Pro-Tech on LinkedIn &rarr;</a>
+              <h3 data-i18n="contact.info.linkedinHeading">LinkedIn</h3>
+              <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" class="text-link" target="_blank" rel="noopener noreferrer" data-i18n="contact.info.linkedinLink">Kabarnit Pro-Tech on LinkedIn &rarr;</a>
             </div>
             <div class="contact__info-block">
-              <h3>Response Time</h3>
-              <p>We typically respond within 1 business day.</p>
+              <h3 data-i18n="contact.info.responseHeading">Response Time</h3>
+              <p data-i18n="contact.info.responseText">We typically respond within 1 business day.</p>
             </div>
-            <div class="img-placeholder contact__map">Map placeholder</div>
+            <div class="img-placeholder contact__map" data-i18n="contact.info.mapPlaceholder">Map placeholder</div>
           </aside>
         </div>
       </div>
@@ -164,26 +190,26 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <span class="footer__logo-fallback">KABARNIT</span>
-        <p class="footer__tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
+        <p class="footer__tagline" data-i18n="footer.tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
       </div>
       <div>
-        <h4 class="footer__heading">Products</h4>
+        <h4 class="footer__heading" data-i18n="footer.products">Products</h4>
         <ul class="footer__links">
           <li><a href="desert-bird.html">Desert Bird</a></li>
           <li><a href="orion.html">ORION</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer__heading">Company</h4>
+        <h4 class="footer__heading" data-i18n="footer.company">Company</h4>
         <ul class="footer__links">
-          <li><a href="about.html">About</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer__heading">Contact</h4>
+        <h4 class="footer__heading" data-i18n="footer.contactHeading">Contact</h4>
         <p class="footer__contact"><a href="mailto:sales@kabarnitltd.com">sales@kabarnitltd.com</a></p>
         <div class="footer__social">
           <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
@@ -197,8 +223,8 @@
     </div>
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
-        <span>&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
-        <a href="#">Privacy Policy</a>
+        <span data-i18n="footer.copyright">&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
+        <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
       </div>
     </div>
   </footer>
@@ -206,5 +232,7 @@
   <script src="js/navbar.js"></script>
   <script src="js/scroll-reveal.js"></script>
   <script src="js/contact.js"></script>
+  <script src="js/i18n/he.js"></script>
+  <script src="js/i18n.js"></script>
 </body>
 </html>

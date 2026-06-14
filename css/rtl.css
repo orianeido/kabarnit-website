@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Kabarnit Pro-Tech — RTL overrides (Hebrew)
+   Flexbox/grid direction already mirrors automatically with [dir="rtl"];
+   this file only fixes hard-coded left/right and text-align values.
+   ========================================================================== */
+
+/* ---- Skip link ---- */
+
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: var(--space-3);
+}
+
+/* ---- Underline accents (anchored to the leading edge) ---- */
+
+[dir="rtl"] .btn--ghost::after,
+[dir="rtl"] .text-link::after {
+  left: auto;
+  right: 0;
+}
+
+/* ---- Navbar: mobile "Systems" sublist accent border ---- */
+
+[dir="rtl"] .navbar__mobile-sublist {
+  margin-left: 0;
+  margin-right: 6px;
+  padding-left: 0;
+  padding-right: var(--space-3);
+  border-left: none;
+  border-right: 2px solid var(--grey-200);
+}
+
+/* ---- Navbar: language dropdown ---- */
+
+[dir="rtl"] .navbar__lang-dropdown {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .navbar__lang-option {
+  text-align: right;
+}
+
+/* ---- Partners marquee: scroll toward reading direction ---- */
+
+[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+/* ---- Home: systems card badge/arrow ---- */
+
+[dir="rtl"] .systems__badge {
+  left: auto;
+  right: var(--space-2);
+}
+
+[dir="rtl"] .systems__arrow {
+  right: auto;
+  left: var(--space-4);
+}
+
+[dir="rtl"] .systems__card:hover .systems__arrow {
+  transform: translateX(-4px);
+}
+
+/* ---- About: featured team member ---- */
+
+[dir="rtl"] .about-member--featured {
+  text-align: right;
+}
+
+/* ---- Desert Bird: bullet list markers ---- */
+
+[dir="rtl"] .db-screen__bullets li {
+  padding-left: 0;
+  padding-right: var(--space-3);
+}
+
+[dir="rtl"] .db-screen__bullets li::before {
+  left: auto;
+  right: 0;
+}
+
+/* ---- Desert Bird: FAQ question alignment ---- */
+
+[dir="rtl"] .faq-item__question {
+  text-align: right;
+}

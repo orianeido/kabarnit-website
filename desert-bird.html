@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Desert Bird — Mobile Surveillance Station | Kabarnit Pro-Tech</title>
-  <meta name="description" content="Desert Bird — rapid-deploy mobile surveillance and command station by Kabarnit Pro-Tech. Mobile command. Anywhere. Anytime.">
+  <script>
+    (function () {
+      var lang = localStorage.getItem('kabarnit-lang') || 'en';
+      document.documentElement.lang = lang === 'he' ? 'he' : 'en';
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    })();
+  </script>
+  <title data-i18n="desertBird.meta.title">Desert Bird — Mobile Surveillance Station | Kabarnit Pro-Tech</title>
+  <meta name="description" content="Desert Bird — rapid-deploy mobile surveillance and command station by Kabarnit Pro-Tech. Mobile command. Anywhere. Anytime." data-i18n-content="desertBird.meta.description">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,22 +28,23 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/desert-bird.css">
+  <link rel="stylesheet" href="css/rtl.css">
 </head>
 <body>
 
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
 
   <!-- ============ Floating Pill Navbar ============ -->
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
-      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home">
+      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home" data-i18n-aria-label="nav.logoAria">
         <img src="images/logo.svg" alt="Kabarnit Pro-Tech" onerror="this.outerHTML='<span class=&quot;navbar__logo-fallback&quot;>KABARNIT</span>'">
       </a>
       <nav class="navbar__nav" aria-label="Primary">
         <ul class="navbar__links">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
         <li class="has-dropdown">
-          <a href="index.html#systems" aria-haspopup="true">Systems
+          <a href="index.html#systems" aria-haspopup="true"><span data-i18n="nav.systems">Systems</span>
             <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
           <div class="navbar__dropdown">
@@ -44,44 +52,62 @@
               <img class="navbar__dropdown-thumb" src="images/desert-bird/desert-bird-main.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
               <span>
                 <span class="navbar__dropdown-name">Desert Bird</span>
-                <span class="navbar__dropdown-desc">Mobile surveillance station</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.desertBirdDesc">Mobile surveillance station</span>
               </span>
             </a>
             <a href="orion.html">
               <span class="navbar__dropdown-thumb navbar__dropdown-thumb--placeholder">ORION</span>
               <span>
                 <span class="navbar__dropdown-name">ORION</span>
-                <span class="navbar__dropdown-desc">Drone simulation platform</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.orionDesc">Drone simulation platform</span>
               </span>
             </a>
           </div>
         </li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
       </ul>
       </nav>
       <div class="navbar__actions">
-        <a href="contact.html" class="btn btn--primary navbar__cta">Contact</a>
-        <a href="careers.html" class="navbar__careers">Careers</a>
+        <a href="contact.html" class="btn btn--primary navbar__cta" data-i18n="nav.contact">Contact</a>
+        <a href="careers.html" class="navbar__careers" data-i18n="nav.careers">Careers</a>
+        <div class="navbar__lang">
+          <button class="navbar__lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Change language" data-i18n-aria-label="nav.changeLanguage">
+            <svg class="navbar__lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+            <span data-lang-current>EN</span>
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="navbar__lang-dropdown">
+            <button class="navbar__lang-option" data-lang-option="en" type="button">English</button>
+            <button class="navbar__lang-option" data-lang-option="he" type="button">עברית</button>
+          </div>
+        </div>
       </div>
-      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false" data-i18n-aria-label="nav.toggleMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
     <nav class="navbar__mobile" id="navMobile" aria-label="Mobile">
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
         <li class="navbar__mobile-group">
-          <span class="navbar__mobile-label">Systems</span>
+          <span class="navbar__mobile-label" data-i18n="nav.systems">Systems</span>
           <ul class="navbar__mobile-sublist">
             <li><a href="desert-bird.html" class="navbar__mobile-sub" aria-current="page">Desert Bird</a></li>
             <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
           </ul>
         </li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="careers.html">Careers</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label" data-i18n="nav.language">Language</span>
+          <div class="navbar__mobile-lang">
+            <button class="navbar__mobile-lang-option" data-lang-option="en" type="button">English</button>
+            <button class="navbar__mobile-lang-option" data-lang-option="he" type="button">עברית</button>
+          </div>
+        </li>
       </ul>
     </nav>
   </header>
@@ -93,12 +119,12 @@
       <div class="db-hero__bg" aria-hidden="true"></div>
       <div class="db-hero__overlay" aria-hidden="true"></div>
       <div class="container db-hero__content">
-        <span class="eyebrow eyebrow--teal fade-up">Mobile Surveillance Station</span>
+        <span class="eyebrow eyebrow--teal fade-up" data-i18n="desertBird.hero.eyebrow">Mobile Surveillance Station</span>
         <h1 class="display db-hero__title fade-up">Desert Bird</h1>
-        <p class="db-hero__sub fade-up">Mobile Command. Anywhere. Anytime.</p>
+        <p class="db-hero__sub fade-up" data-i18n="desertBird.hero.sub">Mobile Command. Anywhere. Anytime.</p>
         <div class="db-hero__ctas fade-up">
-          <a href="contact.html" class="btn btn--white">Contact Us</a>
-          <a href="#" class="btn btn--ghost btn--ghost-light">Watch Demo</a>
+          <a href="contact.html" class="btn btn--white" data-i18n="desertBird.hero.ctaContact">Contact Us</a>
+          <a href="#" class="btn btn--ghost btn--ghost-light" data-i18n="home.hero.ctaWatch">Watch Demo</a>
         </div>
       </div>
       <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -108,44 +134,44 @@
     <section class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">About the System</span>
-          <h2>What is Desert Bird?</h2>
+          <span class="eyebrow" data-i18n="desertBird.about.eyebrow">About the System</span>
+          <h2 data-i18n="desertBird.about.title">What is Desert Bird?</h2>
         </div>
         <div class="db-about__copy reveal">
-          <p>Desert Bird is a self-contained, rapid-deploy mobile surveillance and command station, built into a ruggedised transport case engineered to withstand dust, harsh terrain, and shock — enabling continuous operation in the most demanding field environments.</p>
-          <p>A single operator can establish a full operational position in around five minutes, from arrival at the site to live operational work. An internal backup battery provides up to two hours of continuous, fully independent operation without external power.</p>
-          <p>Desert Bird was developed from accumulated field experience, shaped by how operational teams actually work — not theoretical assumptions — resulting in a simple, intuitive interface, short training time, and high reliability under continuous use.</p>
+          <p data-i18n="desertBird.about.p1">Desert Bird is a self-contained, rapid-deploy mobile surveillance and command station, built into a ruggedised transport case engineered to withstand dust, harsh terrain, and shock — enabling continuous operation in the most demanding field environments.</p>
+          <p data-i18n="desertBird.about.p2">A single operator can establish a full operational position in around five minutes, from arrival at the site to live operational work. An internal backup battery provides up to two hours of continuous, fully independent operation without external power.</p>
+          <p data-i18n="desertBird.about.p3">Desert Bird was developed from accumulated field experience, shaped by how operational teams actually work — not theoretical assumptions — resulting in a simple, intuitive interface, short training time, and high reliability under continuous use.</p>
         </div>
         <ul class="db-about__benefits reveal-stagger" role="list">
           <li class="card db-about__benefit">
             <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="5" y1="10" x2="5" y2="14"/><line x1="9" y1="10" x2="9" y2="14"/></svg>
-            <strong>2-Hour Backup Battery</strong>
-            <span>Internal battery enables fully independent operation with no external power connection.</span>
+            <strong data-i18n="desertBird.about.benefit1Title">2-Hour Backup Battery</strong>
+            <span data-i18n="desertBird.about.benefit1Desc">Internal battery enables fully independent operation with no external power connection.</span>
           </li>
           <li class="card db-about__benefit">
             <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-            <strong>~5-Minute Deployment</strong>
-            <span>Full operational position established from arrival at the site to live operational work.</span>
+            <strong data-i18n="desertBird.about.benefit2Title">~5-Minute Deployment</strong>
+            <span data-i18n="desertBird.about.benefit2Desc">Full operational position established from arrival at the site to live operational work.</span>
           </li>
           <li class="card db-about__benefit">
             <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
-            <strong>3× 21" Displays, 1000 NITS</strong>
-            <span>Dynamic, task-based multi-screen layouts built for challenging terrain and lighting.</span>
+            <strong data-i18n="desertBird.about.benefit3Title">3× 21" Displays, 1000 NITS</strong>
+            <span data-i18n="desertBird.about.benefit3Desc">Dynamic, task-based multi-screen layouts built for challenging terrain and lighting.</span>
           </li>
           <li class="card db-about__benefit">
             <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
-            <strong>4TB Hot-Swap Storage</strong>
-            <span>Removable drive enables unlimited recording and rapid replacement during operations.</span>
+            <strong data-i18n="desertBird.about.benefit4Title">4TB Hot-Swap Storage</strong>
+            <span data-i18n="desertBird.about.benefit4Desc">Removable drive enables unlimited recording and rapid replacement during operations.</span>
           </li>
           <li class="card db-about__benefit">
             <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <strong>Parallel 4-Feed Recording</strong>
-            <span>Simultaneous original-quality recording with DVR-style scrub, freeze, and digital zoom.</span>
+            <strong data-i18n="desertBird.about.benefit5Title">Parallel 4-Feed Recording</strong>
+            <span data-i18n="desertBird.about.benefit5Desc">Simultaneous original-quality recording with DVR-style scrub, freeze, and digital zoom.</span>
           </li>
           <li class="card db-about__benefit">
             <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            <strong>Encrypted SRT Transmission</strong>
-            <span>Live point-to-point broadcast with a daily-rotating password for a single authorized viewer.</span>
+            <strong data-i18n="desertBird.about.benefit6Title">Encrypted SRT Transmission</strong>
+            <span data-i18n="desertBird.about.benefit6Desc">Live point-to-point broadcast with a daily-rotating password for a single authorized viewer.</span>
           </li>
         </ul>
       </div>
@@ -155,29 +181,29 @@
     <section class="section section--grey">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <span class="eyebrow">Software</span>
-          <h2>Purpose-Built Operational Software.</h2>
+          <span class="eyebrow" data-i18n="desertBird.features.eyebrow">Software</span>
+          <h2 data-i18n="desertBird.features.title">Purpose-Built Operational Software.</h2>
         </div>
         <div class="db-features__grid reveal-stagger">
           <div class="card db-feature">
             <svg class="db-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 3 2-2 4 4"/></svg>
-            <h3>Multi-Feed Live View</h3>
-            <p>Simultaneously control, manage, and observe multiple collection and observation devices from a single interface, with flexible, dynamically arranged split-screen layouts.</p>
+            <h3 data-i18n="desertBird.features.feature1Title">Multi-Feed Live View</h3>
+            <p data-i18n="desertBird.features.feature1Desc">Simultaneously control, manage, and observe multiple collection and observation devices from a single interface, with flexible, dynamically arranged split-screen layouts.</p>
           </div>
           <div class="card db-feature">
             <svg class="db-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <h3>Parallel Recording &amp; Investigation</h3>
-            <p>Record up to 4 feeds simultaneously in original quality, with real-time viewing, freeze-frame, DVR-style rewind, and retroactive investigation with digital zoom.</p>
+            <h3 data-i18n="desertBird.features.feature2Title">Parallel Recording &amp; Investigation</h3>
+            <p data-i18n="desertBird.features.feature2Desc">Record up to 4 feeds simultaneously in original quality, with real-time viewing, freeze-frame, DVR-style rewind, and retroactive investigation with digital zoom.</p>
           </div>
           <div class="card db-feature">
             <svg class="db-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-6-2V4l6 2 6-2 6 2v14l-6-2-6 2zM9 6v14M15 4v14"/></svg>
-            <h3>Synchronized Operations Log</h3>
-            <p>Real-time documentation of decisions and actions, directly linked to timestamped video, with daily CSV export of all event details for full operational reporting.</p>
+            <h3 data-i18n="desertBird.features.feature3Title">Synchronized Operations Log</h3>
+            <p data-i18n="desertBird.features.feature3Desc">Real-time documentation of decisions and actions, directly linked to timestamped video, with daily CSV export of all event details for full operational reporting.</p>
           </div>
           <div class="card db-feature">
             <svg class="db-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            <h3>Secure SRT Transmission</h3>
-            <p>Encrypted point-to-point live broadcast via SRT, with a daily-rotating password and full-quality viewing for one authorized viewer.</p>
+            <h3 data-i18n="desertBird.features.feature4Title">Secure SRT Transmission</h3>
+            <p data-i18n="desertBird.features.feature4Desc">Encrypted point-to-point live broadcast via SRT, with a daily-rotating password and full-quality viewing for one authorized viewer.</p>
           </div>
         </div>
       </div>
@@ -188,19 +214,19 @@
       <div class="container db-screen reveal">
         <div class="db-screen__media">
           <div class="db-screen__bezel">
-            <img class="db-screen__ui" src="images/desert-bird/screen-primary-command.webp" alt="Primary Command Display interface" loading="lazy">
+            <img class="db-screen__ui" src="images/desert-bird/screen-primary-command.webp" alt="Primary Command Display interface" loading="lazy" data-i18n-alt="desertBird.screens.screen1Alt">
           </div>
         </div>
         <div class="db-screen__text">
-          <h3>Primary Command Display</h3>
-          <p>[PLACEHOLDER — client to fill in. Paragraph one.]</p>
-          <p>[PLACEHOLDER — client to fill in. Paragraph two.]</p>
-          <p>[PLACEHOLDER — client to fill in. Paragraph three.]</p>
+          <h3 data-i18n="desertBird.screens.screen1Title">Primary Command Display</h3>
+          <p data-i18n="desertBird.screens.placeholderP1">[PLACEHOLDER — client to fill in. Paragraph one.]</p>
+          <p data-i18n="desertBird.screens.placeholderP2">[PLACEHOLDER — client to fill in. Paragraph two.]</p>
+          <p data-i18n="desertBird.screens.placeholderP3">[PLACEHOLDER — client to fill in. Paragraph three.]</p>
           <ul class="db-screen__bullets" role="list">
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
           </ul>
         </div>
       </div>
@@ -210,19 +236,19 @@
       <div class="container db-screen db-screen--flip reveal">
         <div class="db-screen__media">
           <div class="db-screen__bezel">
-            <img class="db-screen__ui" src="images/desert-bird/screen-intelligence-mapping.webp" alt="Intelligence and Mapping interface" loading="lazy">
+            <img class="db-screen__ui" src="images/desert-bird/screen-intelligence-mapping.webp" alt="Intelligence and Mapping interface" loading="lazy" data-i18n-alt="desertBird.screens.screen2Alt">
           </div>
         </div>
         <div class="db-screen__text">
-          <h3>Intelligence &amp; Mapping</h3>
-          <p>[PLACEHOLDER — client to fill in. Paragraph one.]</p>
-          <p>[PLACEHOLDER — client to fill in. Paragraph two.]</p>
-          <p>[PLACEHOLDER — client to fill in. Paragraph three.]</p>
+          <h3 data-i18n="desertBird.screens.screen2Title">Intelligence &amp; Mapping</h3>
+          <p data-i18n="desertBird.screens.placeholderP1">[PLACEHOLDER — client to fill in. Paragraph one.]</p>
+          <p data-i18n="desertBird.screens.placeholderP2">[PLACEHOLDER — client to fill in. Paragraph two.]</p>
+          <p data-i18n="desertBird.screens.placeholderP3">[PLACEHOLDER — client to fill in. Paragraph three.]</p>
           <ul class="db-screen__bullets" role="list">
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
           </ul>
         </div>
       </div>
@@ -232,19 +258,19 @@
       <div class="container db-screen reveal">
         <div class="db-screen__media">
           <div class="db-screen__bezel">
-            <img class="db-screen__ui" src="images/desert-bird/screen-systems-comms.webp" alt="Systems and Communications interface" loading="lazy">
+            <img class="db-screen__ui" src="images/desert-bird/screen-systems-comms.webp" alt="Systems and Communications interface" loading="lazy" data-i18n-alt="desertBird.screens.screen3Alt">
           </div>
         </div>
         <div class="db-screen__text">
-          <h3>Systems &amp; Communications</h3>
-          <p>[PLACEHOLDER — client to fill in. Paragraph one.]</p>
-          <p>[PLACEHOLDER — client to fill in. Paragraph two.]</p>
-          <p>[PLACEHOLDER — client to fill in. Paragraph three.]</p>
+          <h3 data-i18n="desertBird.screens.screen3Title">Systems &amp; Communications</h3>
+          <p data-i18n="desertBird.screens.placeholderP1">[PLACEHOLDER — client to fill in. Paragraph one.]</p>
+          <p data-i18n="desertBird.screens.placeholderP2">[PLACEHOLDER — client to fill in. Paragraph two.]</p>
+          <p data-i18n="desertBird.screens.placeholderP3">[PLACEHOLDER — client to fill in. Paragraph three.]</p>
           <ul class="db-screen__bullets" role="list">
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
-            <li>[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
           </ul>
         </div>
       </div>
@@ -254,24 +280,24 @@
     <section class="section section--grey">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Specifications</span>
-          <h2>Technical Details.</h2>
+          <span class="eyebrow" data-i18n="desertBird.specs.eyebrow">Specifications</span>
+          <h2 data-i18n="desertBird.specs.title">Technical Details.</h2>
         </div>
         <div class="db-specs reveal">
-          <div class="db-specs__row"><span class="db-specs__name">Form Factor</span><span class="spec-value">Ruggedised transport case — resistant to dust, harsh terrain, and shock</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Displays</span><span class="spec-value">3× built-in 21" displays, up to 1000 NITS, dynamic split-screen layouts</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Processor</span><span class="spec-value">[PLACEHOLDER — client to provide]</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Storage</span><span class="spec-value">Designated bay for 4TB removable external hard drive — hot-swappable</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Power</span><span class="spec-value">Internal backup battery — up to 2 hours of continuous operation without external power</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Connectivity</span><span class="spec-value">Built-in dedicated router, external antennas for field reception, encrypted SRT (point-to-point) live transmission with daily-rotating password</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Video Inputs</span><span class="spec-value">4× HDMI inputs for simultaneous drone/sensor feeds, with parallel recording in original quality</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Video Outputs</span><span class="spec-value">3× additional video outputs for external screens beyond the built-in displays</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">I/O &amp; Charging</span><span class="spec-value">Built-in keyboard &amp; mouse, 4× USB charging ports, 4× USB-C fast-charging ports, dedicated data connections</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Audio</span><span class="spec-value">Built-in microphone and speaker for environmental recording and playback</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Operations Log</span><span class="spec-value">Synchronized event &amp; video log with daily CSV export</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">OS</span><span class="spec-value">[PLACEHOLDER — client to provide]</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Weight</span><span class="spec-value">[PLACEHOLDER — client to provide]</span></div>
-          <div class="db-specs__row"><span class="db-specs__name">Temperature Range</span><span class="spec-value">[PLACEHOLDER — client to provide]</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row1Name">Form Factor</span><span class="spec-value" data-i18n="desertBird.specs.row1Value">Ruggedised transport case — resistant to dust, harsh terrain, and shock</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row2Name">Displays</span><span class="spec-value" data-i18n="desertBird.specs.row2Value">3× built-in 21" displays, up to 1000 NITS, dynamic split-screen layouts</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row3Name">Processor</span><span class="spec-value" data-i18n="desertBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row4Name">Storage</span><span class="spec-value" data-i18n="desertBird.specs.row4Value">Designated bay for 4TB removable external hard drive — hot-swappable</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row5Name">Power</span><span class="spec-value" data-i18n="desertBird.specs.row5Value">Internal backup battery — up to 2 hours of continuous operation without external power</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row6Name">Connectivity</span><span class="spec-value" data-i18n="desertBird.specs.row6Value">Built-in dedicated router, external antennas for field reception, encrypted SRT (point-to-point) live transmission with daily-rotating password</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row7Name">Video Inputs</span><span class="spec-value" data-i18n="desertBird.specs.row7Value">4× HDMI inputs for simultaneous drone/sensor feeds, with parallel recording in original quality</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row8Name">Video Outputs</span><span class="spec-value" data-i18n="desertBird.specs.row8Value">3× additional video outputs for external screens beyond the built-in displays</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row9Name">I/O &amp; Charging</span><span class="spec-value" data-i18n="desertBird.specs.row9Value">Built-in keyboard &amp; mouse, 4× USB charging ports, 4× USB-C fast-charging ports, dedicated data connections</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row10Name">Audio</span><span class="spec-value" data-i18n="desertBird.specs.row10Value">Built-in microphone and speaker for environmental recording and playback</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row11Name">Operations Log</span><span class="spec-value" data-i18n="desertBird.specs.row11Value">Synchronized event &amp; video log with daily CSV export</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row12Name">OS</span><span class="spec-value" data-i18n="desertBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row13Name">Weight</span><span class="spec-value" data-i18n="desertBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
+          <div class="db-specs__row"><span class="db-specs__name" data-i18n="desertBird.specs.row14Name">Temperature Range</span><span class="spec-value" data-i18n="desertBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
         </div>
       </div>
     </section>
@@ -280,27 +306,27 @@
     <section class="section">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <span class="eyebrow">Resources</span>
-          <h2>Downloads.</h2>
+          <span class="eyebrow" data-i18n="desertBird.downloads.eyebrow">Resources</span>
+          <h2 data-i18n="desertBird.downloads.title">Downloads.</h2>
         </div>
         <div class="db-downloads__grid reveal-stagger">
           <div class="card db-download">
             <svg class="db-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
-            <h3>Product Datasheet</h3>
+            <h3 data-i18n="desertBird.downloads.card1Title">Product Datasheet</h3>
             <span class="db-download__meta">PDF &middot; — MB</span>
-            <button class="btn btn--disabled" disabled>Coming Soon</button>
+            <button class="btn btn--disabled" disabled data-i18n="desertBird.downloads.comingSoon">Coming Soon</button>
           </div>
           <div class="card db-download">
             <svg class="db-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
-            <h3>Software Overview</h3>
+            <h3 data-i18n="desertBird.downloads.card2Title">Software Overview</h3>
             <span class="db-download__meta">PDF &middot; — MB</span>
-            <button class="btn btn--disabled" disabled>Coming Soon</button>
+            <button class="btn btn--disabled" disabled data-i18n="desertBird.downloads.comingSoon">Coming Soon</button>
           </div>
           <div class="card db-download">
             <svg class="db-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
-            <h3>Integration Guide</h3>
+            <h3 data-i18n="desertBird.downloads.card3Title">Integration Guide</h3>
             <span class="db-download__meta">PDF &middot; — MB</span>
-            <button class="btn btn--disabled" disabled>Coming Soon</button>
+            <button class="btn btn--disabled" disabled data-i18n="desertBird.downloads.comingSoon">Coming Soon</button>
           </div>
         </div>
       </div>
@@ -310,81 +336,81 @@
     <section class="section section--grey">
       <div class="container db-faq">
         <div class="section-header reveal">
-          <span class="eyebrow">FAQ</span>
-          <h2>Frequently Asked Questions.</h2>
+          <span class="eyebrow" data-i18n="desertBird.faq.eyebrow">FAQ</span>
+          <h2 data-i18n="desertBird.faq.title">Frequently Asked Questions.</h2>
         </div>
         <div class="faq reveal">
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">
-                [PLACEHOLDER — Question 1: How quickly can Desert Bird be deployed?]
+                <span data-i18n="desertBird.faq.q1">[PLACEHOLDER — Question 1: How quickly can Desert Bird be deployed?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><p>[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
-                [PLACEHOLDER — Question 2: What drones is the system compatible with?]
+                <span data-i18n="desertBird.faq.q2">[PLACEHOLDER — Question 2: What drones is the system compatible with?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><p>[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
-                [PLACEHOLDER — Question 3: How long does the system run on battery power?]
+                <span data-i18n="desertBird.faq.q3">[PLACEHOLDER — Question 3: How long does the system run on battery power?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><p>[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
-                [PLACEHOLDER — Question 4: What environmental conditions is it rated for?]
+                <span data-i18n="desertBird.faq.q4">[PLACEHOLDER — Question 4: What environmental conditions is it rated for?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4"><p>[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5">
-                [PLACEHOLDER — Question 5: Can the software integrate with existing C2 systems?]
+                <span data-i18n="desertBird.faq.q5">[PLACEHOLDER — Question 5: Can the software integrate with existing C2 systems?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5"><p>[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6">
-                [PLACEHOLDER — Question 6: What training is provided with the system?]
+                <span data-i18n="desertBird.faq.q6">[PLACEHOLDER — Question 6: What training is provided with the system?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6"><p>[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-7" aria-expanded="false" aria-controls="faq-answer-7">
-                [PLACEHOLDER — Question 7: Is the system export-controlled?]
+                <span data-i18n="desertBird.faq.q7">[PLACEHOLDER — Question 7: Is the system export-controlled?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7"><p>[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-8" aria-expanded="false" aria-controls="faq-answer-8">
-                [PLACEHOLDER — Question 8: How do I request a demonstration?]
+                <span data-i18n="desertBird.faq.q8">[PLACEHOLDER — Question 8: How do I request a demonstration?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8"><p>[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
         </div>
       </div>
@@ -394,48 +420,48 @@
     <section class="section section--dark db-usecases">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow eyebrow--teal">Use Cases</span>
-          <h2>Operational Applications.</h2>
+          <span class="eyebrow eyebrow--teal" data-i18n="desertBird.usecases.eyebrow">Use Cases</span>
+          <h2 data-i18n="desertBird.usecases.title">Operational Applications.</h2>
         </div>
         <div class="db-usecases__grid reveal-stagger">
           <div class="db-usecase">
             <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=60" alt="" loading="lazy" onerror="this.remove()">
             <div class="db-usecase__overlay"></div>
             <div class="db-usecase__body">
-              <h3>Border Security</h3>
-              <p>[PLACEHOLDER — one-line description]</p>
+              <h3 data-i18n="desertBird.usecases.case1Title">Border Security</h3>
+              <p data-i18n="desertBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
             </div>
           </div>
           <div class="db-usecase">
             <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=60" alt="" loading="lazy" onerror="this.remove()">
             <div class="db-usecase__overlay"></div>
             <div class="db-usecase__body">
-              <h3>Critical Infrastructure</h3>
-              <p>[PLACEHOLDER — one-line description]</p>
+              <h3 data-i18n="desertBird.usecases.case2Title">Critical Infrastructure</h3>
+              <p data-i18n="desertBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
             </div>
           </div>
           <div class="db-usecase">
             <img src="https://images.unsplash.com/photo-1487887235947-a955ef187fcc?auto=format&fit=crop&w=800&q=60" alt="" loading="lazy" onerror="this.remove()">
             <div class="db-usecase__overlay"></div>
             <div class="db-usecase__body">
-              <h3>Force Protection</h3>
-              <p>[PLACEHOLDER — one-line description]</p>
+              <h3 data-i18n="desertBird.usecases.case3Title">Force Protection</h3>
+              <p data-i18n="desertBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
             </div>
           </div>
           <div class="db-usecase">
             <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?auto=format&fit=crop&w=800&q=60" alt="" loading="lazy" onerror="this.remove()">
             <div class="db-usecase__overlay"></div>
             <div class="db-usecase__body">
-              <h3>Expeditionary Operations</h3>
-              <p>[PLACEHOLDER — one-line description]</p>
+              <h3 data-i18n="desertBird.usecases.case4Title">Expeditionary Operations</h3>
+              <p data-i18n="desertBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
             </div>
           </div>
         </div>
         <div class="db-cta reveal">
-          <h2>Ready to Deploy Desert Bird?</h2>
+          <h2 data-i18n="desertBird.cta.title">Ready to Deploy Desert Bird?</h2>
           <div class="db-cta__buttons">
-            <a href="contact.html" class="btn btn--primary">Request a Demo</a>
-            <a href="contact.html" class="btn btn--white">Contact Sales</a>
+            <a href="contact.html" class="btn btn--primary" data-i18n="desertBird.cta.requestDemo">Request a Demo</a>
+            <a href="contact.html" class="btn btn--white" data-i18n="desertBird.cta.contactSales">Contact Sales</a>
           </div>
         </div>
       </div>
@@ -448,26 +474,26 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <span class="footer__logo-fallback">KABARNIT</span>
-        <p class="footer__tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
+        <p class="footer__tagline" data-i18n="footer.tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
       </div>
       <div>
-        <h4 class="footer__heading">Products</h4>
+        <h4 class="footer__heading" data-i18n="footer.products">Products</h4>
         <ul class="footer__links">
           <li><a href="desert-bird.html">Desert Bird</a></li>
           <li><a href="orion.html">ORION</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer__heading">Company</h4>
+        <h4 class="footer__heading" data-i18n="footer.company">Company</h4>
         <ul class="footer__links">
-          <li><a href="about.html">About</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="footer__heading">Contact</h4>
+        <h4 class="footer__heading" data-i18n="footer.contactHeading">Contact</h4>
         <p class="footer__contact"><a href="mailto:sales@kabarnitltd.com">sales@kabarnitltd.com</a></p>
         <div class="footer__social">
           <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
@@ -481,8 +507,8 @@
     </div>
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
-        <span>&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
-        <a href="#">Privacy Policy</a>
+        <span data-i18n="footer.copyright">&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
+        <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
       </div>
     </div>
   </footer>
@@ -490,5 +516,7 @@
   <script src="js/navbar.js"></script>
   <script src="js/scroll-reveal.js"></script>
   <script src="js/faq.js"></script>
+  <script src="js/i18n/he.js"></script>
+  <script src="js/i18n.js"></script>
 </body>
 </html>
