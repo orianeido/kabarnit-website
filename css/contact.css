@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Kabarnit Pro-Tech — Contact Page (PRD Section 8)
+   ========================================================================== */
+
+.contact {
+  padding-top: calc(var(--section-pad) + 64px); /* clear the floating navbar */
+}
+
+.contact__header {
+  max-width: 720px;
+  margin-bottom: var(--space-8);
+}
+
+.contact__sub {
+  font-size: 19px;
+  color: var(--grey-500);
+  margin-top: var(--space-2);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+/* ---- Form ---- */
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.form-field {
+  margin-bottom: var(--space-3);
+}
+
+.form-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grey-900);
+  margin-bottom: var(--space-1);
+}
+
+.form-field label span {
+  color: var(--blue-600);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  background: var(--grey-100);
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--radius-input);
+  padding: 12px 16px;
+  font-size: 15px;
+  color: var(--grey-900);
+  transition: border-color var(--transition-hover), box-shadow var(--transition-hover);
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.25);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.form-field.invalid input,
+.form-field.invalid textarea {
+  border-color: #DC2626;
+}
+
+.form-error {
+  display: block;
+  min-height: 18px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #DC2626;
+}
+
+.contact__submit {
+  margin-top: var(--space-1);
+}
+
+.contact__success {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  border-radius: var(--radius-input);
+  color: #0F766E;
+  font-size: 15px;
+}
+
+/* ---- Info column ---- */
+
+.contact__info-block {
+  margin-bottom: var(--space-4);
+}
+
+.contact__info-block h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--grey-500);
+  margin-bottom: var(--space-1);
+}
+
+.contact__info-block p {
+  color: var(--grey-700);
+}
+
+.contact__map {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1024px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact__submit {
+    width: 100%;
+  }
+}

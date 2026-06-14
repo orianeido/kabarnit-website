@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Kabarnit Pro-Tech — Careers Page
+   ========================================================================== */
+
+.page-header {
+  padding: calc(var(--section-pad) + 64px) 0 var(--space-6);
+  background: var(--white);
+}
+
+.page-header__sub {
+  font-size: 19px;
+  color: var(--grey-500);
+  max-width: 640px;
+  margin-top: var(--space-2);
+}
+
+/* ---- Why Kabarnit (values grid) ---- */
+
+.careers-values__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+}
+
+.careers-value__icon {
+  width: 32px;
+  height: 32px;
+  color: var(--blue-600);
+  margin-bottom: var(--space-2);
+}
+
+.careers-value h3 {
+  font-size: 19px;
+  margin-bottom: var(--space-1);
+}
+
+.careers-value p {
+  font-size: 14px;
+  color: var(--grey-500);
+}
+
+/* ---- Open Positions ---- */
+
+.careers-positions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.careers-position {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.careers-position__main h3 {
+  font-size: 19px;
+  margin-bottom: var(--space-1);
+}
+
+.careers-position__tags {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.careers-position__main p {
+  font-size: 14px;
+  color: var(--grey-500);
+  max-width: 560px;
+}
+
+.careers-position__apply {
+  flex-shrink: 0;
+}
+
+/* ---- CTA Band — Dark ---- */
+
+.careers-cta {
+  background: var(--dark-navy);
+  padding: var(--space-10) 0;
+}
+
+.careers-cta h2 {
+  color: var(--white);
+  margin-bottom: var(--space-2);
+}
+
+.careers-cta__sub {
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: var(--space-4);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1024px) {
+  .careers-values__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .careers-values__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .careers-position {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

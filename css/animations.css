@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Kabarnit Pro-Tech — Animations (PRD Section 9)
+   ========================================================================== */
+
+/* ---- Scroll reveal — IntersectionObserver adds .visible ---- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--transition-reveal), transform var(--transition-reveal);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional stagger helpers for grids of revealed cards */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--transition-reveal), transform var(--transition-reveal);
+}
+
+.reveal-stagger.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+.reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+.reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.2s; }
+.reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.3s; }
+.reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.4s; }
+.reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.5s; }
+
+/* ---- Hero text entrance — staggered fade-up on page load ---- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+.fade-up:nth-child(1) { animation-delay: 0.1s; }
+.fade-up:nth-child(2) { animation-delay: 0.25s; }
+.fade-up:nth-child(3) { animation-delay: 0.4s; }
+.fade-up:nth-child(4) { animation-delay: 0.55s; }
+.fade-up:nth-child(5) { animation-delay: 0.7s; }
+
+/* ---- Scroll chevron bounce (hero) ---- */
+
+@keyframes chevron-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+.scroll-chevron {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  margin-left: -12px;
+  width: 24px;
+  height: 24px;
+  color: rgba(255, 255, 255, 0.8);
+  animation: chevron-bounce 1.8s ease-in-out infinite;
+}
+
+/* ---- Logo marquee (partners strip, mobile) ---- */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   prefers-reduced-motion: opacity-only fades, no transforms (PRD Section 9)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-stagger > * {
+    transform: none;
+    transition: opacity var(--transition-reveal);
+  }
+
+  .reveal.visible,
+  .reveal-stagger.visible > * {
+    transform: none;
+  }
+
+  .fade-up {
+    animation: none;
+    opacity: 1;
+  }
+
+  .scroll-chevron,
+  .marquee-track {
+    animation: none;
+  }
+
+  .card:hover,
+  .btn:hover {
+    transform: none;
+  }
+}

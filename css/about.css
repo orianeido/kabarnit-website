@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Kabarnit Pro-Tech — About Page
+   ========================================================================== */
+
+/* ---- Page header — white, clears the floating navbar ---- */
+
+.page-header {
+  padding: calc(var(--section-pad) + 64px) 0 var(--space-6);
+  background: var(--white);
+}
+
+.page-header__sub {
+  font-size: 19px;
+  color: var(--grey-500);
+  max-width: 640px;
+  margin-top: var(--space-2);
+}
+
+/* ---- Story ---- */
+
+.about-story {
+  padding-top: var(--space-6);
+}
+
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.about-story__copy h2 {
+  margin-bottom: var(--space-3);
+}
+
+.about-story__copy p {
+  margin-bottom: var(--space-3);
+}
+
+.about-story__image {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* ---- Stats band ---- */
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+  text-align: center;
+}
+
+.about-stats__number {
+  display: block;
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  color: var(--grey-900);
+}
+
+.about-stats__label {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 14px;
+  color: var(--grey-500);
+}
+
+/* ---- Values ---- */
+
+.about-values__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+}
+
+.about-value__icon {
+  width: 32px;
+  height: 32px;
+  color: var(--blue-600);
+  margin-bottom: var(--space-2);
+}
+
+.about-value h3 {
+  font-size: 19px;
+  margin-bottom: var(--space-1);
+}
+
+.about-value p {
+  font-size: 14px;
+  color: var(--grey-500);
+}
+
+/* ---- Leadership ---- */
+
+.about-team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+}
+
+.about-team__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+
+.about-member {
+  text-align: center;
+}
+
+.about-member__photo {
+  width: 120px;
+  height: 120px;
+  min-height: 120px;
+  border-radius: 50%;
+  margin: 0 auto var(--space-3);
+  display: block;
+  object-fit: cover;
+}
+
+/* Featured leadership card — large photo, left-aligned text */
+
+.about-member--featured {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: left;
+  padding: var(--space-6);
+}
+
+.about-member--featured .about-member__photo--large {
+  width: 200px;
+  height: 200px;
+  min-height: 200px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.about-member--featured .about-member__info h3 {
+  font-size: 24px;
+}
+
+.about-member--featured .about-member__role {
+  margin-top: var(--space-1);
+}
+
+.about-member--featured .about-member__info p {
+  font-size: 16px;
+  margin-top: var(--space-2);
+}
+
+.about-member h3 {
+  font-size: 19px;
+}
+
+.about-member__role {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+  margin: 4px 0 var(--space-2);
+}
+
+.about-member p {
+  font-size: 14px;
+  color: var(--grey-500);
+}
+
+/* ---- CTA band — dark ---- */
+
+.about-cta {
+  background: var(--dark-navy);
+  padding: var(--space-10) 0;
+}
+
+.about-cta h2 {
+  color: var(--white);
+  margin-bottom: var(--space-2);
+}
+
+.about-cta__sub {
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: var(--space-4);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1024px) {
+  .about-story__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .about-values__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-stats {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .about-values__grid,
+  .about-team__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-member--featured {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-member--featured .about-member__info p {
+    text-align: center;
+  }
+}

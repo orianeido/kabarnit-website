@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Kabarnit Pro-Tech</title>
+  <meta name="description" content="Request a demo, ask about our systems, or start a conversation with Kabarnit Pro-Tech.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ============ Floating Pill Navbar ============ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home">
+        <img src="images/logo.svg" alt="Kabarnit Pro-Tech" onerror="this.outerHTML='<span class=&quot;navbar__logo-fallback&quot;>KABARNIT</span>'">
+      </a>
+      <nav class="navbar__nav" aria-label="Primary">
+        <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-dropdown">
+          <a href="index.html#systems" aria-haspopup="true">Systems
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <div class="navbar__dropdown">
+            <a href="desert-bird.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/desert-bird-main.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
+              <span>
+                <span class="navbar__dropdown-name">Desert Bird</span>
+                <span class="navbar__dropdown-desc">Mobile surveillance station</span>
+              </span>
+            </a>
+            <a href="orion.html">
+              <span class="navbar__dropdown-thumb navbar__dropdown-thumb--placeholder">ORION</span>
+              <span>
+                <span class="navbar__dropdown-name">ORION</span>
+                <span class="navbar__dropdown-desc">Drone simulation platform</span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      </nav>
+      <div class="navbar__actions">
+        <a href="contact.html" class="btn btn--primary navbar__cta" aria-current="page">Contact</a>
+        <a href="careers.html" class="navbar__careers">Careers</a>
+      </div>
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="navMobile" aria-label="Mobile">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label">Systems</span>
+          <ul class="navbar__mobile-sublist">
+            <li><a href="desert-bird.html" class="navbar__mobile-sub">Desert Bird</a></li>
+            <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section contact">
+      <div class="container">
+        <div class="contact__header reveal">
+          <h1>Get in Touch.</h1>
+          <p class="contact__sub">Request a demo, ask about our systems, or start a conversation.</p>
+        </div>
+
+        <div class="contact__grid">
+          <!-- ---- Form ---- -->
+          <form class="contact__form reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+                <span class="form-error" id="fullNameError" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="company">Company <span aria-hidden="true">*</span></label>
+                <input type="text" id="company" name="company" autocomplete="organization" required>
+                <span class="form-error" id="companyError" role="alert"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+                <span class="form-error" id="emailError" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel">
+                <span class="form-error" id="phoneError" role="alert"></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject">
+                <option value="Demo Request" selected>Demo Request</option>
+                <option value="General">General</option>
+                <option value="Partnership">Partnership</option>
+                <option value="Press">Press</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="6" required></textarea>
+              <span class="form-error" id="messageError" role="alert"></span>
+            </div>
+            <button type="submit" class="btn btn--primary contact__submit">Send Message</button>
+            <p class="contact__success" id="contactSuccess" role="status" hidden>
+              Thank you — your message is ready to send. We typically respond within 1 business day.
+            </p>
+          </form>
+
+          <!-- ---- Info column ---- -->
+          <aside class="contact__info reveal">
+            <div class="contact__info-block">
+              <h3>Email</h3>
+              <a href="mailto:sales@kabarnitltd.com" class="text-link">sales@kabarnitltd.com</a>
+            </div>
+            <div class="contact__info-block">
+              <h3>LinkedIn</h3>
+              <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" class="text-link" target="_blank" rel="noopener noreferrer">Kabarnit Pro-Tech on LinkedIn &rarr;</a>
+            </div>
+            <div class="contact__info-block">
+              <h3>Response Time</h3>
+              <p>We typically respond within 1 business day.</p>
+            </div>
+            <div class="img-placeholder contact__map">Map placeholder</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="footer__logo-fallback">KABARNIT</span>
+        <p class="footer__tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
+      </div>
+      <div>
+        <h4 class="footer__heading">Products</h4>
+        <ul class="footer__links">
+          <li><a href="desert-bird.html">Desert Bird</a></li>
+          <li><a href="orion.html">ORION</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading">Company</h4>
+        <ul class="footer__links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading">Contact</h4>
+        <p class="footer__contact"><a href="mailto:sales@kabarnitltd.com">sales@kabarnitltd.com</a></p>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24V8.31zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.43 3.01 5.43 6.93V23h-4.52v-7.17c0-1.71-.03-3.91-2.38-3.91-2.39 0-2.75 1.86-2.75 3.78V23H8.34V8.31z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span>&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/navbar.js"></script>
+  <script src="js/scroll-reveal.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

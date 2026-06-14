@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Kabarnit Pro-Tech — Home Page (PRD Section 5)
+   ========================================================================== */
+
+/* ---- Hero — Dark ---- */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--dark-navy);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  /* client may swap in videos/hero-reel.mp4 */
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(120, 120, 120, 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(156, 175, 156, 0.08), transparent 60%),
+    url('../images/home/hero-bg.webp') center / cover no-repeat,
+    var(--dark-navy);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 14, 26, 0.3) 0%, rgba(10, 14, 26, 0.1) 50%, rgba(10, 14, 26, 0.7) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-15);
+  padding-bottom: var(--space-15);
+  max-width: 920px;
+}
+
+.hero__title {
+  color: var(--white);
+  margin-bottom: var(--space-3);
+}
+
+.hero__sub {
+  font-size: 19px;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 560px;
+  margin-bottom: var(--space-6);
+}
+
+.hero__ctas {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* ---- Partners Strip — Light ---- */
+
+.partners {
+  padding: var(--space-6) 0;
+  background: var(--white);
+}
+
+.partners__eyebrow {
+  display: block;
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.partners__marquee {
+  overflow: hidden;
+}
+
+.partners__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: max-content;
+}
+
+.partners__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 56px;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: filter var(--transition-hover), opacity var(--transition-hover);
+  flex-shrink: 0;
+}
+
+.partners__logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.partners__logo:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+/* Marquee only animates on mobile; static centred row on desktop */
+@media (min-width: 769px) {
+  .partners__row {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  /* Hide the duplicated second half used for the mobile loop */
+  .partners__logo:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+/* ---- Systems Showcase — Grey-50 ---- */
+
+.systems__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+}
+
+.systems__card {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.systems__image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--grey-100);
+  overflow: hidden;
+}
+
+.systems__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-hover);
+}
+
+.systems__card:hover .systems__image img {
+  transform: scale(1.03);
+}
+
+.systems__image--dark {
+  background: var(--dark-card);
+}
+
+.systems__image-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+}
+
+.systems__badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+}
+
+.systems__body {
+  position: relative;
+  padding: var(--space-4);
+}
+
+.systems__body h3 {
+  margin-bottom: var(--space-1);
+}
+
+.systems__body p {
+  color: var(--grey-500);
+  font-size: 15px;
+  max-width: 85%;
+}
+
+.systems__arrow {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  font-size: 24px;
+  color: var(--blue-600);
+  transition: transform var(--transition-hover);
+}
+
+.systems__card:hover .systems__arrow {
+  transform: translateX(4px);
+}
+
+/* ---- About Us — White ---- */
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+.about__copy p {
+  margin-bottom: var(--space-3);
+}
+
+.about__stats {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.about__stat-number {
+  display: block;
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  color: var(--grey-900);
+}
+
+.about__stat-label {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 14px;
+  color: var(--grey-500);
+}
+
+/* ---- Blog Preview — Grey-50 ---- */
+
+.blog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+
+.blog__card {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.blog__card--soon:hover {
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+
+.blog__image {
+  aspect-ratio: 16 / 9;
+  background: var(--grey-100);
+  overflow: hidden;
+}
+
+.blog__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-hover);
+}
+
+.blog__card:hover .blog__image img {
+  transform: scale(1.04);
+}
+
+.blog__image-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+}
+
+.blog__body {
+  padding: var(--space-3);
+}
+
+.blog__body h3 {
+  font-size: 19px;
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.blog__date {
+  display: block;
+  font-size: 13px;
+  color: var(--grey-500);
+  margin-bottom: var(--space-2);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1024px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .about__stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .systems__grid,
+  .blog__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__ctas {
+    gap: var(--space-3);
+  }
+}
