@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/desert-bird.css">
+  <link rel="stylesheet" href="css/video.css">
   <link rel="stylesheet" href="css/rtl.css">
 </head>
 <body>
@@ -124,10 +125,28 @@
         <p class="db-hero__sub fade-up" data-i18n="desertBird.hero.sub">Mobile Command. Anywhere. Anytime.</p>
         <div class="db-hero__ctas fade-up">
           <a href="contact.html" class="btn btn--white" data-i18n="desertBird.hero.ctaContact">Contact Us</a>
-          <a href="#" class="btn btn--ghost btn--ghost-light" data-i18n="home.hero.ctaWatch">Watch Demo</a>
+          <a href="#" class="btn btn--ghost btn--ghost-light" data-i18n="home.hero.ctaWatch" data-video-trigger data-video-src="videos/desert-bird/overview.mp4">Watch Demo</a>
         </div>
       </div>
       <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </section>
+
+    <!-- ============ Product Overview — Grey-50 ============ -->
+    <section class="section section--grey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="desertBird.overview.eyebrow">Product Overview</span>
+          <h2 data-i18n="desertBird.overview.title">See Desert Bird in Action</h2>
+        </div>
+        <div class="video-player reveal">
+          <video class="video-player__media" poster="images/desert-bird/desert-bird-main.webp" preload="metadata" controls playsinline>
+            <source src="videos/desert-bird/overview.mp4" type="video/mp4">
+          </video>
+          <button class="video-player__play" type="button" aria-label="Play video" data-i18n-aria-label="video.play">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- ============ 6.3 About the System — White ============ -->
@@ -469,6 +488,16 @@
 
   </main>
 
+  <!-- ============ Video Modal ============ -->
+  <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product overview video" data-i18n-aria-label="video.modalAria">
+    <div class="video-modal__inner">
+      <button class="video-modal__close" id="videoModalClose" type="button" aria-label="Close" data-i18n-aria-label="video.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <video class="video-modal__player" id="videoModalPlayer" controls playsinline></video>
+    </div>
+  </div>
+
   <!-- ============ Footer ============ -->
   <footer class="footer">
     <div class="container footer__grid">
@@ -516,6 +545,7 @@
   <script src="js/navbar.js"></script>
   <script src="js/scroll-reveal.js"></script>
   <script src="js/faq.js"></script>
+  <script src="js/video.js"></script>
   <script src="js/i18n/he.js"></script>
   <script src="js/i18n.js"></script>
 </body>

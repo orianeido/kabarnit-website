@@ -9,6 +9,11 @@ window.KABARNIT_I18N.he = {
   'nav.toggleMenu': 'פתיחה/סגירה של התפריט',
   'nav.changeLanguage': 'החלף שפה',
 
+  /* ---- Video player / modal (shared) ---- */
+  'video.play': 'הפעל סרטון',
+  'video.close': 'סגור',
+  'video.modalAria': 'סרטון סקירת המוצר',
+
   /* ---- Navbar ---- */
   'nav.home': 'בית',
   'nav.systems': 'מערכות',
@@ -210,6 +215,10 @@ window.KABARNIT_I18N.he = {
   'desertBird.hero.sub': 'פיקוד נייד. בכל מקום. בכל זמן.',
   'desertBird.hero.ctaContact': 'צרו קשר',
 
+  /* ---- Desert Bird: product overview ---- */
+  'desertBird.overview.eyebrow': 'סקירת המוצר',
+  'desertBird.overview.title': 'הכירו את Desert Bird בפעולה',
+
   /* ---- Desert Bird: about the system ---- */
   'desertBird.about.eyebrow': 'אודות המערכת',
   'desertBird.about.title': 'מה זה Desert Bird?',
@@ -325,6 +334,10 @@ window.KABARNIT_I18N.he = {
   'orion.hero.eyebrow': 'סימולציה · הדרכה',
   'orion.hero.sub': 'הדרכה קרבית באיכות גבוהה למפעילי רחפני תקיפה — בנויה על שטח אמיתי, איומים אמיתיים וניסיון מבצעי אמיתי.',
   'orion.hero.ctaLearnMore': 'למידע נוסף',
+
+  /* ---- ORION: product overview ---- */
+  'orion.overview.eyebrow': 'סקירת המוצר',
+  'orion.overview.title': 'הכירו את ORION בפעולה',
 
   /* ---- ORION: CTA (shared) ---- */
   'orion.cta.requestDemo': 'בקשו הדגמה',
