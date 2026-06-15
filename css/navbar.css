@@ -342,7 +342,8 @@
 }
 
 .navbar__mobile.open {
-  max-height: 480px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
   opacity: 1;
 }
 
