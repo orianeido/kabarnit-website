@@ -293,8 +293,12 @@ window.KABARNIT_I18N.he = {
   'desertBird.specs.row13Name': 'יומן פעולות',
   'desertBird.specs.row13Value': 'יומן אירועים ווידאו מסונכרן עם ייצוא CSV יומי',
   'desertBird.specs.row14Name': 'מערכת הפעלה',
+  'desertBird.specs.row14Value': 'Windows 10',
   'desertBird.specs.row15Name': 'משקל',
   'desertBird.specs.row16Name': 'טווח טמפרטורות',
+  'desertBird.specs.row17Name': 'מידות',
+  'desertBird.specs.photo1Alt': 'תמונה של יחידת Desert Bird',
+  'desertBird.specs.photo2Alt': 'תמונה של יחידת Desert Bird',
 
   /* ---- Desert Bird: downloads ---- */
   'desertBird.downloads.eyebrow': 'משאבים',
