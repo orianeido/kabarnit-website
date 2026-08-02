@@ -129,6 +129,33 @@
   color: var(--white);
 }
 
+.footer__bottom-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.footer__cookie-manage {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  font-family: inherit;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+.footer__cookie-manage:hover {
+  color: var(--white);
+}
+
+@media (max-width: 600px) {
+  .footer__bottom-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 1024px) {
   .footer__grid {
     grid-template-columns: 1fr 1fr;

@@ -69,19 +69,19 @@
   text-align: right;
 }
 
-/* ---- Desert Bird: bullet list markers ---- */
+/* ---- TacBird: bullet list markers ---- */
 
-[dir="rtl"] .db-screen__bullets li {
+[dir="rtl"] .tb-screen__bullets li {
   padding-left: 0;
   padding-right: var(--space-3);
 }
 
-[dir="rtl"] .db-screen__bullets li::before {
+[dir="rtl"] .tb-screen__bullets li::before {
   left: auto;
   right: 0;
 }
 
-/* ---- Desert Bird: FAQ question alignment ---- */
+/* ---- TacBird: FAQ question alignment ---- */
 
 [dir="rtl"] .faq-item__question {
   text-align: right;

@@ -10,8 +10,24 @@
       document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
     })();
   </script>
-  <title data-i18n="desertBird.meta.title">Desert Bird — Mobile Surveillance Station | Kabarnit Pro-Tech</title>
-  <meta name="description" content="Desert Bird — rapid-deploy mobile surveillance and command station by Kabarnit Pro-Tech. Mobile command. Anywhere. Anytime." data-i18n-content="desertBird.meta.description">
+  <script>
+    (function () {
+      try {
+        var a11y = JSON.parse(localStorage.getItem('kabarnit-a11y')) || {};
+        var html = document.documentElement;
+        if (a11y.bc) html.classList.add('a11y-bc');
+        if (a11y.contrastDark) html.classList.add('a11y-contrast-dark');
+        if (a11y.contrastWhite) html.classList.add('a11y-contrast-white');
+        if (a11y.stopMovement) html.classList.add('a11y-stop-movement');
+        if (a11y.readableFont) html.classList.add('a11y-readable-font');
+        if (a11y.underlineLinks) html.classList.add('a11y-underline-links');
+        if (a11y.fontSize === 'sm') html.classList.add('a11y-font-sm');
+        if (a11y.fontSize === 'lg') html.classList.add('a11y-font-lg');
+      } catch (e) {}
+    })();
+  </script>
+  <title data-i18n="tacBird.meta.title">TacBird — Mobile Surveillance Station | Kabarnit Pro-Tech</title>
+  <meta name="description" content="TacBird — rapid-deploy mobile surveillance and command station by Kabarnit Pro-Tech. Mobile command. Anywhere. Anytime." data-i18n-content="tacBird.meta.description">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Preload hero background image -->
-  <link rel="preload" as="image" href="images/desert-bird/desert-bird-main.webp">
+  <link rel="preload" as="image" href="images/tacbird/tacbird-main.webp">
 
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/reset.css">
@@ -27,9 +43,11 @@
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/desert-bird.css">
+  <link rel="stylesheet" href="css/tacbird.css">
   <link rel="stylesheet" href="css/video.css">
   <link rel="stylesheet" href="css/rtl.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <link rel="stylesheet" href="css/cookie-consent.css">
 </head>
 <body>
 
@@ -49,11 +67,11 @@
             <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
           <div class="navbar__dropdown">
-            <a href="desert-bird.html" aria-current="page">
-              <img class="navbar__dropdown-thumb" src="images/desert-bird/desert-bird-main.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
+            <a href="tacbird.html" aria-current="page">
+              <img class="navbar__dropdown-thumb" src="images/tacbird/tacbird-logo.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
               <span>
-                <span class="navbar__dropdown-name">Desert Bird</span>
-                <span class="navbar__dropdown-desc" data-i18n="nav.desertBirdDesc">Mobile surveillance station</span>
+                <span class="navbar__dropdown-name">TacBird</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.tacBirdDesc">Mobile surveillance station</span>
               </span>
             </a>
             <a href="orion.html">
@@ -72,17 +90,6 @@
       <div class="navbar__actions">
         <a href="contact.html" class="btn btn--primary navbar__cta" data-i18n="nav.contact">Contact</a>
         <a href="careers.html" class="navbar__careers" data-i18n="nav.careers">Careers</a>
-        <div class="navbar__lang">
-          <button class="navbar__lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Change language" data-i18n-aria-label="nav.changeLanguage">
-            <svg class="navbar__lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
-            <span data-lang-current>EN</span>
-            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </button>
-          <div class="navbar__lang-dropdown">
-            <button class="navbar__lang-option" data-lang-option="en" type="button">English</button>
-            <button class="navbar__lang-option" data-lang-option="he" type="button">עברית</button>
-          </div>
-        </div>
       </div>
       <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false" data-i18n-aria-label="nav.toggleMenu">
         <span></span><span></span><span></span>
@@ -94,7 +101,7 @@
         <li class="navbar__mobile-group">
           <span class="navbar__mobile-label" data-i18n="nav.systems">Systems</span>
           <ul class="navbar__mobile-sublist">
-            <li><a href="desert-bird.html" class="navbar__mobile-sub" aria-current="page">Desert Bird</a></li>
+            <li><a href="tacbird.html" class="navbar__mobile-sub" aria-current="page">TacBird</a></li>
             <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
           </ul>
         </li>
@@ -102,13 +109,6 @@
         <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
         <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
         <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-        <li class="navbar__mobile-group">
-          <span class="navbar__mobile-label" data-i18n="nav.language">Language</span>
-          <div class="navbar__mobile-lang">
-            <button class="navbar__mobile-lang-option" data-lang-option="en" type="button">English</button>
-            <button class="navbar__mobile-lang-option" data-lang-option="he" type="button">עברית</button>
-          </div>
-        </li>
       </ul>
     </nav>
   </header>
@@ -116,16 +116,16 @@
   <main id="main-content" tabindex="-1">
 
     <!-- ============ Hero — Dark ============ -->
-    <section class="db-hero">
-      <div class="db-hero__bg" aria-hidden="true"></div>
-      <div class="db-hero__overlay" aria-hidden="true"></div>
-      <div class="container db-hero__content">
-        <span class="eyebrow eyebrow--teal fade-up" data-i18n="desertBird.hero.eyebrow">Mobile Surveillance Station</span>
-        <h1 class="display db-hero__title fade-up">Desert Bird</h1>
-        <p class="db-hero__sub fade-up" data-i18n="desertBird.hero.sub">Mobile Command. Anywhere. Anytime.</p>
-        <div class="db-hero__ctas fade-up">
-          <a href="contact.html" class="btn btn--white" data-i18n="desertBird.hero.ctaContact">Contact Us</a>
-          <a href="#" class="btn btn--ghost btn--ghost-light" data-i18n="home.hero.ctaWatch" data-video-trigger data-video-src="videos/desert-bird/overview.mp4">Watch Overview</a>
+    <section class="tb-hero">
+      <div class="tb-hero__bg" aria-hidden="true"></div>
+      <div class="tb-hero__overlay" aria-hidden="true"></div>
+      <div class="container tb-hero__content">
+        <span class="eyebrow eyebrow--teal fade-up" data-i18n="tacBird.hero.eyebrow">Mobile Surveillance Station</span>
+        <h1 class="display tb-hero__title fade-up">TacBird</h1>
+        <p class="tb-hero__sub fade-up" data-i18n="tacBird.hero.sub">Mobile Command. Anywhere. Anytime.</p>
+        <div class="tb-hero__ctas fade-up">
+          <a href="contact.html" class="btn btn--white" data-i18n="tacBird.hero.ctaContact">Contact Us</a>
+          <a href="#" class="btn btn--ghost btn--ghost-light" data-i18n="home.hero.ctaWatch" data-video-trigger data-video-src="videos/tacbird/overview.mp4">Watch Overview</a>
         </div>
       </div>
       <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -135,44 +135,44 @@
     <section class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow" data-i18n="desertBird.about.eyebrow">About the System</span>
-          <h2 data-i18n="desertBird.about.title">What is Desert Bird?</h2>
+          <span class="eyebrow" data-i18n="tacBird.about.eyebrow">About the System</span>
+          <h2 data-i18n="tacBird.about.title">What is TacBird?</h2>
         </div>
-        <div class="db-about__copy reveal">
-          <p data-i18n="desertBird.about.p1">Desert Bird is a self-contained, rapid-deploy mobile surveillance and command station, built into a ruggedised transport case engineered to withstand dust, harsh terrain, and shock — enabling continuous operation in the most demanding field environments.</p>
-          <p data-i18n="desertBird.about.p2">A single operator can establish a full operational position in around five minutes, from arrival at the site to live operational work. An internal backup battery provides up to two hours of continuous, fully independent operation without external power.</p>
-          <p data-i18n="desertBird.about.p3">Desert Bird was developed from accumulated field experience, shaped by how operational teams actually work — not theoretical assumptions — resulting in a simple, intuitive interface, short training time, and high reliability under continuous use.</p>
+        <div class="tb-about__copy reveal">
+          <p data-i18n="tacBird.about.p1">TacBird is a self-contained, rapid-deploy mobile surveillance and command station, built into a ruggedised transport case engineered to withstand dust, harsh terrain, and shock. Enabling continuous operation in the most demanding field environments.</p>
+          <p data-i18n="tacBird.about.p2">A single operator can establish a full operational position in around five minutes, from arrival at the site to live operational work. An internal backup battery provides up to two hours of continuous, fully independent operation without external power.</p>
+          <p data-i18n="tacBird.about.p3">TacBird was developed from accumulated field experience, shaped by how operational teams actually work, not theoretical assumptions, resulting in a simple, intuitive interface, short training time, and high reliability under continuous use.</p>
         </div>
-        <ul class="db-about__benefits reveal-stagger" role="list">
-          <li class="card db-about__benefit">
-            <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="5" y1="10" x2="5" y2="14"/><line x1="9" y1="10" x2="9" y2="14"/></svg>
-            <strong data-i18n="desertBird.about.benefit1Title">2-Hour Backup Battery</strong>
-            <span data-i18n="desertBird.about.benefit1Desc">Internal battery enables fully independent operation with no external power connection.</span>
+        <ul class="tb-about__benefits reveal-stagger" role="list">
+          <li class="card tb-about__benefit">
+            <svg class="tb-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="5" y1="10" x2="5" y2="14"/><line x1="9" y1="10" x2="9" y2="14"/></svg>
+            <strong data-i18n="tacBird.about.benefit1Title">2-Hour Backup Battery</strong>
+            <span data-i18n="tacBird.about.benefit1Desc">Internal battery enables fully independent operation with no external power connection.</span>
           </li>
-          <li class="card db-about__benefit">
-            <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-            <strong data-i18n="desertBird.about.benefit2Title">~5-Minute Deployment</strong>
-            <span data-i18n="desertBird.about.benefit2Desc">Full operational position established from arrival at the site to live operational work.</span>
+          <li class="card tb-about__benefit">
+            <svg class="tb-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <strong data-i18n="tacBird.about.benefit2Title">~5-Minute Deployment</strong>
+            <span data-i18n="tacBird.about.benefit2Desc">Full operational position established from arrival at the site to live operational work.</span>
           </li>
-          <li class="card db-about__benefit">
-            <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
-            <strong data-i18n="desertBird.about.benefit3Title">3× 21" Displays, 1000 NITS</strong>
-            <span data-i18n="desertBird.about.benefit3Desc">Dynamic, task-based multi-screen layouts built for challenging terrain and lighting.</span>
+          <li class="card tb-about__benefit">
+            <svg class="tb-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+            <strong data-i18n="tacBird.about.benefit3Title">3× 21" Displays, 1000 NITS</strong>
+            <span data-i18n="tacBird.about.benefit3Desc">Dynamic, task-based multi-screen layouts built for challenging terrain and lighting.</span>
           </li>
-          <li class="card db-about__benefit">
-            <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
-            <strong data-i18n="desertBird.about.benefit4Title">4TB Hot-Swap Storage</strong>
-            <span data-i18n="desertBird.about.benefit4Desc">Removable drive enables unlimited recording and rapid replacement during operations.</span>
+          <li class="card tb-about__benefit">
+            <svg class="tb-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
+            <strong data-i18n="tacBird.about.benefit4Title">4TB Hot-Swap Storage</strong>
+            <span data-i18n="tacBird.about.benefit4Desc">Removable drive enables unlimited recording and rapid replacement during operations.</span>
           </li>
-          <li class="card db-about__benefit">
-            <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <strong data-i18n="desertBird.about.benefit5Title">Parallel 4-Feed Recording</strong>
-            <span data-i18n="desertBird.about.benefit5Desc">Simultaneous original-quality recording with DVR-style scrub, freeze, and digital zoom.</span>
+          <li class="card tb-about__benefit">
+            <svg class="tb-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <strong data-i18n="tacBird.about.benefit5Title">Parallel 4-Feed Recording</strong>
+            <span data-i18n="tacBird.about.benefit5Desc">Simultaneous original-quality recording with DVR-style scrub, freeze, and digital zoom.</span>
           </li>
-          <li class="card db-about__benefit">
-            <svg class="db-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            <strong data-i18n="desertBird.about.benefit6Title">Encrypted SRT Transmission</strong>
-            <span data-i18n="desertBird.about.benefit6Desc">Live point-to-point broadcast with a daily-rotating password for a single authorized viewer.</span>
+          <li class="card tb-about__benefit">
+            <svg class="tb-about__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <strong data-i18n="tacBird.about.benefit6Title">Encrypted SRT Transmission</strong>
+            <span data-i18n="tacBird.about.benefit6Desc">Live point-to-point broadcast with a daily-rotating password for a single authorized viewer.</span>
           </li>
         </ul>
       </div>
@@ -182,29 +182,39 @@
     <section class="section section--grey">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <span class="eyebrow" data-i18n="desertBird.features.eyebrow">Software</span>
-          <h2 data-i18n="desertBird.features.title">Purpose-Built Operational Software.</h2>
+          <span class="eyebrow" data-i18n="tacBird.features.eyebrow">Software</span>
+          <h2 data-i18n="tacBird.features.title">Purpose-Built Operational Software.</h2>
         </div>
-        <div class="db-features__grid reveal-stagger">
-          <div class="card db-feature">
-            <svg class="db-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 3 2-2 4 4"/></svg>
-            <h3 data-i18n="desertBird.features.feature1Title">Multi-Feed Live View</h3>
-            <p data-i18n="desertBird.features.feature1Desc">Simultaneously control, manage, and observe multiple collection and observation devices from a single interface, with flexible, dynamically arranged split-screen layouts.</p>
+        <div class="tb-features__grid reveal-stagger">
+          <div class="card tb-feature">
+            <svg class="tb-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 3 2-2 4 4"/></svg>
+            <h3 data-i18n="tacBird.features.feature1Title">Multi-Feed Live View</h3>
+            <p data-i18n="tacBird.features.feature1Desc">Simultaneously control, manage, and observe multiple collection and observation devices from a single interface, with flexible, dynamically arranged split-screen layouts.</p>
           </div>
-          <div class="card db-feature">
-            <svg class="db-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <h3 data-i18n="desertBird.features.feature2Title">Parallel Recording &amp; Investigation</h3>
-            <p data-i18n="desertBird.features.feature2Desc">Record up to 4 feeds simultaneously in original quality, with real-time viewing, freeze-frame, DVR-style rewind, and retroactive investigation with digital zoom.</p>
+          <div class="card tb-feature">
+            <svg class="tb-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <h3 data-i18n="tacBird.features.feature2Title">Parallel Recording &amp; Investigation</h3>
+            <p data-i18n="tacBird.features.feature2Desc">Record up to 4 feeds simultaneously in original quality, with real-time viewing, freeze-frame, DVR-style rewind, and retroactive investigation with digital zoom.</p>
           </div>
-          <div class="card db-feature">
-            <svg class="db-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-6-2V4l6 2 6-2 6 2v14l-6-2-6 2zM9 6v14M15 4v14"/></svg>
-            <h3 data-i18n="desertBird.features.feature3Title">Synchronized Operations Log</h3>
-            <p data-i18n="desertBird.features.feature3Desc">Real-time documentation of decisions and actions, directly linked to timestamped video, with daily CSV export of all event details for full operational reporting.</p>
+          <div class="card tb-feature">
+            <svg class="tb-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20l-6-2V4l6 2 6-2 6 2v14l-6-2-6 2zM9 6v14M15 4v14"/></svg>
+            <h3 data-i18n="tacBird.features.feature3Title">Synchronized Operations Log</h3>
+            <p data-i18n="tacBird.features.feature3Desc">Real-time documentation of decisions and actions, directly linked to timestamped video, with daily CSV export of all event details for full operational reporting.</p>
           </div>
-          <div class="card db-feature">
-            <svg class="db-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            <h3 data-i18n="desertBird.features.feature4Title">Secure SRT Transmission</h3>
-            <p data-i18n="desertBird.features.feature4Desc">Encrypted point-to-point live broadcast via SRT, with a daily-rotating password and full-quality viewing for one authorized viewer.</p>
+          <div class="card tb-feature">
+            <svg class="tb-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3 data-i18n="tacBird.features.feature4Title">Secure SRT Transmission</h3>
+            <p data-i18n="tacBird.features.feature4Desc">Encrypted point-to-point live broadcast via SRT, with a daily-rotating password and full-quality viewing for one authorized viewer.</p>
+          </div>
+          <div class="card tb-feature">
+            <svg class="tb-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="3"/></svg>
+            <h3 data-i18n="tacBird.features.feature5Title">AI Object Detection</h3>
+            <p data-i18n="tacBird.features.feature5Desc">Real-time detection and classification of humans, vehicles, trucks, motorcycles, and more, with bounding-box overlays directly on the live video feed.</p>
+          </div>
+          <div class="card tb-feature">
+            <svg class="tb-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <h3 data-i18n="tacBird.features.feature6Title">Live Drone Map &amp; Telemetry</h3>
+            <p data-i18n="tacBird.features.feature6Desc">Track drone positions and event locations on a live operational map, with integrated telemetry — position, altitude, and battery — from Autel and DJI platforms.</p>
           </div>
         </div>
       </div>
@@ -214,12 +224,12 @@
     <section class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow" data-i18n="desertBird.overview.eyebrow">Product Overview</span>
-          <h2 data-i18n="desertBird.overview.title">See Desert Bird in Action</h2>
+          <span class="eyebrow" data-i18n="tacBird.overview.eyebrow">Product Overview</span>
+          <h2 data-i18n="tacBird.overview.title">See TacBird in Action</h2>
         </div>
         <div class="video-player reveal">
-          <video class="video-player__media" poster="images/desert-bird/desert-bird-main.webp" preload="metadata" controls playsinline>
-            <source src="videos/desert-bird/overview.mp4" type="video/mp4">
+          <video class="video-player__media" poster="images/tacbird/tacbird-main.webp" preload="metadata" controls playsinline>
+            <source src="videos/tacbird/overview.mp4" type="video/mp4">
           </video>
           <button class="video-player__play" type="button" aria-label="Play video" data-i18n-aria-label="video.play">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -230,66 +240,88 @@
 
     <!-- ============ 6.5 Screen Sections — alternating White / Grey-50 ============ -->
     <section class="section">
-      <div class="container db-screen reveal">
-        <div class="db-screen__media">
-          <div class="db-screen__bezel">
-            <img class="db-screen__ui" src="images/desert-bird/screen-primary-command.webp" alt="Primary Command Display interface" loading="lazy" data-i18n-alt="desertBird.screens.screen1Alt">
+      <div class="container tb-screen reveal">
+        <div class="tb-screen__media">
+          <div class="tb-screen__bezel">
+            <img class="tb-screen__ui" src="images/tacbird/screen-primary-command.webp" alt="Primary Command Display interface" loading="lazy" data-i18n-alt="tacBird.screens.screen1Alt">
           </div>
         </div>
-        <div class="db-screen__text">
-          <h3 data-i18n="desertBird.screens.screen1Title">Primary Command Display</h3>
-          <p data-i18n="desertBird.screens.placeholderP1">[PLACEHOLDER — client to fill in. Paragraph one.]</p>
-          <p data-i18n="desertBird.screens.placeholderP2">[PLACEHOLDER — client to fill in. Paragraph two.]</p>
-          <p data-i18n="desertBird.screens.placeholderP3">[PLACEHOLDER — client to fill in. Paragraph three.]</p>
-          <ul class="db-screen__bullets" role="list">
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+        <div class="tb-screen__text">
+          <h3 data-i18n="tacBird.screens.screen1Title">Primary Command Display</h3>
+          <p data-i18n="tacBird.screens.screen1P1">The Primary Command Display is the operator's main working view — live video from every connected camera and drone feed, arranged in flexible, dynamically resizable split-screen layouts.</p>
+          <p data-i18n="tacBird.screens.screen1P2">AI-powered object detection runs directly on the live feeds, automatically identifying and flagging humans, vehicles, trucks, motorcycles, and more with real-time bounding-box overlays.</p>
+          <p data-i18n="tacBird.screens.screen1P3">Full manual control sits alongside the video — camera switching, zoom, and recording — so a single operator can manage every connected device from one screen.</p>
+          <ul class="tb-screen__bullets" role="list">
+            <li data-i18n="tacBird.screens.screen1Bullet1">AI object detection: humans, vehicles, trucks, motorcycles, and more</li>
+            <li data-i18n="tacBird.screens.screen1Bullet2">Dynamic, task-based multi-camera split-screen layouts</li>
+            <li data-i18n="tacBird.screens.screen1Bullet3">One-click camera switching and digital zoom</li>
+            <li data-i18n="tacBird.screens.screen1Bullet4">Direct link to the Operations Table for every flagged event</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="section section--grey">
-      <div class="container db-screen db-screen--flip reveal">
-        <div class="db-screen__media">
-          <div class="db-screen__bezel">
-            <img class="db-screen__ui" src="images/desert-bird/screen-intelligence-mapping.webp" alt="Intelligence and Mapping interface" loading="lazy" data-i18n-alt="desertBird.screens.screen2Alt">
+      <div class="container tb-screen tb-screen--flip reveal">
+        <div class="tb-screen__media">
+          <div class="tb-screen__bezel">
+            <img class="tb-screen__ui" src="images/tacbird/screen-operations-table.svg" alt="Operations Table interface" loading="lazy" data-i18n-alt="tacBird.screens.screen2Alt">
           </div>
         </div>
-        <div class="db-screen__text">
-          <h3 data-i18n="desertBird.screens.screen2Title">Intelligence &amp; Mapping</h3>
-          <p data-i18n="desertBird.screens.placeholderP1">[PLACEHOLDER — client to fill in. Paragraph one.]</p>
-          <p data-i18n="desertBird.screens.placeholderP2">[PLACEHOLDER — client to fill in. Paragraph two.]</p>
-          <p data-i18n="desertBird.screens.placeholderP3">[PLACEHOLDER — client to fill in. Paragraph three.]</p>
-          <ul class="db-screen__bullets" role="list">
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+        <div class="tb-screen__text">
+          <h3 data-i18n="tacBird.screens.screen2Title">Operations Table</h3>
+          <p data-i18n="tacBird.screens.screen2P1">Every detection and manual entry is logged automatically to the Operations Table — a running, timestamped record of everything that happens during an operation.</p>
+          <p data-i18n="tacBird.screens.screen2P2">Each row links the event type, source camera, and detection method directly to the corresponding video, so operators can jump straight from a log entry to the exact moment it happened.</p>
+          <p data-i18n="tacBird.screens.screen2P3">Entries are searchable and filterable by event type, camera, or time, with a daily CSV export for full operational reporting and after-action review.</p>
+          <ul class="tb-screen__bullets" role="list">
+            <li data-i18n="tacBird.screens.screen2Bullet1">Automatic logging of AI-detected events (human, vehicle, truck, motorcycle, and more)</li>
+            <li data-i18n="tacBird.screens.screen2Bullet2">One-click jump from any log entry to its timestamped video</li>
+            <li data-i18n="tacBird.screens.screen2Bullet3">Filter and search by event type, camera, or time</li>
+            <li data-i18n="tacBird.screens.screen2Bullet4">Daily CSV export for reporting and after-action review</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="container db-screen reveal">
-        <div class="db-screen__media">
-          <div class="db-screen__bezel">
-            <img class="db-screen__ui" src="images/desert-bird/screen-systems-comms.webp" alt="Systems and Communications interface" loading="lazy" data-i18n-alt="desertBird.screens.screen3Alt">
+      <div class="container tb-screen reveal">
+        <div class="tb-screen__media">
+          <div class="tb-screen__bezel">
+            <img class="tb-screen__ui" src="images/tacbird/screen-intelligence-mapping.webp" alt="Intelligence and Mapping interface" loading="lazy" data-i18n-alt="tacBird.screens.screen3Alt">
           </div>
         </div>
-        <div class="db-screen__text">
-          <h3 data-i18n="desertBird.screens.screen3Title">Systems &amp; Communications</h3>
-          <p data-i18n="desertBird.screens.placeholderP1">[PLACEHOLDER — client to fill in. Paragraph one.]</p>
-          <p data-i18n="desertBird.screens.placeholderP2">[PLACEHOLDER — client to fill in. Paragraph two.]</p>
-          <p data-i18n="desertBird.screens.placeholderP3">[PLACEHOLDER — client to fill in. Paragraph three.]</p>
-          <ul class="db-screen__bullets" role="list">
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
-            <li data-i18n="desertBird.screens.placeholderBullet">[PLACEHOLDER — feature bullet]</li>
+        <div class="tb-screen__text">
+          <h3 data-i18n="tacBird.screens.screen3Title">Intelligence &amp; Mapping</h3>
+          <p data-i18n="tacBird.screens.screen3P1">The operational map shows the live location of every connected drone alongside the location of every logged event, giving operators a single geographic picture of the mission.</p>
+          <p data-i18n="tacBird.screens.screen3P2">Native integration with Autel and DJI platforms streams live telemetry — position, altitude, heading, speed, and battery — directly onto the map for every connected drone.</p>
+          <p data-i18n="tacBird.screens.screen3P3">Historical flight paths and event locations remain available for playback, supporting both live coordination and after-action analysis.</p>
+          <ul class="tb-screen__bullets" role="list">
+            <li data-i18n="tacBird.screens.screen3Bullet1">Live location for every connected drone and logged event</li>
+            <li data-i18n="tacBird.screens.screen3Bullet2">Native Autel and DJI telemetry integration</li>
+            <li data-i18n="tacBird.screens.screen3Bullet3">Real-time position, altitude, heading, speed, and battery data</li>
+            <li data-i18n="tacBird.screens.screen3Bullet4">Flight path and event history playback</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--grey">
+      <div class="container tb-screen tb-screen--flip reveal">
+        <div class="tb-screen__media">
+          <div class="tb-screen__bezel">
+            <img class="tb-screen__ui" src="images/tacbird/screen-systems-comms.webp" alt="Systems and Communications interface" loading="lazy" data-i18n-alt="tacBird.screens.screen4Alt">
+          </div>
+        </div>
+        <div class="tb-screen__text">
+          <h3 data-i18n="tacBird.screens.screen4Title">Systems &amp; Communications</h3>
+          <p data-i18n="tacBird.screens.screen4P1">The Systems &amp; Communications view gives operators a single glance at the health of every core subsystem — power, storage, network, and the live SRT transmission link.</p>
+          <p data-i18n="tacBird.screens.screen4P2">Status tiles update in real time, surfacing any fault before it affects an active operation, from battery and storage capacity to audio and the synchronized operations log.</p>
+          <p data-i18n="tacBird.screens.screen4P3">Built for continuous field use, the view is designed to be checked in seconds without interrupting the primary video and control workflow.</p>
+          <ul class="tb-screen__bullets" role="list">
+            <li data-i18n="tacBird.screens.screen4Bullet1">Real-time power, storage, and network status</li>
+            <li data-i18n="tacBird.screens.screen4Bullet2">Live SRT transmission link health</li>
+            <li data-i18n="tacBird.screens.screen4Bullet3">Audio and operations log system checks</li>
+            <li data-i18n="tacBird.screens.screen4Bullet4">At-a-glance fault detection during active operations</li>
           </ul>
         </div>
       </div>
@@ -299,36 +331,36 @@
     <section class="section section--grey">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow" data-i18n="desertBird.specs.eyebrow">Specifications</span>
-          <h2 data-i18n="desertBird.specs.title">Technical Details.</h2>
+          <span class="eyebrow" data-i18n="tacBird.specs.eyebrow">Specifications</span>
+          <h2 data-i18n="tacBird.specs.title">Technical Details.</h2>
         </div>
-        <div class="db-specs__layout">
-        <div class="db-specs reveal">
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg><span data-i18n="desertBird.specs.row1Name">Form Factor</span></span><span class="spec-value" data-i18n="desertBird.specs.row1Value">Ruggedised transport case — resistant to dust, harsh terrain, and shock</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="desertBird.specs.row2Name">Displays</span></span><span class="spec-value" data-i18n="desertBird.specs.row2Value">3× built-in 21" displays (16:9), up to 1000 NITS, dynamic split-screen layouts</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg><span data-i18n="desertBird.specs.row3Name">Processor</span></span><span class="spec-value" data-i18n="desertBird.specs.row3Value">Intel Core i7-11800H</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="desertBird.specs.row4Name">Graphics</span></span><span class="spec-value" data-i18n="desertBird.specs.row4Value">NVIDIA GeForce RTX 4060</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg><span data-i18n="desertBird.specs.row5Name">System Storage</span></span><span class="spec-value" data-i18n="desertBird.specs.row5Value">1TB internal SSD</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span data-i18n="desertBird.specs.row6Name">Recording Storage</span></span><span class="spec-value" data-i18n="desertBird.specs.row6Value">Designated bay for 4TB removable external hard drive — hot-swappable</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg><span data-i18n="desertBird.specs.row7Name">Power</span></span><span class="spec-value" data-i18n="desertBird.specs.row7Value">Internal backup battery — up to 2 hours of continuous operation without external power</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span data-i18n="desertBird.specs.row8Name">Connectivity</span></span><span class="spec-value" data-i18n="desertBird.specs.row8Value">Built-in dedicated router, 1× LAN (RJ45) port, external antennas for field reception, encrypted SRT (point-to-point) live transmission with daily-rotating password</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span data-i18n="desertBird.specs.row9Name">Video Inputs</span></span><span class="spec-value" data-i18n="desertBird.specs.row9Value">4× HDMI inputs for simultaneous drone/sensor feeds, with parallel recording in original quality</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span data-i18n="desertBird.specs.row10Name">Video Outputs</span></span><span class="spec-value" data-i18n="desertBird.specs.row10Value">3× HDMI outputs (1× extended display, 2× duplicated) for external screens</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6V7z"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="desertBird.specs.row11Name">I/O &amp; Charging</span></span><span class="spec-value" data-i18n="desertBird.specs.row11Value">Built-in keyboard &amp; mouse, 4× USB-A data ports, 4× USB-A charging ports, 4× USB-C charging ports</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span data-i18n="desertBird.specs.row12Name">Audio</span></span><span class="spec-value" data-i18n="desertBird.specs.row12Value">Built-in microphone and speaker for environmental recording and playback</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg><span data-i18n="desertBird.specs.row13Name">Operations Log</span></span><span class="spec-value" data-i18n="desertBird.specs.row13Value">Synchronized event &amp; video log with daily CSV export</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg><span data-i18n="desertBird.specs.row14Name">OS</span></span><span class="spec-value" data-i18n="desertBird.specs.row14Value">Windows 10</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.9-2.5L19.4 9.5A2 2 0 0 0 17.5 8z"/></svg><span data-i18n="desertBird.specs.row15Name">Weight</span></span><span class="spec-value" data-i18n="desertBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg><span data-i18n="desertBird.specs.row16Name">Temperature Range</span></span><span class="spec-value" data-i18n="desertBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
-          <div class="db-specs__row"><span class="db-specs__name"><svg class="db-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span data-i18n="desertBird.specs.row17Name">Dimensions</span></span><span class="spec-value" data-i18n="desertBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
+        <div class="tb-specs__layout">
+        <div class="tb-specs reveal">
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg><span data-i18n="tacBird.specs.row1Name">Form Factor</span></span><span class="spec-value" data-i18n="tacBird.specs.row1Value">Ruggedised transport case — resistant to dust, harsh terrain, and shock</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="tacBird.specs.row2Name">Displays</span></span><span class="spec-value" data-i18n="tacBird.specs.row2Value">3× built-in 21" displays (16:9), up to 1000 NITS, dynamic split-screen layouts</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg><span data-i18n="tacBird.specs.row3Name">Processor</span></span><span class="spec-value" data-i18n="tacBird.specs.row3Value">Intel Core i7-11800H</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="tacBird.specs.row4Name">Graphics</span></span><span class="spec-value" data-i18n="tacBird.specs.row4Value">NVIDIA GeForce RTX 4060</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg><span data-i18n="tacBird.specs.row5Name">System Storage</span></span><span class="spec-value" data-i18n="tacBird.specs.row5Value">1TB internal SSD</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span data-i18n="tacBird.specs.row6Name">Recording Storage</span></span><span class="spec-value" data-i18n="tacBird.specs.row6Value">Designated bay for 4TB removable external hard drive — hot-swappable</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg><span data-i18n="tacBird.specs.row7Name">Power</span></span><span class="spec-value" data-i18n="tacBird.specs.row7Value">Internal backup battery — up to 2 hours of continuous operation without external power</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span data-i18n="tacBird.specs.row8Name">Connectivity</span></span><span class="spec-value" data-i18n="tacBird.specs.row8Value">Built-in dedicated router, 1× LAN (RJ45) port, external antennas for field reception, encrypted SRT (point-to-point) live transmission with daily-rotating password</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span data-i18n="tacBird.specs.row9Name">Video Inputs</span></span><span class="spec-value" data-i18n="tacBird.specs.row9Value">4× HDMI inputs for simultaneous drone/sensor feeds, with parallel recording in original quality</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span data-i18n="tacBird.specs.row10Name">Video Outputs</span></span><span class="spec-value" data-i18n="tacBird.specs.row10Value">3× HDMI outputs (1× extended display, 2× duplicated) for external screens</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6V7z"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="tacBird.specs.row11Name">I/O &amp; Charging</span></span><span class="spec-value" data-i18n="tacBird.specs.row11Value">Built-in keyboard &amp; mouse, 4× USB-A data ports, 4× USB-A charging ports, 4× USB-C charging ports</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span data-i18n="tacBird.specs.row12Name">Audio</span></span><span class="spec-value" data-i18n="tacBird.specs.row12Value">Built-in microphone and speaker for environmental recording and playback</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg><span data-i18n="tacBird.specs.row13Name">Operations Log</span></span><span class="spec-value" data-i18n="tacBird.specs.row13Value">Synchronized event &amp; video log with daily CSV export</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg><span data-i18n="tacBird.specs.row14Name">OS</span></span><span class="spec-value" data-i18n="tacBird.specs.row14Value">Windows 10</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.9-2.5L19.4 9.5A2 2 0 0 0 17.5 8z"/></svg><span data-i18n="tacBird.specs.row15Name">Weight</span></span><span class="spec-value" data-i18n="tacBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg><span data-i18n="tacBird.specs.row16Name">Temperature Range</span></span><span class="spec-value" data-i18n="tacBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
+          <div class="tb-specs__row"><span class="tb-specs__name"><svg class="tb-specs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span data-i18n="tacBird.specs.row17Name">Dimensions</span></span><span class="spec-value" data-i18n="tacBird.specs.placeholder">[PLACEHOLDER — client to provide]</span></div>
         </div>
 
-          <div class="db-specs__photos reveal">
-            <div class="db-specs__photo">
-              <img src="images/desert-bird/specs-photo-1.webp" alt="Desert Bird unit photo 1" loading="lazy" data-i18n-alt="desertBird.specs.photo1Alt" onerror="this.parentElement.classList.add('img-placeholder');this.outerHTML='Image 1'">
+          <div class="tb-specs__photos reveal">
+            <div class="tb-specs__photo">
+              <img src="images/tacbird/specs-photo-1.webp" alt="TacBird unit photo 1" loading="lazy" data-i18n-alt="tacBird.specs.photo1Alt" onerror="this.parentElement.classList.add('img-placeholder');this.outerHTML='Image 1'">
             </div>
-            <div class="db-specs__photo">
-              <img src="images/desert-bird/specs-photo-2.webp" alt="Desert Bird unit photo 2" loading="lazy" data-i18n-alt="desertBird.specs.photo2Alt" onerror="this.parentElement.classList.add('img-placeholder');this.outerHTML='Image 2'">
+            <div class="tb-specs__photo">
+              <img src="images/tacbird/specs-photo-2.webp" alt="TacBird unit photo 2" loading="lazy" data-i18n-alt="tacBird.specs.photo2Alt" onerror="this.parentElement.classList.add('img-placeholder');this.outerHTML='Image 2'">
             </div>
           </div>
         </div>
@@ -339,27 +371,27 @@
     <section class="section">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <span class="eyebrow" data-i18n="desertBird.downloads.eyebrow">Resources</span>
-          <h2 data-i18n="desertBird.downloads.title">Downloads.</h2>
+          <span class="eyebrow" data-i18n="tacBird.downloads.eyebrow">Resources</span>
+          <h2 data-i18n="tacBird.downloads.title">Downloads.</h2>
         </div>
-        <div class="db-downloads__grid reveal-stagger">
-          <div class="card db-download">
-            <svg class="db-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
-            <h3 data-i18n="desertBird.downloads.card1Title">Product Datasheet</h3>
-            <span class="db-download__meta">PDF &middot; — MB</span>
-            <button class="btn btn--disabled" disabled data-i18n="desertBird.downloads.comingSoon">Coming Soon</button>
+        <div class="tb-downloads__grid reveal-stagger">
+          <div class="card tb-download">
+            <svg class="tb-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            <h3 data-i18n="tacBird.downloads.card1Title">Product Datasheet</h3>
+            <span class="tb-download__meta">PDF &middot; — MB</span>
+            <button class="btn btn--disabled" disabled data-i18n="tacBird.downloads.comingSoon">Coming Soon</button>
           </div>
-          <div class="card db-download">
-            <svg class="db-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
-            <h3 data-i18n="desertBird.downloads.card2Title">Software Overview</h3>
-            <span class="db-download__meta">PDF &middot; — MB</span>
-            <button class="btn btn--disabled" disabled data-i18n="desertBird.downloads.comingSoon">Coming Soon</button>
+          <div class="card tb-download">
+            <svg class="tb-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            <h3 data-i18n="tacBird.downloads.card2Title">Software Overview</h3>
+            <span class="tb-download__meta">PDF &middot; — MB</span>
+            <button class="btn btn--disabled" disabled data-i18n="tacBird.downloads.comingSoon">Coming Soon</button>
           </div>
-          <div class="card db-download">
-            <svg class="db-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
-            <h3 data-i18n="desertBird.downloads.card3Title">Integration Guide</h3>
-            <span class="db-download__meta">PDF &middot; — MB</span>
-            <button class="btn btn--disabled" disabled data-i18n="desertBird.downloads.comingSoon">Coming Soon</button>
+          <div class="card tb-download">
+            <svg class="tb-download__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+            <h3 data-i18n="tacBird.downloads.card3Title">Integration Guide</h3>
+            <span class="tb-download__meta">PDF &middot; — MB</span>
+            <button class="btn btn--disabled" disabled data-i18n="tacBird.downloads.comingSoon">Coming Soon</button>
           </div>
         </div>
       </div>
@@ -367,134 +399,134 @@
 
     <!-- ============ 6.8 FAQ — White ============ -->
     <section class="section section--grey">
-      <div class="container db-faq">
+      <div class="container tb-faq">
         <div class="section-header reveal">
-          <span class="eyebrow" data-i18n="desertBird.faq.eyebrow">FAQ</span>
-          <h2 data-i18n="desertBird.faq.title">Frequently Asked Questions.</h2>
+          <span class="eyebrow" data-i18n="tacBird.faq.eyebrow">FAQ</span>
+          <h2 data-i18n="tacBird.faq.title">Frequently Asked Questions.</h2>
         </div>
         <div class="faq reveal">
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">
-                <span data-i18n="desertBird.faq.q1">[PLACEHOLDER — Question 1: How quickly can Desert Bird be deployed?]</span>
+                <span data-i18n="tacBird.faq.q1">[PLACEHOLDER — Question 1: How quickly can TacBird be deployed?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><p data-i18n="tacBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
-                <span data-i18n="desertBird.faq.q2">[PLACEHOLDER — Question 2: What drones is the system compatible with?]</span>
+                <span data-i18n="tacBird.faq.q2">What drones is the system compatible with?</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><p data-i18n="tacBird.faq.a2">TacBird integrates natively with Autel and DJI drone platforms, streaming live location and telemetry — including position, altitude, heading, speed, and battery — directly onto the operational map.</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
-                <span data-i18n="desertBird.faq.q3">[PLACEHOLDER — Question 3: How long does the system run on battery power?]</span>
+                <span data-i18n="tacBird.faq.q3">[PLACEHOLDER — Question 3: How long does the system run on battery power?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><p data-i18n="tacBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
-                <span data-i18n="desertBird.faq.q4">[PLACEHOLDER — Question 4: What environmental conditions is it rated for?]</span>
+                <span data-i18n="tacBird.faq.q4">[PLACEHOLDER — Question 4: What environmental conditions is it rated for?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4"><p data-i18n="tacBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5">
-                <span data-i18n="desertBird.faq.q5">[PLACEHOLDER — Question 5: Can the software integrate with existing C2 systems?]</span>
+                <span data-i18n="tacBird.faq.q5">[PLACEHOLDER — Question 5: Can the software integrate with existing C2 systems?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5"><p data-i18n="tacBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6">
-                <span data-i18n="desertBird.faq.q6">[PLACEHOLDER — Question 6: What training is provided with the system?]</span>
+                <span data-i18n="tacBird.faq.q6">[PLACEHOLDER — Question 6: What training is provided with the system?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6"><p data-i18n="tacBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-7" aria-expanded="false" aria-controls="faq-answer-7">
-                <span data-i18n="desertBird.faq.q7">[PLACEHOLDER — Question 7: Is the system export-controlled?]</span>
+                <span data-i18n="tacBird.faq.q7">[PLACEHOLDER — Question 7: Is the system export-controlled?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7"><p data-i18n="tacBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
           <div class="faq-item">
             <h3>
               <button class="faq-item__question" id="faq-question-8" aria-expanded="false" aria-controls="faq-answer-8">
-                <span data-i18n="desertBird.faq.q8">[PLACEHOLDER — Question 8: How do I request a demonstration?]</span>
+                <span data-i18n="tacBird.faq.q8">[PLACEHOLDER — Question 8: How do I request a demonstration?]</span>
                 <svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </h3>
-            <div class="faq-item__answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
+            <div class="faq-item__answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8"><p data-i18n="tacBird.faq.answerPlaceholder">[PLACEHOLDER — client to fill in.]</p></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ 6.9 Use Cases — Dark Navy ============ -->
-    <section class="section section--dark db-usecases">
+    <section class="section section--dark tb-usecases">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow eyebrow--teal" data-i18n="desertBird.usecases.eyebrow">Use Cases</span>
-          <h2 data-i18n="desertBird.usecases.title">Operational Applications.</h2>
+          <span class="eyebrow eyebrow--teal" data-i18n="tacBird.usecases.eyebrow">Use Cases</span>
+          <h2 data-i18n="tacBird.usecases.title">Operational Applications.</h2>
         </div>
-        <div class="db-usecases__grid reveal-stagger">
-          <div class="db-usecase">
+        <div class="tb-usecases__grid reveal-stagger">
+          <div class="tb-usecase">
             <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=60" alt="" loading="lazy" onerror="this.remove()">
-            <div class="db-usecase__overlay"></div>
-            <div class="db-usecase__body">
-              <h3 data-i18n="desertBird.usecases.case1Title">Border Security</h3>
-              <p data-i18n="desertBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
+            <div class="tb-usecase__overlay"></div>
+            <div class="tb-usecase__body">
+              <h3 data-i18n="tacBird.usecases.case1Title">Border Security</h3>
+              <p data-i18n="tacBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
             </div>
           </div>
-          <div class="db-usecase">
+          <div class="tb-usecase">
             <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=60" alt="" loading="lazy" onerror="this.remove()">
-            <div class="db-usecase__overlay"></div>
-            <div class="db-usecase__body">
-              <h3 data-i18n="desertBird.usecases.case2Title">Critical Infrastructure</h3>
-              <p data-i18n="desertBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
+            <div class="tb-usecase__overlay"></div>
+            <div class="tb-usecase__body">
+              <h3 data-i18n="tacBird.usecases.case2Title">Critical Infrastructure</h3>
+              <p data-i18n="tacBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
             </div>
           </div>
-          <div class="db-usecase">
+          <div class="tb-usecase">
             <img src="https://images.unsplash.com/photo-1487887235947-a955ef187fcc?auto=format&fit=crop&w=800&q=60" alt="" loading="lazy" onerror="this.remove()">
-            <div class="db-usecase__overlay"></div>
-            <div class="db-usecase__body">
-              <h3 data-i18n="desertBird.usecases.case3Title">Force Protection</h3>
-              <p data-i18n="desertBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
+            <div class="tb-usecase__overlay"></div>
+            <div class="tb-usecase__body">
+              <h3 data-i18n="tacBird.usecases.case3Title">Force Protection</h3>
+              <p data-i18n="tacBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
             </div>
           </div>
-          <div class="db-usecase">
+          <div class="tb-usecase">
             <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?auto=format&fit=crop&w=800&q=60" alt="" loading="lazy" onerror="this.remove()">
-            <div class="db-usecase__overlay"></div>
-            <div class="db-usecase__body">
-              <h3 data-i18n="desertBird.usecases.case4Title">Expeditionary Operations</h3>
-              <p data-i18n="desertBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
+            <div class="tb-usecase__overlay"></div>
+            <div class="tb-usecase__body">
+              <h3 data-i18n="tacBird.usecases.case4Title">Expeditionary Operations</h3>
+              <p data-i18n="tacBird.usecases.placeholder">[PLACEHOLDER — one-line description]</p>
             </div>
           </div>
         </div>
-        <div class="db-cta reveal">
-          <h2 data-i18n="desertBird.cta.title">Ready to Deploy Desert Bird?</h2>
-          <div class="db-cta__buttons">
-            <a href="contact.html" class="btn btn--primary" data-i18n="desertBird.cta.requestDemo">Request a Demo</a>
-            <a href="contact.html" class="btn btn--white" data-i18n="desertBird.cta.contactSales">Contact Sales</a>
+        <div class="tb-cta reveal">
+          <h2 data-i18n="tacBird.cta.title">Ready to Deploy TacBird?</h2>
+          <div class="tb-cta__buttons">
+            <a href="contact.html" class="btn btn--primary" data-i18n="tacBird.cta.requestDemo">Request a Demo</a>
+            <a href="contact.html" class="btn btn--white" data-i18n="tacBird.cta.contactSales">Contact Sales</a>
           </div>
         </div>
       </div>
@@ -522,7 +554,7 @@
       <div>
         <h4 class="footer__heading" data-i18n="footer.products">Products</h4>
         <ul class="footer__links">
-          <li><a href="desert-bird.html">Desert Bird</a></li>
+          <li><a href="tacbird.html">TacBird</a></li>
           <li><a href="orion.html">ORION</a></li>
         </ul>
       </div>
@@ -551,16 +583,139 @@
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <span data-i18n="footer.copyright">&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
-        <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
+        <div class="footer__bottom-links">
+          <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <button class="footer__cookie-manage" data-cookie-manage-trigger type="button">Manage Cookies</button>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- ============ Accessibility Widget ============ -->
+  <div class="a11y-widget">
+    <button class="a11y-trigger" id="a11yTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" aria-label="Open accessibility options">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <circle cx="12" cy="8" r="1.4" fill="currentColor" stroke="none"/>
+        <path d="M6 10.3c2-.7 4-1 6-1s4 .3 6 1"/>
+        <path d="M12 9.3V13l-2.4 5.4"/>
+        <path d="M12 13l2.4 5.4"/>
+      </svg>
+    </button>
+    <div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-label="Accessibility" aria-hidden="true">
+      <div class="a11y-panel__header">
+        <span class="a11y-panel__title">Accessibility</span>
+        <button class="a11y-panel__close" id="a11yClose" type="button" aria-label="Close accessibility panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="a11y-panel__body">
+        <button class="a11y-option" type="button" data-a11y-toggle="bc" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span>
+          <span class="a11y-option__label">B&amp;C</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="contrastDark" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="a11y-option__label">Contrasts Dark</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="contrastWhite" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+          <span class="a11y-option__label">Contrasts White</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="stopMovement" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 13v-1.5a1.5 1.5 0 0 1 3 0V17a5 5 0 0 1-5 5h-2.5a5 5 0 0 1-4.2-2.28L6 16.5c-.5-.83-.24-1.9.6-2.4.77-.46 1.75-.28 2.32.42L10 16"/></svg></span>
+          <span class="a11y-option__label">Stop Movement</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="readableFont" aria-pressed="false">
+          <span class="a11y-option__icon">A</span>
+          <span class="a11y-option__label">Readable Font</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="underlineLinks" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6"/><path d="M11 6l.9-.9a4 4 0 1 1 5.7 5.7l-2 2"/><path d="M13 18l-.9.9a4 4 0 1 1-5.7-5.7l2-2"/></svg></span>
+          <span class="a11y-option__label">Underline Links</span>
+        </button>
+        <div class="a11y-fontsize">
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--sm" type="button" data-a11y-fontsize="sm" aria-label="Small text size" aria-pressed="false">A</button>
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--md" type="button" data-a11y-fontsize="md" aria-label="Medium text size" aria-pressed="true">A</button>
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--lg" type="button" data-a11y-fontsize="lg" aria-label="Large text size" aria-pressed="false">A</button>
+        </div>
+        <button class="a11y-cancel" id="a11yCancel" type="button">
+          <span class="a11y-option__icon a11y-option__icon--cancel">&times;</span>
+          <span>Cancel accessibility</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Cookie Consent ============ -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent" hidden>
+    <div class="cookie-banner__inner">
+      <p class="cookie-banner__text">We use cookies to improve your experience and analyze site traffic. Read our <a href="cookie-policy.html">Cookie Policy</a> to learn more.</p>
+      <div class="cookie-banner__actions">
+        <button class="btn btn--secondary cookie-banner__manage" id="cookieManageBtn" data-cookie-manage-trigger type="button">Manage Cookies</button>
+        <button class="btn btn--primary" id="cookieAcceptBtn" type="button">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cookie-modal" id="cookieModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Manage Cookies">
+    <div class="cookie-modal__overlay" id="cookieModalOverlay"></div>
+    <div class="cookie-modal__inner">
+      <div class="cookie-modal__header">
+        <h2>Manage Cookies</h2>
+        <button class="cookie-modal__close" id="cookieModalClose" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cookie-modal__body">
+        <p class="cookie-modal__intro">Choose which categories of cookies you allow. Necessary cookies are always active as they are required for the site to function.</p>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Necessary</span>
+            <span class="cookie-toggle cookie-toggle--locked" aria-hidden="true"><span class="cookie-toggle__dot"></span></span>
+          </div>
+          <p class="cookie-category__desc">Required for core site functionality, such as navigation and security. Cannot be disabled.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Functional</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="functional" aria-label="Functional cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Remember preferences such as language and display settings.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Analytics</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="analytics" aria-label="Analytics cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Help us understand how visitors use the site so we can improve it.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Marketing</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="marketing" aria-label="Marketing cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Used to deliver relevant advertising and measure campaign performance.</p>
+        </div>
+      </div>
+      <div class="cookie-modal__footer">
+        <button class="btn btn--secondary" id="cookieRejectBtn" type="button">Reject All</button>
+        <button class="btn btn--primary" id="cookieSaveBtn" type="button">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
 
   <script src="js/navbar.js"></script>
   <script src="js/scroll-reveal.js"></script>
   <script src="js/faq.js"></script>
   <script src="js/video.js"></script>
-  <script src="js/i18n/he.js"></script>
-  <script src="js/i18n.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/cookie-consent.js"></script>
 </body>
 </html>
