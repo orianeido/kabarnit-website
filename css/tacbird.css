@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Desert Bird Page (PRD Section 6)
+   Kabarnit Pro-Tech — TacBird Page (PRD Section 6)
    ========================================================================== */
 
 /* ---- 6.2 Product hero — dark, full viewport ---- */
 
-.db-hero {
+.tb-hero {
   position: relative;
   min-height: 100vh;
   display: flex;
@@ -13,39 +13,39 @@
   overflow: hidden;
 }
 
-.db-hero__bg {
+.tb-hero__bg {
   position: absolute;
   inset: 0;
-  background-image: url('../images/desert-bird/desert-bird-main.webp');
+  background-image: url('../images/tacbird/tacbird-main.webp');
   background-size: cover;
   background-position: center;
 }
 
-.db-hero__overlay {
+.tb-hero__overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(10, 14, 26, 0.35), rgba(10, 14, 26, 0.65));
 }
 
-.db-hero__content {
+.tb-hero__content {
   position: relative;
   z-index: 1;
   text-align: center;
   width: 100%;
 }
 
-.db-hero__title {
+.tb-hero__title {
   color: var(--white);
   margin-bottom: var(--space-2);
 }
 
-.db-hero__sub {
+.tb-hero__sub {
   font-size: 19px;
   color: rgba(255, 255, 255, 0.72);
   margin-bottom: var(--space-6);
 }
 
-.db-hero__ctas {
+.tb-hero__ctas {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,25 +55,25 @@
 
 /* ---- 6.3 About the system ---- */
 
-.db-about__copy {
+.tb-about__copy {
   margin-bottom: var(--space-8);
 }
 
-.db-about__copy p {
+.tb-about__copy p {
   margin-bottom: var(--space-3);
 }
 
-.db-about__benefits {
+.tb-about__benefits {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--grid-gap);
 }
 
-.db-about__benefit {
+.tb-about__benefit {
   transition: transform var(--transition-hover), box-shadow var(--transition-hover);
 }
 
-.db-about__icon {
+.tb-about__icon {
   width: 40px;
   height: 40px;
   color: var(--blue-600);
@@ -81,72 +81,72 @@
   transition: transform var(--transition-hover), color var(--transition-hover);
 }
 
-.db-about__benefit:hover .db-about__icon {
+.tb-about__benefit:hover .tb-about__icon {
   transform: scale(1.15);
   color: var(--blue-700);
 }
 
-.db-about__benefit strong {
+.tb-about__benefit strong {
   display: block;
   margin-bottom: 4px;
   color: var(--grey-900);
   font-weight: 600;
 }
 
-.db-about__benefit span {
+.tb-about__benefit span {
   font-size: 14px;
   color: var(--grey-500);
 }
 
 /* ---- 6.4 Software features — 2×2 card grid ---- */
 
-.db-features__grid {
+.tb-features__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--grid-gap);
 }
 
-.db-feature__icon {
+.tb-feature__icon {
   width: 32px;
   height: 32px;
   color: var(--blue-600);
   margin-bottom: var(--space-2);
 }
 
-.db-feature h3 {
+.tb-feature h3 {
   margin-bottom: var(--space-1);
 }
 
-.db-feature p {
+.tb-feature p {
   font-size: 15px;
   color: var(--grey-500);
 }
 
 /* ---- 6.5 Screen sections — image 60% / text 40%, alternating ---- */
 
-.db-screen {
+.tb-screen {
   display: grid;
   grid-template-columns: 60% 1fr;
   gap: var(--space-8);
   align-items: center;
 }
 
-.db-screen--flip .db-screen__media {
+.tb-screen--flip .tb-screen__media {
   order: 2;
 }
 
-.db-screen--flip .db-screen__text {
+.tb-screen--flip .tb-screen__text {
   order: 1;
 }
 
-.db-screen__bezel {
+.tb-screen__bezel {
   background: var(--dark-card);
   border-radius: var(--radius-card);
   padding: var(--space-2);
   box-shadow: var(--shadow-card);
 }
 
-.db-screen__ui {
+.tb-screen__ui {
   aspect-ratio: 16 / 9;
   width: 100%;
   display: block;
@@ -155,20 +155,20 @@
   border: none;
 }
 
-.db-screen__text h3 {
+.tb-screen__text h3 {
   margin-bottom: var(--space-2);
 }
 
-.db-screen__text p {
+.tb-screen__text p {
   margin-bottom: var(--space-2);
   font-size: 15px;
 }
 
-.db-screen__bullets {
+.tb-screen__bullets {
   margin-top: var(--space-2);
 }
 
-.db-screen__bullets li {
+.tb-screen__bullets li {
   position: relative;
   padding-left: var(--space-3);
   margin-bottom: var(--space-1);
@@ -176,7 +176,7 @@
   color: var(--grey-700);
 }
 
-.db-screen__bullets li::before {
+.tb-screen__bullets li::before {
   content: '';
   position: absolute;
   left: 0;
@@ -189,33 +189,33 @@
 
 /* ---- 6.6 Technical specs table ---- */
 
-.db-specs__layout {
+.tb-specs__layout {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: var(--space-10);
   align-items: start;
 }
 
-.db-specs {
+.tb-specs {
   border-radius: var(--radius-card);
   overflow: hidden;
   border: 1px solid var(--grey-200);
   background: var(--white);
 }
 
-.db-specs__photos {
+.tb-specs__photos {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.db-specs__photo {
+.tb-specs__photo {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-card);
   overflow: hidden;
 }
 
-.db-specs__photo img {
+.tb-specs__photo img {
   display: block;
   width: 100%;
   height: 100%;
@@ -223,24 +223,24 @@
 }
 
 @media (max-width: 900px) {
-  .db-specs__layout {
+  .tb-specs__layout {
     grid-template-columns: 1fr;
     gap: var(--space-6);
   }
 }
 
-.db-specs__row {
+.tb-specs__row {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: var(--space-3);
   padding: 14px var(--space-3);
 }
 
-.db-specs__row:nth-child(even) {
+.tb-specs__row:nth-child(even) {
   background: var(--grey-50);
 }
 
-.db-specs__name {
+.tb-specs__name {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -248,7 +248,7 @@
   font-size: 14px;
 }
 
-.db-specs__icon {
+.tb-specs__icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -257,26 +257,26 @@
 
 /* ---- 6.7 Downloads ---- */
 
-.db-downloads__grid {
+.tb-downloads__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--grid-gap);
 }
 
-.db-download {
+.tb-download {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-1);
 }
 
-.db-download__icon {
+.tb-download__icon {
   width: 32px;
   height: 32px;
   color: var(--blue-600);
 }
 
-.db-download__meta {
+.tb-download__meta {
   font-size: 13px;
   color: var(--grey-500);
   margin-bottom: var(--space-2);
@@ -284,7 +284,7 @@
 
 /* ---- 6.8 FAQ — borderless accordion with dividers ---- */
 
-.db-faq {
+.tb-faq {
   max-width: 880px;
 }
 
@@ -350,13 +350,13 @@
 
 /* ---- 6.9 Use cases — dark navy ---- */
 
-.db-usecases__grid {
+.tb-usecases__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-3);
 }
 
-.db-usecase {
+.tb-usecase {
   position: relative;
   aspect-ratio: 3 / 4;
   border-radius: var(--radius-card);
@@ -364,7 +364,7 @@
   background: var(--dark-card);
 }
 
-.db-usecase img {
+.tb-usecase img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -373,22 +373,22 @@
   transition: transform var(--transition-hover);
 }
 
-.db-usecase:hover img {
+.tb-usecase:hover img {
   transform: scale(1.05);
 }
 
-.db-usecase__overlay {
+.tb-usecase__overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(10, 14, 26, 0.1) 30%, rgba(10, 14, 26, 0.85) 100%);
   transition: background var(--transition-hover);
 }
 
-.db-usecase:hover .db-usecase__overlay {
+.tb-usecase:hover .tb-usecase__overlay {
   background: linear-gradient(180deg, rgba(10, 14, 26, 0) 30%, rgba(10, 14, 26, 0.75) 100%);
 }
 
-.db-usecase__body {
+.tb-usecase__body {
   position: absolute;
   left: 0;
   right: 0;
@@ -396,29 +396,29 @@
   padding: var(--space-3);
 }
 
-.db-usecase__body h3 {
+.tb-usecase__body h3 {
   font-size: 19px;
   color: var(--white);
   margin-bottom: 4px;
 }
 
-.db-usecase__body p {
+.tb-usecase__body p {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.65);
 }
 
 /* ---- Final CTA band ---- */
 
-.db-cta {
+.tb-cta {
   margin-top: var(--space-15);
   text-align: center;
 }
 
-.db-cta h2 {
+.tb-cta h2 {
   margin-bottom: var(--space-4);
 }
 
-.db-cta__buttons {
+.tb-cta__buttons {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -429,50 +429,50 @@
 /* ---- Responsive ---- */
 
 @media (max-width: 1024px) {
-  .db-about__benefits {
+  .tb-about__benefits {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .db-screen {
+  .tb-screen {
     grid-template-columns: 1fr;
     gap: var(--space-4);
   }
 
-  .db-screen--flip .db-screen__media {
+  .tb-screen--flip .tb-screen__media {
     order: 1;
   }
 
-  .db-screen--flip .db-screen__text {
+  .tb-screen--flip .tb-screen__text {
     order: 2;
   }
 
-  .db-usecases__grid {
+  .tb-usecases__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
-  .db-features__grid,
-  .db-downloads__grid {
+  .tb-features__grid,
+  .tb-downloads__grid {
     grid-template-columns: 1fr;
   }
 
-  .db-specs__row {
+  .tb-specs__row {
     grid-template-columns: 1fr;
     gap: 4px;
   }
 }
 
 @media (max-width: 560px) {
-  .db-about__benefits {
+  .tb-about__benefits {
     grid-template-columns: 1fr;
   }
 
-  .db-usecases__grid {
+  .tb-usecases__grid {
     grid-template-columns: 1fr;
   }
 
-  .db-usecase {
+  .tb-usecase {
     aspect-ratio: 16 / 10;
   }
 }
