@@ -59,6 +59,10 @@
   margin-bottom: var(--space-1);
 }
 
+.careers-position__main h3 a:hover {
+  text-decoration: underline;
+}
+
 .careers-position__tags {
   display: flex;
   gap: var(--space-1);
