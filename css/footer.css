@@ -11,7 +11,7 @@
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
   gap: var(--grid-gap);
   padding-bottom: var(--space-8);
 }
@@ -52,13 +52,20 @@
 }
 
 .footer__links a {
+  display: inline-block;
   font-size: 14px;
   color: rgba(255, 255, 255, 0.75);
-  transition: color var(--transition-hover);
+  transition: color var(--transition-hover), transform var(--transition-hover);
 }
 
 .footer__links a:hover {
   color: var(--white);
+  transform: translateX(3px);
+}
+
+.footer__links a:active {
+  transform: translateX(3px) scale(0.97);
+  transition: transform var(--transition-press);
 }
 
 .footer__contact {
@@ -69,6 +76,7 @@
 .footer__contact a {
   color: var(--white);
   font-weight: 500;
+  transition: color var(--transition-hover);
 }
 
 .footer__contact a:hover {
@@ -97,6 +105,12 @@
   border-color: var(--teal-400);
   background: var(--teal-400);
   color: var(--dark-navy);
+  transform: translateY(-2px);
+}
+
+.footer__social a:active {
+  transform: translateY(-2px) scale(0.9);
+  transition: transform var(--transition-press);
 }
 
 .footer__social svg {
@@ -123,6 +137,7 @@
 
 .footer__bottom-inner a {
   color: rgba(255, 255, 255, 0.6);
+  transition: color var(--transition-hover);
 }
 
 .footer__bottom-inner a:hover {
@@ -143,10 +158,16 @@
   font-family: inherit;
   color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
+  transition: color var(--transition-hover), opacity var(--transition-press);
 }
 
 .footer__cookie-manage:hover {
   color: var(--white);
+}
+
+.footer__cookie-manage:active {
+  opacity: 0.6;
+  transition: opacity var(--transition-press);
 }
 
 @media (max-width: 600px) {

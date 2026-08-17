@@ -49,8 +49,8 @@
 
   <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
 
-  <!-- ============ Floating Pill Navbar ============ -->
-  <header class="navbar" id="navbar">
+  <!-- ============ Navbar — transparent-to-solid on scroll ============ -->
+  <header class="navbar navbar--on-dark" id="navbar">
     <div class="navbar__inner">
       <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home" data-i18n-aria-label="nav.logoAria">
         <img src="images/logo.svg" alt="Kabarnit Pro-Tech" onerror="this.outerHTML='<span class=&quot;navbar__logo-fallback&quot;>KABARNIT</span>'">
@@ -67,7 +67,7 @@
               <img class="navbar__dropdown-thumb" src="images/tacbird/tacbird-logo.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
               <span>
                 <span class="navbar__dropdown-name">TacBird</span>
-                <span class="navbar__dropdown-desc" data-i18n="nav.tacBirdDesc">Mobile surveillance station</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.tacBirdDesc">Rugged C4I system</span>
               </span>
             </a>
             <a href="orion.html">
@@ -75,6 +75,41 @@
               <span>
                 <span class="navbar__dropdown-name">ORION</span>
                 <span class="navbar__dropdown-desc" data-i18n="nav.orionDesc">Drone simulation platform</span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="tacbird.html#usecases" aria-haspopup="true"><span data-i18n="nav.usecases">Use Cases</span>
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <div class="navbar__dropdown">
+            <a href="force-protection.html">
+              <img class="navbar__dropdown-thumb" src="images/usecases/force-protection.jpg" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Force Protection</span>
+                <span class="navbar__dropdown-desc">Perimeter watch, AI-flagged threats</span>
+              </span>
+            </a>
+            <a href="intelligence-missions.html">
+              <img class="navbar__dropdown-thumb" src="images/usecases/intelligence-missions.jpg" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Intelligence Missions</span>
+                <span class="navbar__dropdown-desc">Live feeds, AI detection, shared map</span>
+              </span>
+            </a>
+            <a href="natural-disasters.html">
+              <img class="navbar__dropdown-thumb" src="images/usecases/natural-disasters.jpg" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Natural Disasters</span>
+                <span class="navbar__dropdown-desc">Rapid aerial situational awareness</span>
+              </span>
+            </a>
+            <a href="missing-persons-search.html">
+              <img class="navbar__dropdown-thumb" src="images/usecases/missing-persons-search.jpg" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Missing Persons Search</span>
+                <span class="navbar__dropdown-desc">AI-assisted wide-area search</span>
               </span>
             </a>
           </div>
@@ -99,6 +134,15 @@
           <ul class="navbar__mobile-sublist">
             <li><a href="tacbird.html" class="navbar__mobile-sub">TacBird</a></li>
             <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
+          </ul>
+        </li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label" data-i18n="nav.usecases">Use Cases</span>
+          <ul class="navbar__mobile-sublist">
+            <li><a href="force-protection.html" class="navbar__mobile-sub">Force Protection</a></li>
+            <li><a href="intelligence-missions.html" class="navbar__mobile-sub">Intelligence Missions</a></li>
+            <li><a href="natural-disasters.html" class="navbar__mobile-sub">Natural Disasters</a></li>
+            <li><a href="missing-persons-search.html" class="navbar__mobile-sub">Missing Persons Search</a></li>
           </ul>
         </li>
         <li><a href="about.html" data-i18n="nav.about">About</a></li>
@@ -162,11 +206,11 @@
         <div class="systems__grid reveal-stagger">
           <a href="tacbird.html" class="card systems__card">
             <div class="systems__image">
-              <img src="images/tacbird/tacbird-main.webp" alt="TacBird mobile surveillance station, open and operational" data-i18n-alt="home.systems.tacBirdAlt" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-placeholder img-placeholder--dark systems__image-fallback&quot;>TacBird — image pending</div>'">
+              <img src="images/tacbird/tacbird-main.webp" alt="TacBird rugged C4I system, open and operational" data-i18n-alt="home.systems.tacBirdAlt" loading="lazy" onerror="this.outerHTML='<div class=&quot;img-placeholder img-placeholder--dark systems__image-fallback&quot;>TacBird — image pending</div>'">
             </div>
             <div class="systems__body">
               <h3>TacBird</h3>
-              <p data-i18n="home.systems.tacBirdDesc">TacBird is a multi-asset command, observation, and debriefing system designed for operational field activity</p>
+              <p data-i18n="home.systems.tacBirdDesc">TacBird is a rugged C4I system for drone mission command and control, with 4-input live video, AI object detection, and an interactive map with live drone telemetry — built for rapid deployment in the field.</p>
               <span class="systems__arrow" aria-hidden="true" data-i18n="home.arrowRight">&rarr;</span>
             </div>
           </a>
@@ -275,6 +319,15 @@
         <ul class="footer__links">
           <li><a href="tacbird.html">TacBird</a></li>
           <li><a href="orion.html">ORION</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.usecases">Use Cases</h4>
+        <ul class="footer__links">
+          <li><a href="force-protection.html">Force Protection</a></li>
+          <li><a href="intelligence-missions.html">Intelligence Missions</a></li>
+          <li><a href="natural-disasters.html">Natural Disasters</a></li>
+          <li><a href="missing-persons-search.html">Missing Persons Search</a></li>
         </ul>
       </div>
       <div>
