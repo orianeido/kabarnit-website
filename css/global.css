@@ -154,6 +154,15 @@ section[id],
   transform: translateY(-1px);
 }
 
+/* Respond the instant the button is pressed, not on release — feedback
+   starts immediately and settles faster than the hover motion. */
+.btn--primary:active,
+.btn--secondary:active,
+.btn--white:active {
+  transform: scale(0.97);
+  transition: transform var(--transition-press);
+}
+
 .btn--ghost {
   background: none;
   color: var(--blue-600);
@@ -224,6 +233,14 @@ section[id],
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-card-hover);
+}
+
+/* Only clickable cards get press feedback — a card that isn't an
+   affordance shouldn't react to a tap that does nothing. */
+a.card:active,
+button.card:active {
+  transform: translateY(-1px) scale(0.99);
+  transition: transform var(--transition-press);
 }
 
 /* ---- Tags / badges ---- */

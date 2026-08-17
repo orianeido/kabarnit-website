@@ -62,9 +62,13 @@
   --shadow-nav: 0 4px 24px rgba(0, 0, 0, 0.08);
   --shadow-nav-scrolled: 0 8px 32px rgba(0, 0, 0, 0.12);
 
-  /* ---- Motion ---- */
-  --transition-hover: 0.25s ease;
-  --transition-reveal: 0.5s ease-out;
+  /* ---- Motion ----
+     Spring-like easing (critically damped — no overshoot), not linear/ease.
+     Nothing on this site is gesture-driven, so we never add bounce. */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-hover: 0.28s var(--ease-spring);
+  --transition-reveal: 0.6s var(--ease-spring);
+  --transition-press: 0.12s var(--ease-spring);
 }
 
 @media (max-width: 1024px) {

@@ -118,7 +118,23 @@
   }
 
   .card:hover,
-  .btn:hover {
+  .btn:hover,
+  .btn--primary:active,
+  .btn--secondary:active,
+  .btn--white:active,
+  a.card:active,
+  button.card:active {
     transform: none;
+  }
+
+  .video-modal__inner,
+  .video-modal.open .video-modal__inner {
+    transform: none;
+  }
+
+  .navbar__dropdown,
+  .has-dropdown:hover .navbar__dropdown,
+  .has-dropdown:focus-within .navbar__dropdown {
+    transform: translateX(-50%);
   }
 }
