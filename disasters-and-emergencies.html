@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var lang = localStorage.getItem('kabarnit-lang') || 'en';
+      document.documentElement.lang = lang === 'he' ? 'he' : 'en';
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var a11y = JSON.parse(localStorage.getItem('kabarnit-a11y')) || {};
+        var html = document.documentElement;
+        if (a11y.bc) html.classList.add('a11y-bc');
+        if (a11y.contrastDark) html.classList.add('a11y-contrast-dark');
+        if (a11y.contrastWhite) html.classList.add('a11y-contrast-white');
+        if (a11y.stopMovement) html.classList.add('a11y-stop-movement');
+        if (a11y.readableFont) html.classList.add('a11y-readable-font');
+        if (a11y.underlineLinks) html.classList.add('a11y-underline-links');
+        if (a11y.fontSize === 'sm') html.classList.add('a11y-font-sm');
+        if (a11y.fontSize === 'lg') html.classList.add('a11y-font-lg');
+      } catch (e) {}
+    })();
+  </script>
+  <title>Disasters and Emergencies - Desert Bird Use Cases | Kabarnit Pro-Tech</title>
+  <meta name="description" content="Desert Bird deploys in minutes to give disaster response teams a live aerial picture and a shared operational map.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/usecase.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <link rel="stylesheet" href="css/cookie-consent.css">
+  <link rel="stylesheet" href="css/tactical.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <!-- ============ Navbar - transparent-to-solid on scroll ============ -->
+  <header class="navbar navbar--on-dark" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech - Home" data-i18n-aria-label="nav.logoAria">
+        <img src="images/logo.svg" alt="Kabarnit Pro-Tech" onerror="this.outerHTML='<span class=&quot;navbar__logo-fallback&quot;>KABARNIT</span>'">
+      </a>
+      <nav class="navbar__nav" aria-label="Primary">
+        <ul class="navbar__links">
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li class="has-dropdown">
+          <a href="index.html#systems" aria-haspopup="true"><span data-i18n="nav.systems">Systems</span>
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <div class="navbar__dropdown">
+            <a href="desert-bird.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/desert-bird-logo.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
+              <span>
+                <span class="navbar__dropdown-name">Desert Bird</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.desertBirdDesc">Tactical rugged C4I case</span>
+              </span>
+            </a>
+            <a href="orion.html">
+              <span class="navbar__dropdown-thumb navbar__dropdown-thumb--placeholder">ORION</span>
+              <span>
+                <span class="navbar__dropdown-name">ORION</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.orionDesc">Drone simulation platform</span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="desert-bird.html#usecases" aria-haspopup="true"><span data-i18n="nav.usecases">Use Cases</span>
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <div class="navbar__dropdown">
+            <a href="general-surveillance.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/general-surveillance.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">General Surveillance</span>
+                <span class="navbar__dropdown-desc">Perimeter, site and border overwatch</span>
+              </span>
+            </a>
+            <a href="intelligence-missions.html">
+              <img class="navbar__dropdown-thumb" src="images/usecases/intelligence-missions.jpg" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Intelligence Missions</span>
+                <span class="navbar__dropdown-desc">Live feeds, AI detection, shared map</span>
+              </span>
+            </a>
+            <a href="disasters-and-emergencies.html" aria-current="page">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/disasters.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Disasters and Emergencies</span>
+                <span class="navbar__dropdown-desc">Rapid situational awareness</span>
+              </span>
+            </a>
+            <a href="search-and-rescue.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/search-and-rescue.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Search and Rescue</span>
+                <span class="navbar__dropdown-desc">Land, urban, collapse and maritime</span>
+              </span>
+            </a>
+            <a href="public-security.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/public-security.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Public Security</span>
+                <span class="navbar__dropdown-desc">Events, crowds, urban areas</span>
+              </span>
+            </a>
+            <a href="territory-defense.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/territory-defense.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Territory Defense</span>
+                <span class="navbar__dropdown-desc">Early warning, tracking</span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+      </ul>
+      </nav>
+      <div class="navbar__actions">
+        <a href="contact.html" class="btn btn--primary navbar__cta" data-i18n="nav.contact">Contact</a>
+        <a href="careers.html" class="navbar__careers" data-i18n="nav.careers">Careers</a>
+      </div>
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false" data-i18n-aria-label="nav.toggleMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="navMobile" aria-label="Mobile">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label" data-i18n="nav.systems">Systems</span>
+          <ul class="navbar__mobile-sublist">
+            <li><a href="desert-bird.html" class="navbar__mobile-sub">Desert Bird</a></li>
+            <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
+          </ul>
+        </li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label" data-i18n="nav.usecases">Use Cases</span>
+          <ul class="navbar__mobile-sublist">
+            <li><a href="general-surveillance.html" class="navbar__mobile-sub">General Surveillance</a></li>
+            <li><a href="intelligence-missions.html" class="navbar__mobile-sub">Intelligence Missions</a></li>
+            <li><a href="disasters-and-emergencies.html" class="navbar__mobile-sub" aria-current="page">Disasters and Emergencies</a></li>
+            <li><a href="search-and-rescue.html" class="navbar__mobile-sub">Search and Rescue</a></li>
+            <li><a href="public-security.html" class="navbar__mobile-sub">Public Security</a></li>
+            <li><a href="territory-defense.html" class="navbar__mobile-sub">Territory Defense</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- ============ Hero - Dark ============ -->
+    <section class="uc-hero">
+      <div class="tx-frame" aria-hidden="true"></div>
+      <div class="container tx-hudwrap" aria-hidden="true"><div class="tx-hud"><div><b>[ USE CASE ]</b><span>DISASTERS AND EMERGENCIES //</span></div><div><b>[ SYSTEM ]</b><span>DESERT BIRD //</span></div><div><b>[ STATUS ]</b><span>OPERATIONAL //</span></div></div></div>
+      <div class="uc-hero__bg" style="background-image:url('images/desert-bird/missions/disasters.webp')" aria-hidden="true"></div>
+      <div class="uc-hero__overlay" aria-hidden="true"></div>
+      <div class="container uc-hero__content">
+        <span class="eyebrow eyebrow--teal fade-up">Use Case</span>
+        <h1 class="display uc-hero__title fade-up">Disasters and Emergencies</h1>
+        <p class="uc-hero__sub fade-up">A fast aerial view when conditions change by the minute.</p>
+        <div class="uc-hero__ctas fade-up">
+          <a href="contact.html" class="btn btn--white">Request a Demo</a>
+          <a href="desert-bird.html" class="btn btn--ghost btn--ghost-light">View Desert Bird &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Body - White ============ -->
+    <section class="section">
+      <div class="container uc-body reveal">
+        <p>Floods, fires, earthquakes and storms change by the minute. Responders need to see the whole area, find the routes that still work, and decide where to send people and resources.</p>
+        <p>From the ground, much of that is out of sight or out of reach. An aerial view gives the incident commander the overview, if it can be set up quickly and shared with the people making decisions.</p>
+
+        <h2>Common challenges</h2>
+        <div class="uc-cards reveal-stagger"><div class="card uc-card"><svg class="uc-card__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Visibility</h3><p>Damage and hazards are hard to judge from where responders stand.</p></div><div class="card uc-card"><svg class="uc-card__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><h3>Infrastructure</h3><p>Power and networks may be down exactly when they are needed.</p></div><div class="card uc-card"><svg class="uc-card__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Coordination</h3><p>Teams and the commander need the same picture.</p></div><div class="card uc-card"><svg class="uc-card__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h3>Speed</h3><p>Every minute spent setting up is a minute lost.</p></div></div>
+
+        <h2>The role of aerial systems</h2>
+        <p>Drones give a quick overview of areas that are unsafe or unreachable. A self-contained command system keeps working when the infrastructure around it doesn't.</p>
+      </div>
+    </section>
+
+    <!-- ============ How Kabarnit connects - Grey ============ -->
+    <section class="section section--grey uc-connect">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">How Kabarnit fits</span>
+          <h2>Where Desert Bird connects.</h2>
+          <p class="db-intro">Kabarnit builds <a href="desert-bird.html">Desert Bird</a>, a tactical rugged case with three built-in screens that brings the video, the map, the alerts and the record into one system. Here is how it answers each challenge above.</p>
+        </div>
+        <div class="uc-cards reveal-stagger"><div class="card uc-card uc-card--db"><svg class="uc-card__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Visibility</h3><p>Live video from up to four drones on one command screen, with each drone on the map and Area Search to cover the affected area automatically.</p></div><div class="card uc-card uc-card--db"><svg class="uc-card__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><h3>Infrastructure</h3><p>Fully offline, crash-safe, with an internal battery that runs up to four hours and a mission that is restored after a power loss.</p></div><div class="card uc-card uc-card--db"><svg class="uc-card__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Coordination</h3><p>An optional room display carries any channel to the commander, and the map holds markers, routes and areas for the whole team.</p></div><div class="card uc-card uc-card--db"><svg class="uc-card__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h3>Speed</h3><p>One rugged case with three built-in screens, ready the moment it opens.</p></div></div>
+        <p class="uc-connect__note reveal">It works with the drones you already fly through an HDMI connection, with full integration for the Autel EVO Max 4T and 4N. No cloud and no internet needed. <a href="desert-bird.html" class="btn btn--primary">Explore Desert Bird</a></p>
+      </div>
+    </section>
+
+    <!-- ============ How it works - Dark ============ -->
+    <section class="section section--dark uc-how">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>From first feed to final report.</h2>
+        </div>
+        <ol class="uc-steps reveal-stagger" role="list"><li class="card"><span class="uc-steps__n">01</span><h3>Deploy the case</h3><p>Open it, power on and connect the drones or cameras. The three screens are ready the moment the case opens.</p></li><li class="card"><span class="uc-steps__n">02</span><h3>Get the aerial picture</h3><p>Live video from up to four drones lands on one command screen, with each drone shown on the map.</p></li><li class="card"><span class="uc-steps__n">03</span><h3>Map the situation</h3><p>Draw affected areas, mark access routes and key points, and measure distances with the ruler and radius tools.</p></li><li class="card"><span class="uc-steps__n">04</span><h3>Task and brief</h3><p>Send a drone to cover an area with Area Search, and broadcast any feed to the room display for the incident commander.</p></li></ol>
+      </div>
+    </section>
+
+    <!-- ============ Built for this mission - Grey ============ -->
+    <section class="section section--grey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Built for this mission</span>
+          <h2>What the operator gets.</h2>
+        </div>
+        <div class="uc-feats reveal-stagger"><div class="card uc-feat"><h3>Room display</h3><p>Send any channel to a wall screen or a commander's display with one click, independent of the operator screens.</p></div><div class="card uc-feat"><h3>Area Search</h3><p>Draw the affected area and the drone flies full coverage on its own, while the operator watches the feeds.</p></div><div class="card uc-feat"><h3>Markers and routes</h3><p>Mark access routes, hazards and points of interest on the map, and undo any change with Ctrl+Z.</p></div><div class="card uc-feat"><h3>Battery</h3><p>The internal battery runs up to 4 hours, so the case keeps working without external power.</p></div><div class="card uc-feat"><h3>Crash-safe</h3><p>If power drops or the computer restarts, Desert Bird offers to restore the mission with the footage already recorded.</p></div><div class="card uc-feat"><h3>Fully offline</h3><p>No network is needed, which matters when the infrastructure around you is damaged.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ - Light ============ -->
+    <section class="section">
+      <div class="container uc-faq">
+        <div class="section-header reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions teams ask.</h2>
+        </div>
+        <div class="faq reveal"><div class="faq-item"><h3><button class="faq-item__question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1"><span>Can the case run without mains power?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><p>Yes. The internal battery runs up to 4 hours of continuous operation, with charging ports on each side for turnover between missions.</p></div></div><div class="faq-item"><h3><button class="faq-item__question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2"><span>Can the incident commander watch the feeds?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><p>Yes. The optional room display carries any channel to a wall screen or a commander's display, separate from the operator screens.</p></div></div><div class="faq-item"><h3><button class="faq-item__question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3"><span>Does it work if the network is down?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><p>Yes. Nothing depends on a network. Maps load from local files and all processing happens on the case.</p></div></div></div>
+      </div>
+    </section>
+
+    <!-- ============ Related Use Cases - Grey-50 ============ -->
+    <section class="section section--grey">
+      <div class="container uc-related reveal">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">More Use Cases</span>
+          <h2>Other Operational Applications.</h2>
+        </div>
+        <div class="uc-related__grid reveal-stagger">
+          <a href="territory-defense.html" class="uc-related__card">
+            <img src="images/desert-bird/missions/territory-defense.webp" alt="" loading="lazy">
+            <div class="uc-related__overlay"></div>
+            <span class="uc-related__name">Territory Defense</span>
+          </a>
+          <a href="public-security.html" class="uc-related__card">
+            <img src="images/desert-bird/missions/public-security.webp" alt="" loading="lazy">
+            <div class="uc-related__overlay"></div>
+            <span class="uc-related__name">Public Security</span>
+          </a>
+          <a href="intelligence-missions.html" class="uc-related__card">
+            <img src="images/usecases/intelligence-missions.jpg" alt="" loading="lazy">
+            <div class="uc-related__overlay"></div>
+            <span class="uc-related__name">Intelligence Missions</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA - White ============ -->
+    <section class="section">
+      <div class="container uc-cta reveal">
+        <h2>Ready to Deploy Desert Bird?</h2>
+        <div class="uc-cta__buttons">
+          <a href="contact.html" class="btn btn--primary">Request a Demo</a>
+          <a href="contact.html" class="btn btn--secondary">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="images/logo.svg" alt="Kabarnit Pro-Tech" class="footer__logo" onerror="this.outerHTML='<span class=&quot;footer__logo-fallback&quot;>KABARNIT</span>'">
+        <p class="footer__tagline" data-i18n="footer.tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.products">Products</h4>
+        <ul class="footer__links">
+          <li><a href="desert-bird.html">Desert Bird</a></li>
+          <li><a href="orion.html">ORION</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.usecases">Use Cases</h4>
+        <ul class="footer__links">
+          <li><a href="general-surveillance.html">General Surveillance</a></li>
+          <li><a href="intelligence-missions.html">Intelligence Missions</a></li>
+          <li><a href="disasters-and-emergencies.html" aria-current="page">Disasters and Emergencies</a></li>
+          <li><a href="search-and-rescue.html">Search and Rescue</a></li>
+          <li><a href="public-security.html">Public Security</a></li>
+          <li><a href="territory-defense.html">Territory Defense</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.company">Company</h4>
+        <ul class="footer__links">
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.contactHeading">Contact</h4>
+        <p class="footer__contact"><a href="mailto:info@kabarnitltd.com">info@kabarnitltd.com</a></p>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24V8.31zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.43 3.01 5.43 6.93V23h-4.52v-7.17c0-1.71-.03-3.91-2.38-3.91-2.39 0-2.75 1.86-2.75 3.78V23H8.34V8.31z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span data-i18n="footer.copyright">&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
+        <div class="footer__bottom-links">
+          <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <button class="footer__cookie-manage" data-cookie-manage-trigger type="button">Manage Cookies</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Accessibility Widget ============ -->
+  <div class="a11y-widget">
+    <button class="a11y-trigger" id="a11yTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" aria-label="Open accessibility options">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+    </button>
+    <div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-label="Accessibility" aria-hidden="true">
+      <div class="a11y-panel__header">
+        <span class="a11y-panel__title">Accessibility</span>
+        <button class="a11y-panel__close" id="a11yClose" type="button" aria-label="Close accessibility panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="a11y-panel__body">
+        <button class="a11y-option" type="button" data-a11y-toggle="bc" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span>
+          <span class="a11y-option__label">B&amp;C</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="contrastDark" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="a11y-option__label">Contrasts Dark</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="contrastWhite" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+          <span class="a11y-option__label">Contrasts White</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="stopMovement" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 13v-1.5a1.5 1.5 0 0 1 3 0V17a5 5 0 0 1-5 5h-2.5a5 5 0 0 1-4.2-2.28L6 16.5c-.5-.83-.24-1.9.6-2.4.77-.46 1.75-.28 2.32.42L10 16"/></svg></span>
+          <span class="a11y-option__label">Stop Movement</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="readableFont" aria-pressed="false">
+          <span class="a11y-option__icon">A</span>
+          <span class="a11y-option__label">Readable Font</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="underlineLinks" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6"/><path d="M11 6l.9-.9a4 4 0 1 1 5.7 5.7l-2 2"/><path d="M13 18l-.9.9a4 4 0 1 1-5.7-5.7l2-2"/></svg></span>
+          <span class="a11y-option__label">Underline Links</span>
+        </button>
+        <div class="a11y-fontsize">
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--sm" type="button" data-a11y-fontsize="sm" aria-label="Small text size" aria-pressed="false">A</button>
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--md" type="button" data-a11y-fontsize="md" aria-label="Medium text size" aria-pressed="true">A</button>
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--lg" type="button" data-a11y-fontsize="lg" aria-label="Large text size" aria-pressed="false">A</button>
+        </div>
+        <button class="a11y-cancel" id="a11yCancel" type="button">
+          <span class="a11y-option__icon a11y-option__icon--cancel">&times;</span>
+          <span>Cancel accessibility</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Cookie Consent ============ -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent" hidden>
+    <div class="cookie-banner__inner">
+      <p class="cookie-banner__text">We use cookies to improve your experience and analyze site traffic. Read our <a href="cookie-policy.html">Cookie Policy</a> to learn more.</p>
+      <div class="cookie-banner__actions">
+        <button class="btn btn--secondary cookie-banner__manage" id="cookieManageBtn" data-cookie-manage-trigger type="button">Manage Cookies</button>
+        <button class="btn btn--primary" id="cookieAcceptBtn" type="button">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cookie-modal" id="cookieModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Manage Cookies">
+    <div class="cookie-modal__overlay" id="cookieModalOverlay"></div>
+    <div class="cookie-modal__inner">
+      <div class="cookie-modal__header">
+        <h2>Manage Cookies</h2>
+        <button class="cookie-modal__close" id="cookieModalClose" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cookie-modal__body">
+        <p class="cookie-modal__intro">Choose which categories of cookies you allow. Necessary cookies are always active as they are required for the site to function.</p>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Necessary</span>
+            <span class="cookie-toggle cookie-toggle--locked" aria-hidden="true"><span class="cookie-toggle__dot"></span></span>
+          </div>
+          <p class="cookie-category__desc">Required for core site functionality, such as navigation and security. Cannot be disabled.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Functional</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="functional" aria-label="Functional cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Remember preferences such as language and display settings.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Analytics</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="analytics" aria-label="Analytics cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Help us understand how visitors use the site so we can improve it.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Marketing</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="marketing" aria-label="Marketing cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Used to deliver relevant advertising and measure campaign performance.</p>
+        </div>
+      </div>
+      <div class="cookie-modal__footer">
+        <button class="btn btn--secondary" id="cookieRejectBtn" type="button">Reject All</button>
+        <button class="btn btn--primary" id="cookieSaveBtn" type="button">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="js/navbar.js"></script>
+  <script src="js/scroll-reveal.js"></script>
+  <script src="js/faq.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/cookie-consent.js"></script>
+</body>
+</html>

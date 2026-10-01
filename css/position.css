@@ -44,7 +44,7 @@
 /* ---- About / Responsibilities / Requirements ---- */
 
 .position-body {
-  max-width: 760px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -76,7 +76,7 @@
 /* ---- Apply form ---- */
 
 .position-apply {
-  max-width: 640px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -107,3 +107,14 @@
     flex-wrap: wrap;
   }
 }
+
+/* Wider, roomier application form on large screens */
+.position-apply__title{font-size:clamp(32px,3.4vw,52px)}
+.position-apply__sub{font-size:17px}
+.position-apply .form-row{gap:var(--space-4)}
+.position-apply .form-field{margin-bottom:var(--space-4)}
+.position-apply .form-field label{font-size:15px}
+.position-apply .form-field input,.position-apply .form-field select,.position-apply .form-field textarea{padding:16px 20px;font-size:17px}
+.position-apply .form-field input[type="file"]{padding:14px 20px;font-size:16px}
+.position-apply .form-field textarea{min-height:200px}
+.position-apply .btn[type="submit"]{height:56px;padding:0 40px}

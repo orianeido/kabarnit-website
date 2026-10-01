@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Kabarnit Pro-Tech: tactical visual language (loaded last on every page)
+   Grotesk headlines, mono telemetry labels, square corners, hairlines,
+   crop-mark frames, muted olive/grey palette. No shadows, no soft shapes.
+   ========================================================================== */
+:root{--tx-line:rgba(255,255,255,.22);--tx-bg:#e6e6e3;--tx-bg2:#dadad6;--tx-ink:#14171a}
+body{background:var(--tx-bg);color:#2a2d2f;font-feature-settings:'ss01','cv11'}
+h1,h2,h3,.display{font-family:var(--font-sans);letter-spacing:-.025em;color:var(--tx-ink)}
+.display{font-weight:600;line-height:1.02;letter-spacing:-.035em}
+h2{font-weight:600;font-size:clamp(30px,3.6vw,50px);text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
+h3{font-weight:600;letter-spacing:-.015em}
+.section--grey{background:var(--tx-bg2)}
+.section--dark,.footer{background:var(--dark-navy)}
+.section--dark h1,.section--dark h2,.section--dark h3{color:#ececea}
+
+/* Eyebrow: mono caps with a dashed reticle marker */
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:13px;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--tx-ink)}
+.eyebrow::before{content:'';flex:none;width:26px;height:26px;border:1px dashed currentColor;background:linear-gradient(currentColor,currentColor) center/8px 8px no-repeat;opacity:.9}
+.eyebrow--teal,.db-hero .eyebrow,.hero .eyebrow,.uc-hero .eyebrow,.orion-hero .eyebrow{color:#e9e9e6}
+.section--dark .eyebrow{color:#dfe3dc}
+.section-header--center .eyebrow{justify-content:center}
+
+/* Buttons: square, mono caps, arrow */
+.btn{border-radius:2px;font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;box-shadow:none}
+.btn--primary,.btn--white{display:inline-flex;align-items:center;gap:14px}
+.btn--primary::after,.btn--white::after{content:'\2197';font-size:16px;line-height:1}
+.btn--white{background:#ececea;color:#14171a}
+.btn--ghost,.btn--ghost-light{background:transparent;border:1px solid rgba(255,255,255,.45);color:#ececea}
+.btn--ghost:hover{background:rgba(255,255,255,.1)}
+
+/* Cards: flat, hairline, no shadow */
+.card{background:#efefec;border:1px solid rgba(20,23,26,.16);border-radius:2px;box-shadow:none}
+.card:hover{box-shadow:none;border-color:rgba(20,23,26,.5)}
+.section--dark .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+
+/* Navbar */
+.navbar--on-dark:not(.scrolled){border-bottom:1px solid rgba(255,255,255,.14)}
+.navbar.scrolled{background:rgba(230,230,227,.94);box-shadow:none;border-bottom:1px solid rgba(20,23,26,.2)}
+.navbar__cta{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;border:1px solid #14171a}
+.navbar--on-dark:not(.scrolled) .navbar__cta{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.navbar--on-dark:not(.scrolled) .navbar__cta:hover{background:rgba(255,255,255,.12)}
+.navbar__dropdown{border-radius:2px}
+
+/* Hero frame (crop marks) and telemetry block */
+.hero,.db-hero,.uc-hero,.orion-hero{position:relative}
+.tx-frame{position:absolute;inset:104px 44px 44px;pointer-events:none;z-index:1;
+ background:
+  linear-gradient(#fff,#fff) 0 0/14px 1px no-repeat,linear-gradient(#fff,#fff) 0 0/1px 14px no-repeat,
+  linear-gradient(#fff,#fff) 100% 0/14px 1px no-repeat,linear-gradient(#fff,#fff) 100% 0/1px 14px no-repeat,
+  linear-gradient(#fff,#fff) 0 100%/14px 1px no-repeat,linear-gradient(#fff,#fff) 0 100%/1px 14px no-repeat,
+  linear-gradient(#fff,#fff) 100% 100%/14px 1px no-repeat,linear-gradient(#fff,#fff) 100% 100%/1px 14px no-repeat;opacity:.7}
+.tx-hudwrap{position:absolute;left:0;right:0;bottom:84px;z-index:2;pointer-events:none}
+.tx-hud{font-family:var(--font-mono);font-size:14px;line-height:1.9;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.tx-hud div{display:flex;gap:18px}
+.tx-hud b{font-weight:400;min-width:92px;color:rgba(255,255,255,.55);white-space:nowrap}
+.tx-hud::after{content:'';display:block;margin-top:14px;width:min(360px,80%);height:12px;background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 1px,transparent 1px 20px) 0 100%/100% 6px no-repeat,
+ linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 0 100%/100% 1px no-repeat}
+
+/* Other rounded leftovers */
+.faq-item,.tb-specs,.card,.video-player,.a11y-panel,.cookie-banner{border-radius:2px}
+@media(max-width:900px){.tx-frame{inset:88px 14px 20px}.tx-hudwrap{display:none}}
+/* Dark hero headlines stay light */
+.display.hero__title,.display.db-hero__title,.display.uc-hero__title,.display.orion-hero__title,.hero h1,.uc-hero h1,.orion-hero h1,.db-hero h1{color:#ececea}
+.display.db-hero__title .db-accent{color:#b9c9b0}
+@media(min-width:901px){.hero__content,.uc-hero__content,.orion-hero__content{margin-bottom:150px}}
+.btn--ghost-light{text-decoration:none}
+
+/* Use-case heroes: left aligned like the reference */
+.uc-hero{min-height:88vh;align-items:flex-start;padding-top:170px}
+.uc-hero__content{text-align:left}
+.uc-hero__ctas{justify-content:flex-start}
+.uc-hero__sub{max-width:520px;margin-left:0}
+.uc-hero .eyebrow{justify-content:flex-start}
+.hero__content,.orion-hero__content{max-width:none}
+.hero__title,.orion-hero__title{max-width:14ch}
+.uc-hero__content{margin-left:auto;margin-right:auto}
+.btn--ghost,.btn--ghost-light{padding:0 22px;height:50px;display:inline-flex;align-items:center;text-decoration:none}
+.btn--ghost::after{display:none}
+.hero__content,.orion-hero__content{width:100%}
+
+/* Film grain over hero photos */
+.hero::after,.db-hero::after,.uc-hero::after,.orion-hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+ background-size:240px 240px}
+.hero__content,.uc-hero__content,.orion-hero__content,.db-hero__in{position:relative;z-index:2}
+
+/* Inner page headers: dark, framed, with grain, like the product heroes */
+.page-header--tx{position:relative;min-height:56vh;display:flex;align-items:center;background:linear-gradient(rgba(5,8,13,.35),rgba(5,8,13,.35)),#0b0e0c;color:#fff;padding:150px 0 90px;overflow:hidden}
+.page-header--tx>.container:not(.tx-hudwrap){position:relative;z-index:2}
+.page-header--tx::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:240px 240px}
+.page-header--tx h1,.position-header.page-header--tx h1{color:#ececea;font-size:clamp(44px,6vw,92px);font-weight:600;letter-spacing:-.035em;line-height:1.02}
+.page-header--tx .eyebrow{color:#e9e9e6}
+.page-header--tx .page-header__sub,.page-header--tx p{color:rgba(255,255,255,.75)}
+.page-header--tx .position-header__back{color:rgba(255,255,255,.8)}
+.page-header--tx .tag{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.page-header--tx .tx-hudwrap{bottom:56px}
+.contact{padding-top:var(--space-10)}
+.page-header--tx>.container:not(.tx-hudwrap){width:100%}
+.page-header--tx .tx-hudwrap .tx-hud{margin-left:auto;width:max-content;text-align:left}
+.page-header--tx .page-header__sub{max-width:640px}
+@media(max-width:1100px){.page-header--tx .tx-hudwrap{display:none}}
+.hero__content,.orion-hero__content{max-width:var(--container-max)}
+
+/* Home hero slideshow + legibility */
+.hero__slides{position:absolute;inset:0;z-index:0}
+.hero__slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.hero__slide.is-active{opacity:1}
+.hero{background:#0b0e0c}
+.hero__bg{z-index:0;background:none!important}
+.hero__overlay{background:linear-gradient(90deg,rgba(5,8,13,.82) 0%,rgba(5,8,13,.55) 45%,rgba(5,8,13,.2) 100%),linear-gradient(180deg,rgba(5,8,13,.35) 0%,rgba(5,8,13,0) 40%,rgba(5,8,13,.7) 100%)!important;z-index:0}
+.hero__content{position:relative;z-index:2}
+.hero .tx-hudwrap{z-index:2}
+.hero__title,.hero__sub{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero__dots{position:absolute;right:80px;bottom:84px;z-index:3;display:flex;gap:10px}
+.hero__dot{width:34px;height:3px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;position:relative}
+.hero__dot::after{content:'';position:absolute;inset:-12px 0}
+.hero__dot.is-active{background:#fff}
+@media(max-width:900px){.hero__dots{right:24px;bottom:40px}}
+@media(prefers-reduced-motion:reduce){.hero__slide{transition:none}}
+.uc-hero__sub{max-width:760px;font-size:21px}.uc-body p{max-width:900px}
+
+/* Wide Desert Bird logo in the Systems dropdown: show it whole, not cropped */
+.navbar__dropdown-thumb[src*="desert-bird-logo"]{object-fit:contain;padding:8px 6px;background:var(--grey-100)}

@@ -1,13 +1,13 @@
 /* Kabarnit Pro-Tech — Contact form validation + mailto submit (PRD Section 8)
  * Validates required fields inline, then opens a pre-filled email to
- * sales@kabarnitltd.com and shows an inline success message (no page reload).
+ * info@kabarnitltd.com and shows an inline success message (no page reload).
  */
 
 (function () {
   var form = document.getElementById('contactForm');
   if (!form) return;
 
-  var SALES_EMAIL = 'sales@kabarnitltd.com';
+  var SALES_EMAIL = 'info@kabarnitltd.com';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   var fields = {

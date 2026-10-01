@@ -144,3 +144,7 @@
     width: 100%;
   }
 }
+
+.contact__social{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid rgba(20,23,26,.35);border-radius:2px;color:var(--grey-900);transition:background var(--transition-hover),color var(--transition-hover),border-color var(--transition-hover)}
+.contact__social svg{width:22px;height:22px;fill:currentColor}
+.contact__social:hover{background:var(--grey-900);border-color:var(--grey-900);color:#fff}

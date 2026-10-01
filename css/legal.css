@@ -19,7 +19,7 @@
 /* ---- Policy content ---- */
 
 .policy {
-  max-width: 760px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
@@ -46,6 +46,7 @@
 }
 
 .policy p {
+  font-size: 17px;
   color: var(--grey-700);
   line-height: var(--leading-body);
   margin-bottom: var(--space-2);

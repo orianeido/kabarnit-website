@@ -1,7 +1,7 @@
 /* Kabarnit Pro-Tech — Position detail page: render role data + apply form (mailto submit) */
 
 (function () {
-  var SALES_EMAIL = 'sales@kabarnitltd.com';
+  var SALES_EMAIL = 'info@kabarnitltd.com';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var URL_RE = /^https?:\/\/.+/i;
 

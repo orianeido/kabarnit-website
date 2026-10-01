@@ -20,7 +20,7 @@
   background:
     radial-gradient(ellipse 80% 60% at 70% 20%, rgba(120, 120, 120, 0.18), transparent 60%),
     radial-gradient(ellipse 60% 50% at 20% 80%, rgba(156, 175, 156, 0.08), transparent 60%),
-    url('../images/home/hero-bg.webp') center / cover no-repeat,
+    
     var(--dark-navy);
 }
 

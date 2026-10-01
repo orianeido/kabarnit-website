@@ -223,3 +223,7 @@
     text-align: center;
   }
 }
+
+.about-member__linkedin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-top:var(--space-2);border:1px solid var(--grey-200);border-radius:2px;color:var(--grey-700);transition:background var(--transition-hover),color var(--transition-hover),border-color var(--transition-hover)}
+.about-member__linkedin svg{width:16px;height:16px;fill:currentColor}
+.about-member__linkedin:hover{background:var(--grey-900);border-color:var(--grey-900);color:#fff}

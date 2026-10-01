@@ -69,7 +69,7 @@
   text-align: right;
 }
 
-/* ---- TacBird: bullet list markers ---- */
+/* ---- Desert Bird: bullet list markers ---- */
 
 [dir="rtl"] .tb-screen__bullets li {
   padding-left: 0;
@@ -81,7 +81,7 @@
   right: 0;
 }
 
-/* ---- TacBird: FAQ question alignment ---- */
+/* ---- Desert Bird: FAQ question alignment ---- */
 
 [dir="rtl"] .faq-item__question {
   text-align: right;

@@ -15,12 +15,14 @@
   --blue-700: #000000;
   --blue-50: #F0F0F0;
   --teal-400: #9CAF9C;
-  --dark-navy: #0A0E1A;
-  --dark-card: #111827;
+  --dark-navy: #0b0e0c;
+  --accent: #9db394;
+  --accent-d: #4f6244;
+  --dark-card: #141a15;
 
   /* ---- Typography (PRD 2.2) ---- */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --text-display: clamp(48px, 7vw, 88px);   /* Display hero, weight 800 */
   --text-h1: clamp(40px, 5vw, 64px);        /* Page / section H1, weight 700 */
@@ -30,7 +32,7 @@
   --text-eyebrow: 12px;                      /* Label / eyebrow, weight 600 */
   --text-spec: 13px;                         /* Spec values, monospace */
 
-  --tracking-display: -0.03em;
+  --tracking-display: -0.035em;
   --tracking-eyebrow: 0.08em;
   --leading-body: 1.7;
 
@@ -50,11 +52,11 @@
   --grid-gap: 32px;
 
   /* ---- Radius (PRD 2.4) ---- */
-  --radius-card: 20px;
-  --radius-btn: 10px;
-  --radius-input: 10px;
-  --radius-tag: 6px;
-  --radius-pill: 100px;
+  --radius-card: 2px;
+  --radius-btn: 2px;
+  --radius-input: 2px;
+  --radius-tag: 2px;
+  --radius-pill: 2px;
 
   /* ---- Shadows (PRD 2.4) ---- */
   --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.07);

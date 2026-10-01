@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var lang = localStorage.getItem('kabarnit-lang') || 'en';
+      document.documentElement.lang = lang === 'he' ? 'he' : 'en';
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var a11y = JSON.parse(localStorage.getItem('kabarnit-a11y')) || {};
+        var html = document.documentElement;
+        if (a11y.bc) html.classList.add('a11y-bc');
+        if (a11y.contrastDark) html.classList.add('a11y-contrast-dark');
+        if (a11y.contrastWhite) html.classList.add('a11y-contrast-white');
+        if (a11y.stopMovement) html.classList.add('a11y-stop-movement');
+        if (a11y.readableFont) html.classList.add('a11y-readable-font');
+        if (a11y.underlineLinks) html.classList.add('a11y-underline-links');
+        if (a11y.fontSize === 'sm') html.classList.add('a11y-font-sm');
+        if (a11y.fontSize === 'lg') html.classList.add('a11y-font-lg');
+      } catch (e) {}
+    })();
+  </script>
+  <title data-i18n="desertBird.meta.title">Desert Bird: Tactical Rugged Case for Drone and Video Surveillance | Kabarnit Pro-Tech</title>
+  <meta name="description" content="Desert Bird is a tactical rugged case with three screens running the Desert Bird app for drone and video surveillance: 4 live channels, on-device AI detection, a tactical map, autonomous drone tasks and 24/7 recording, fully offline." data-i18n-content="desertBird.meta.description">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="images/desert-bird/desert-bird-main.webp">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/desert-bird.css">
+  <link rel="stylesheet" href="css/video.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <link rel="stylesheet" href="css/cookie-consent.css">
+  <link rel="stylesheet" href="css/tactical.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <!-- ============ Navbar, transparent-to-solid on scroll ============ -->
+  <header class="navbar navbar--on-dark" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech: Home" data-i18n-aria-label="nav.logoAria">
+        <img src="images/logo.svg" alt="Kabarnit Pro-Tech" onerror="this.outerHTML='<span class=&quot;navbar__logo-fallback&quot;>KABARNIT</span>'">
+      </a>
+      <nav class="navbar__nav" aria-label="Primary">
+        <ul class="navbar__links">
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li class="has-dropdown">
+          <a href="index.html#systems" aria-haspopup="true"><span data-i18n="nav.systems">Systems</span>
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <div class="navbar__dropdown">
+            <a href="desert-bird.html" aria-current="page">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/desert-bird-logo.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
+              <span>
+                <span class="navbar__dropdown-name">Desert Bird</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.desertBirdDesc">Tactical rugged C4I case</span>
+              </span>
+            </a>
+            <a href="orion.html">
+              <span class="navbar__dropdown-thumb navbar__dropdown-thumb--placeholder">ORION</span>
+              <span>
+                <span class="navbar__dropdown-name">ORION</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.orionDesc">Drone simulation platform</span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="desert-bird.html#usecases" aria-haspopup="true"><span data-i18n="nav.usecases">Use Cases</span>
+            <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <div class="navbar__dropdown">
+            <a href="general-surveillance.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/general-surveillance.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">General Surveillance</span>
+                <span class="navbar__dropdown-desc">Perimeter, site and border overwatch</span>
+              </span>
+            </a>
+            <a href="intelligence-missions.html">
+              <img class="navbar__dropdown-thumb" src="images/usecases/intelligence-missions.jpg" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Intelligence Missions</span>
+                <span class="navbar__dropdown-desc">Live feeds, AI detection, shared map</span>
+              </span>
+            </a>
+            <a href="disasters-and-emergencies.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/disasters.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Disasters and Emergencies</span>
+                <span class="navbar__dropdown-desc">Rapid situational awareness</span>
+              </span>
+            </a>
+            <a href="search-and-rescue.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/search-and-rescue.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Search and Rescue</span>
+                <span class="navbar__dropdown-desc">Land, urban, collapse and maritime</span>
+              </span>
+            </a>
+            <a href="public-security.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/public-security.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Public Security</span>
+                <span class="navbar__dropdown-desc">Events, crowds, urban areas</span>
+              </span>
+            </a>
+            <a href="territory-defense.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/territory-defense.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Territory Defense</span>
+                <span class="navbar__dropdown-desc">Early warning, tracking</span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+      </ul>
+      </nav>
+      <div class="navbar__actions">
+        <a href="contact.html" class="btn btn--primary navbar__cta" data-i18n="nav.contact">Contact</a>
+        <a href="careers.html" class="navbar__careers" data-i18n="nav.careers">Careers</a>
+      </div>
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false" data-i18n-aria-label="nav.toggleMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="navMobile" aria-label="Mobile">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label" data-i18n="nav.systems">Systems</span>
+          <ul class="navbar__mobile-sublist">
+            <li><a href="desert-bird.html" class="navbar__mobile-sub" aria-current="page">Desert Bird</a></li>
+            <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
+          </ul>
+        </li>
+        <li class="navbar__mobile-group">
+          <span class="navbar__mobile-label" data-i18n="nav.usecases">Use Cases</span>
+          <ul class="navbar__mobile-sublist">
+            <li><a href="general-surveillance.html" class="navbar__mobile-sub">General Surveillance</a></li>
+            <li><a href="intelligence-missions.html" class="navbar__mobile-sub">Intelligence Missions</a></li>
+            <li><a href="disasters-and-emergencies.html" class="navbar__mobile-sub">Disasters and Emergencies</a></li>
+            <li><a href="search-and-rescue.html" class="navbar__mobile-sub">Search and Rescue</a></li>
+            <li><a href="public-security.html" class="navbar__mobile-sub">Public Security</a></li>
+            <li><a href="territory-defense.html" class="navbar__mobile-sub">Territory Defense</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+<div class="db-labels">
+<section class="db-hero"><div class="tx-frame" aria-hidden="true"></div><div class="container db-hero__in">
+<span class="eyebrow fade-up" data-i18n="desertBird.hero.eb">Tactical C4I system for drone operations</span>
+<h1 class="display db-hero__title fade-up"><span data-i18n="desertBird.hero.h1">See everything.</span> <span class="db-accent" data-i18n="desertBird.hero.h2">Miss nothing.</span></h1>
+<p class="db-hero__bridge fade-up" data-i18n="desertBird.hero.bridge">Your drone already flies the mission. Desert Bird gives the team one case to see it, record it, and act on it.</p>
+<div class="db-hero__bottom fade-up"><div class="tx-hud" aria-hidden="true"><div><b>[ UNIT ]</b><span>DESERT BIRD //</span></div><div><b>[ DRONES ]</b><span>UP TO 4 //</span></div><div><b>[ RECORD ]</b><span>24/7 //</span></div><div><b>[ LINK ]</b><span>LOCAL ONLY //</span></div><div><b>[ STATUS ]</b><span>OPERATIONAL //</span></div></div>
+<div class="db-hero__side"><p class="db-hero__sub" data-i18n="desertBird.hero.sub">Command, record and act on up to 4 drones at once. Fully disconnected. No cloud.</p>
+<div class="db-hero__ctas"><a href="contact.html" class="btn btn--white" data-i18n="desertBird.cta.demo">Request a demo</a><a href="#screens" class="btn btn--ghost btn--ghost-light" data-i18n="desertBird.hero.how">See how it works</a></div></div></div>
+</div></section>
+
+<section class="db-nums"><div class="container"><div class="db-nums__grid reveal-stagger">
+<div class="db-num"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><b data-i18n="desertBird.num0t">Up to 4 Drones</b><span data-i18n="desertBird.num0">Commanded and recorded from one case</span></div>
+<div class="db-num"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><b data-i18n="desertBird.num1t">24/7 Continuous Record</b><span data-i18n="desertBird.num1">Every channel, from the moment a mission opens</span></div>
+<div class="db-num"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b data-i18n="desertBird.num2t">One Rugged Case, 3 Screens</b><span data-i18n="desertBird.num2">Supplied ready to deploy</span></div>
+<div class="db-num"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><b data-i18n="desertBird.num3t">On-Device AI Detection</b><span data-i18n="desertBird.num3">No cloud, no internet</span></div>
+</div></div></section>
+
+<section class="section section--dark db-console" id="screens"><div class="container"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.scr.eb">The system</span><h2 data-i18n="desertBird.scr.h">One operator. Three screens. Full situational awareness.</h2><p class="db-intro" data-i18n="desertBird.scr.p">A tactical rugged case with three screens, supplied ready to deploy. The Desert Bird app runs every connection.</p></div>
+<p class="db-hint reveal"><span class="db-hint__dot"></span><span data-i18n="desertBird.scr.hint">Click a screen to explore it</span></p>
+<div class="db-stage reveal" role="tablist" aria-label="Desert Bird console screens"><div class="db-photo"><img src="images/desert-bird/console.webp" alt="The Desert Bird system: a tactical rugged case with three screens, a keyboard and charging ports" width="1448" height="1086"><button type="button" role="tab" class="db-mon db-o-left" id="t-left" aria-controls="p-left" aria-selected="false" data-panel="left"><svg class="db-mon__poly" viewBox="0 0 1448 1086" preserveAspectRatio="none" aria-hidden="true"><polygon points="20,272 520,245 508,505 58,585"/></svg><span class="db-mon__label" style="left:19%;top:19%"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span data-i18n="desertBird.mon.left">Video View</span></span></button><button type="button" role="tab" class="db-mon db-o-center" id="t-center" aria-controls="p-center" aria-selected="true" data-panel="center"><svg class="db-mon__poly" viewBox="0 0 1448 1086" preserveAspectRatio="none" aria-hidden="true"><polygon points="552,262 950,262 950,500 552,500"/></svg><span class="db-mon__label" style="left:50%;top:19%"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span data-i18n="desertBird.mon.center">Command</span></span></button><button type="button" role="tab" class="db-mon db-o-right" id="t-right" aria-controls="p-right" aria-selected="false" data-panel="right"><svg class="db-mon__poly" viewBox="0 0 1448 1086" preserveAspectRatio="none" aria-hidden="true"><polygon points="988,262 1428,268 1398,528 985,498"/></svg><span class="db-mon__label" style="left:83%;top:19%"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><path d="M8 2v16M16 6v16"/></svg><span data-i18n="desertBird.mon.right">Tactical map</span></span></button></div><button type="button" role="tab" class="db-mon db-o-room" id="t-room" aria-controls="p-room" aria-selected="false" data-panel="room"><span class="db-mon__screen db-mon__screen--room"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg></span><span class="db-mon__label"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg><span data-i18n="desertBird.mon.room">Room display</span></span></button></div>
+<div class="db-panel" role="tabpanel" id="p-left" aria-labelledby="t-left" hidden><div class="db-panel__text"><h3 data-i18n="desertBird.pan.left.h">A second video wall</h3><ul class="db-bullets" role="list"><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="desertBird.panleft0">Enlarge any feed, or follow the operator</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span data-i18n="desertBird.panleft1">Six layouts, drag to arrange</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="desertBird.panleft2">Loss of signal flagged, with a timer</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="desertBird.panleft3">Clean view for a full video wall</span></li></ul></div><div class="db-panel__media"><figure class="db-fig" style="aspect-ratio:16/10"><img src="images/desert-bird/video-view.webp" alt="Video View in the Focus layout with one large feed showing detection boxes and the other channels in a strip below" loading="lazy" onerror="this.onerror=null;this.classList.add('is-ph');this.src='images/desert-bird/placeholders/img-05.webp'"><figcaption class="db-fig__tag"><b>IMG-05</b> video-view.webp &middot; Screenshot of Video View in Focus layout, detection boxes on the large feed.</figcaption></figure></div></div><div class="db-panel" role="tabpanel" id="p-center" aria-labelledby="t-center"><div class="db-panel__text"><h3 data-i18n="desertBird.pan.center.h">Every feed, every control</h3><ul class="db-bullets" role="list"><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span data-i18n="desertBird.pancenter0">4 live channels: drones and fixed cameras</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-i18n="desertBird.pancenter1">AI flags people and vehicles</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg><span data-i18n="desertBird.pancenter2">Instant replay while recording continues</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span data-i18n="desertBird.pancenter3">One key logs an event: clip, snapshot, entry</span></li></ul></div><div class="db-panel__media"><figure class="db-fig" style="aspect-ratio:16/10"><img src="images/desert-bird/command-screen.webp" alt="Command screen in the four-up layout with detection boxes, REC indicator and event marks on the timeline" loading="lazy" onerror="this.onerror=null;this.classList.add('is-ph');this.src='images/desert-bird/placeholders/img-03.webp'"><figcaption class="db-fig__tag"><b>IMG-03</b> command-screen.webp &middot; Screenshot of the command screen, 4-up. Live feeds, detection boxes, REC, events on the timeline.</figcaption></figure></div></div><div class="db-panel" role="tabpanel" id="p-right" aria-labelledby="t-right" hidden><div class="db-panel__text"><h3 data-i18n="desertBird.pan.right.h">The live picture of the area</h3><ul class="db-bullets" role="list"><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="desertBird.panright0">Live drone positions and camera footprints</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="desertBird.panright1">Alert zones, markers and routes</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="1" y1="1" x2="23" y2="23"/><path d="M5 12.55a11 11 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg><span data-i18n="desertBird.panright2">Offline maps. No uplink needed</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span data-i18n="desertBird.panright3">Draw an area. The drone flies the search</span></li></ul></div><div class="db-panel__media"><figure class="db-fig" style="aspect-ratio:16/9"><img src="images/desert-bird/tactical-map.webp" alt="Tactical map with a drone in flight, its camera footprint and track, markers, an alert zone and the Tasks panel" loading="lazy" onerror="this.onerror=null;this.classList.add('is-ph');this.src='images/desert-bird/placeholders/img-04.webp'"><figcaption class="db-fig__tag"><b>IMG-04</b> tactical-map.webp &middot; Screenshot of the map: drone in flight with camera footprint and track, markers, an alert zone, Tasks panel.</figcaption></figure></div></div><div class="db-panel" role="tabpanel" id="p-room" aria-labelledby="t-room" hidden><div class="db-panel__text"><h3 data-i18n="desertBird.pan.room.h">Optional. For the commander and the room</h3><ul class="db-bullets" role="list"><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg><span data-i18n="desertBird.panroom0">Broadcast any channel to a wall screen</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="desertBird.panroom1">One click</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="desertBird.panroom2">Independent of the operator screens</span></li></ul></div><div class="db-panel__media"><div class="db-room"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg><span data-i18n="desertBird.room.big">Any channel, on the big screen</span></div></div></div>
+</div></section>
+
+<section class="section"><div class="container"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.int.eb">Integrations</span><h2 data-i18n="desertBird.int.h">Two integration levels</h2><p class="db-intro" data-i18n="desertBird.int.p">No cloud. No internet. Local link only.</p></div>
+<div class="db-two reveal-stagger">
+<div class="card db-opt"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><span class="db-opt__tag db-opt__tag--easy" data-i18n="desertBird.int0k">Option 1 &middot; No new hardware</span><h3 data-i18n="desertBird.int0t">Video feed only, via HDMI</h3><p data-i18n="desertBird.int0d">Keep the drone and controller you already fly. Any camera or RC video output plugs straight in through an HDMI capture device.</p><ul class="db-bullets" role="list"><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span data-i18n="desertBird.int0b0">Live video on the screens</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="desertBird.int0b1">AI detection</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span data-i18n="desertBird.int0b2">24/7 recording</span></li></ul></div>
+<div class="card db-opt db-opt--main"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span class="db-opt__tag" data-i18n="desertBird.int1k">Option 2 &middot; Full capability</span><h3 data-i18n="desertBird.int1t">Full drone integration</h3><p data-i18n="desertBird.int1d">The drone links over your local network, by cable or Wi-Fi. One case commands and records up to 4 drones at once, with everything in Option 1 plus:</p><ul class="db-bullets" role="list"><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="desertBird.int1b1">Live telemetry: position, altitude, heading on the map</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span data-i18n="desertBird.int1b4">Fly and control the drone directly from the case</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span data-i18n="desertBird.int1b2">Autonomous tasking, up to 4 drones</span></li></ul>
+<div class="db-drones"><span class="db-drones__h" data-i18n="desertBird.int1s">Supported drones</span><button type="button" class="db-drone db-drone--ok" data-dialog="dlg-0" aria-haspopup="dialog"><span class="db-logo"><img src="images/desert-bird/logos/autel-logo.webp" alt="Autel logo" onerror="this.outerHTML='<b>Autel</b>'"></span></button><button type="button" class="db-drone db-drone--soon" data-dialog="dlg-1" aria-haspopup="dialog"><span class="db-logo"><img src="images/desert-bird/logos/dji-logo.webp" alt="DJI logo" onerror="this.outerHTML='<b>DJI</b>'"></span></button><a href="contact.html" class="db-drone db-drone--more"><span class="db-drone__cta" data-i18n="desertBird.drone2n">Need another drone? Contact us</span><span aria-hidden="true">&rarr;</span></a></div></div>
+</div></div></section>
+
+<dialog class="db-dialog" id="dlg-0" aria-labelledby="dlg-0-t"><form method="dialog"><button class="db-dialog__x" aria-label="Close">&times;</button></form><h3 id="dlg-0-t" data-i18n="desertBird.dlg0h">Autel: supported drones</h3><div class="db-model"><img src="images/desert-bird/drones/evo-max-4t.webp" alt="EVO Max 4T" onerror="this.remove()"><b>EVO Max 4T</b><span class="db-status db-status--ok">Supported</span></div><div class="db-model"><img src="images/desert-bird/drones/evo-max-4n.webp" alt="EVO Max 4N" onerror="this.remove()"><b>EVO Max 4N</b><span class="db-status db-status--ok">Supported</span></div><p data-i18n="desertBird.dlg0p">Connects over your local network. No cloud account.</p></dialog><dialog class="db-dialog" id="dlg-1" aria-labelledby="dlg-1-t"><form method="dialog"><button class="db-dialog__x" aria-label="Close">&times;</button></form><h3 id="dlg-1-t" data-i18n="desertBird.dlg1h">DJI: supported drones</h3><div class="db-model"><b data-i18n="desertBird.dlg1soon">Coming soon</b><span class="db-status db-status--soon">Planned</span></div><p data-i18n="desertBird.dlg1p">Support is planned. Supported models will be listed here.</p></dialog>
+
+<section class="section"><div class="container"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.ai.eb">Detection and alerts</span><h2 data-i18n="desertBird.ai.h">AI flags it. You confirm it.</h2><p class="db-intro" data-i18n="desertBird.ai.p">Runs on the case. No video leaves it.</p></div>
+<div class="db-block db-block--flip reveal"><div class="db-block__text"><ul class="db-bullets" role="list"><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="desertBird.ai0">Detects people, vehicles, trucks and motorcycles</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/><circle cx="8" cy="10" r="1.6"/></svg><span data-i18n="desertBird.ai4">Model trained on real drone footage: built for oblique angles and small, distant targets</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="desertBird.ai1">Every alert: snapshot and map pin</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15M1 6.13L16 6a2 2 0 0 1 2 2v23"/></svg><span data-i18n="desertBird.ai2">Alert zones: only the ground that matters</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><span data-i18n="desertBird.ai3">No alert flood: one contact, one alert</span></li></ul></div><div class="db-block__media"><figure class="db-fig" style="aspect-ratio:4/3"><img src="images/desert-bird/detection-alert.webp" alt="Detection alert showing the snapshot of a detected person with Confirm and Dismiss buttons, and detection boxes on the live feed" loading="lazy" onerror="this.onerror=null;this.classList.add('is-ph');this.src='images/desert-bird/placeholders/img-06.webp'"><figcaption class="db-fig__tag"><b>IMG-06</b> detection-alert.webp &middot; Close-up of a detection alert with its snapshot, Confirm and Dismiss, and boxes on the feed.</figcaption></figure></div></div>
+</div></section>
+
+<section class="section section--dark db-tasks"><div class="db-tasks__bg" aria-hidden="true"><span class="db-fig__tag"><b>IMG-10</b> drone-in-flight.webp &middot; Product photo of the Autel drone in flight over open terrain, no people or sensitive places visible.</span></div><div class="container db-tasks__in"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.task.eb">Autonomous tasking</span><h2 data-i18n="desertBird.task.h">Draw the area. The drone flies the sortie.</h2><p class="db-intro" data-i18n="desertBird.task.p">One case, up to 4 drones, each tasked independently.</p></div>
+<div class="db-block reveal"><div class="db-block__text"><ul class="db-bullets" role="list"><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><path d="M8 2v16M16 6v16"/></svg><span data-i18n="desertBird.task0">Area Search: full coverage, flown automatically</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-i18n="desertBird.task1">Stationary Look: hold overwatch on a point</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span data-i18n="desertBird.task2">Where, how, go: three steps</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-i18n="desertBird.task4">Adjust the plan live: altitude, speed, route</span></li><li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span data-i18n="desertBird.task3">Pause, Return Home, hold-to-stop. Safe by design</span></li></ul></div>
+<div class="db-block__media"><figure class="db-fig" style="aspect-ratio:16/10"><img src="images/desert-bird/area-search.webp" alt="New Task window on the How step with the drawn area, planned route with start point and arrows, and the flight time estimate" loading="lazy" onerror="this.onerror=null;this.classList.add('is-ph');this.src='images/desert-bird/placeholders/img-07.webp'"><figcaption class="db-fig__tag"><b>IMG-07</b> area-search.webp &middot; New Task on step 2: area, planned route with S and arrows, flight time estimate.</figcaption></figure></div></div>
+</div></section>
+
+<section class="section"><div class="container"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.hw.eb">The hardware</span><h2 data-i18n="desertBird.hw.h">Built to deploy. Built to last.</h2><p class="db-intro" data-i18n="desertBird.hw.p">One rugged case holds everything the operator needs: three screens, the keyboard, and the battery that keeps it running.</p></div>
+<div class="db-blocks">
+<div class="db-block reveal"><div class="db-block__text"><h3 data-i18n="desertBird.hw0.h">Opens into a full command post</h3><ul class="db-bullets" role="list">
+<li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="desertBird.hw0b0">Three built-in screens, ready the moment the case opens</span></li>
+<li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg><span data-i18n="desertBird.hw0b1">Built-in keyboard and trackpad: no separate peripherals to carry</span></li>
+<li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-i18n="desertBird.hw0b2">Internal battery: up to 4 hours of continuous operation</span></li>
+</ul></div><div class="db-block__media"><figure class="db-fig db-fig--photo" style="aspect-ratio:4/3"><img src="images/desert-bird/specs-photo-1.webp" alt="The Desert Bird case, open with all three screens showing live content"></figure></div></div>
+<div class="db-block db-block--flip reveal"><div class="db-block__text"><h3 data-i18n="desertBird.hw1.h">Packs down in seconds</h3><ul class="db-bullets" role="list">
+<li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="desertBird.hw1b0">Closes into one rugged case for transport, carried by the handle</span></li>
+<li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg><span data-i18n="desertBird.hw1b1">Charging ports on each side, for fast turnover between missions</span></li>
+<li><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-i18n="desertBird.hw1b2">One sealed unit: no loose cables or screens to pack separately</span></li>
+</ul></div><div class="db-block__media"><figure class="db-fig db-fig--photo" style="aspect-ratio:4/3"><img src="images/desert-bird/specs-photo-2.webp" alt="The Desert Bird case, closed for transport, showing the carry handle and charging ports"></figure></div></div>
+</div>
+</div></section>
+<section class="section"><div class="container"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.rec.eb">Record and report</span><h2 data-i18n="desertBird.rec.h">Every second recorded. Every event on the record.</h2></div>
+<div class="db-switch reveal" role="tablist" aria-label="Record and report features">
+<div class="db-switch__list">
+<button type="button" class="db-switch__item" role="tab" aria-selected="true" aria-controls="recmedia-0" data-switch="rec" data-switch-target="0"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.rec0t">24/7 recording</h3><p data-i18n="desertBird.rec0d">Every channel, from the moment a mission opens.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="recmedia-1" data-switch="rec" data-switch-target="1"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.rec1t">Event clips</h3><p data-i18n="desertBird.rec1d">Clip, snapshot and log entry, saved automatically.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="recmedia-2" data-switch="rec" data-switch-target="2"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.rec2t">Instant replay</h3><p data-i18n="desertBird.rec2d">Right-click any feed. Or scrub the timeline.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="recmedia-3" data-switch="rec" data-switch-target="3"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.rec3t">Excel log</h3><p data-i18n="desertBird.rec3d">Full log with snapshots.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="recmedia-4" data-switch="rec" data-switch-target="4"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.rec4t">Mission summary PDF</h3><p data-i18n="desertBird.rec4d">An after-action report in one click.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="recmedia-5" data-switch="rec" data-switch-target="5"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.rec5t">Field-proof</h3><p data-i18n="desertBird.rec5d">Up to 4 hours on the internal battery. Power loss? The mission is restored.</p></span></button>
+</div>
+<div class="db-switch__media">
+<figure class="db-fig" id="recmedia-0" role="tabpanel" style="aspect-ratio:4/3"><img src="images/desert-bird/recording-247.webp" alt="24/7 recording status on the command screen" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-11</b> recording-247.webp &middot; Screenshot showing the 24/7 recording indicator across all channels.</figcaption></figure>
+<figure class="db-fig" id="recmedia-1" role="tabpanel" hidden style="aspect-ratio:4/3"><img src="images/desert-bird/event-clips.webp" alt="An exported event clip with its snapshot and log entry" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-12</b> event-clips.webp &middot; An event clip, its snapshot, and the matching log entry.</figcaption></figure>
+<figure class="db-fig" id="recmedia-2" role="tabpanel" hidden style="aspect-ratio:4/3"><img src="images/desert-bird/instant-replay.webp" alt="Timeline scrub bar used for instant replay" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-13</b> instant-replay.webp &middot; Right-click replay menu and the timeline scrub bar.</figcaption></figure>
+<figure class="db-fig" id="recmedia-3" role="tabpanel" hidden style="aspect-ratio:4/3"><img src="images/desert-bird/excel-log.webp" alt="Exported Excel operational log with snapshots" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-14</b> excel-log.webp &middot; The exported Excel log, with snapshots in the rows.</figcaption></figure>
+<figure class="db-fig" id="recmedia-4" role="tabpanel" hidden style="aspect-ratio:4/3"><img src="images/desert-bird/mission-summary.webp" alt="First page of a mission summary PDF showing overview numbers and an events table with snapshots" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-15</b> mission-summary.webp &middot; First page of a mission summary PDF from a demo mission: overview numbers and events with snapshots.</figcaption></figure>
+<figure class="db-fig" id="recmedia-5" role="tabpanel" hidden style="aspect-ratio:4/3"><img src="images/desert-bird/field-proof.webp" alt="Mission recovery prompt after an unexpected power loss" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-16</b> field-proof.webp &middot; The resume-mission prompt shown after an unexpected power loss.</figcaption></figure>
+</div>
+</div>
+</div></section>
+
+<section class="section section--grey"><div class="container"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.op.eb">Built for the operator</span><h2 data-i18n="desertBird.op.h">Made for long shifts and night operations.</h2></div>
+<div class="db-switch reveal" role="tablist" aria-label="Operator comfort features">
+<div class="db-switch__list">
+<button type="button" class="db-switch__item" role="tab" aria-selected="true" aria-controls="opmedia-0" data-switch="op" data-switch-target="0"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.op0t">Light, dark or night mode</h3><p data-i18n="desertBird.op0d">Switch on demand. Night mode runs red-only to preserve night vision.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="opmedia-1" data-switch="op" data-switch-target="1"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.op1t">Keyboard first</h3><p data-i18n="desertBird.op1d">A shortcut for every common action.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="opmedia-2" data-switch="op" data-switch-target="2"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.op4t">Everything in one place</h3><p data-i18n="desertBird.op4d">Video, map, alerts and tasking in a single system. No switching between apps.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="opmedia-3" data-switch="op" data-switch-target="3"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.op2t">English and Hebrew</h3><p data-i18n="desertBird.op2d">Full right-to-left layout.</p></span></button>
+<button type="button" class="db-switch__item" role="tab" aria-selected="false" aria-controls="opmedia-4" data-switch="op" data-switch-target="4"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="db-switch__text"><h3 data-i18n="desertBird.op3t">Safe controls</h3><p data-i18n="desertBird.op3d">Critical actions ask first. Map changes can be undone.</p></span></button>
+</div>
+<div class="db-switch__media">
+<figure class="db-fig" id="opmedia-0" role="tabpanel" style="aspect-ratio:16/9"><img src="images/desert-bird/night-mode.webp" alt="The case in a dark room with night mode on, every screen in red only" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-17</b> night-mode.webp &middot; Photo of the case in a dark room with night mode on, all screens red only.</figcaption></figure>
+<figure class="db-fig" id="opmedia-1" role="tabpanel" hidden style="aspect-ratio:16/9"><img src="images/desert-bird/keyboard-shortcuts.webp" alt="Keyboard shortcut cheat sheet overlay" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-18</b> keyboard-shortcuts.webp &middot; The on-screen shortcut cheat sheet.</figcaption></figure>
+<figure class="db-fig" id="opmedia-2" role="tabpanel" hidden style="aspect-ratio:16/9"><img src="images/desert-bird/one-system.webp" alt="Video, map, alerts and tasking together in one interface" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-19</b> one-system.webp &middot; Video, map, alerts and tasking together in one interface.</figcaption></figure>
+<figure class="db-fig" id="opmedia-3" role="tabpanel" hidden style="aspect-ratio:16/9"><img src="images/desert-bird/hebrew-rtl.webp" alt="The interface shown in Hebrew with a right-to-left layout" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-20</b> hebrew-rtl.webp &middot; The interface in Hebrew, full right-to-left layout.</figcaption></figure>
+<figure class="db-fig" id="opmedia-4" role="tabpanel" hidden style="aspect-ratio:16/9"><img src="images/desert-bird/safe-controls.webp" alt="Confirmation prompt shown before a critical action" loading="lazy" onerror="this.remove()"><figcaption class="db-fig__tag"><b>IMG-21</b> safe-controls.webp &middot; The confirmation prompt shown before a critical action.</figcaption></figure>
+</div>
+</div>
+</div></section>
+
+<section class="section"><div class="container"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.sec.eb">Mission sets</span><h2 data-i18n="desertBird.sec.h">Built for every mission set</h2></div>
+<div class="db-bento reveal-stagger"><a href="general-surveillance.html" class="db-mission db-mission--s"><img src="images/desert-bird/missions/general-surveillance.webp" alt="A surveillance drone flying over hills" loading="lazy"><div class="db-mission__body"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3 data-i18n="desertBird.sec0t">General Surveillance</h3><p data-i18n="desertBird.sec0d">Perimeter, site and border overwatch</p></div></a><a href="search-and-rescue.html" class="db-mission db-mission--s"><img src="images/desert-bird/missions/search-and-rescue.webp" alt="Rescue helicopter flying over mountains" loading="lazy"><div class="db-mission__body"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/></svg></span><h3 data-i18n="desertBird.sec1t">Search and Rescue</h3><p data-i18n="desertBird.sec1d">Land, urban, collapse and maritime</p></div></a><a href="disasters-and-emergencies.html" class="db-mission db-mission--s"><img src="images/desert-bird/missions/disasters.webp" alt="Wildfire smoke rising over a ridge at dusk" loading="lazy"><div class="db-mission__body"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><h3 data-i18n="desertBird.sec2t">Disasters and Emergencies</h3><p data-i18n="desertBird.sec2d">Rapid situational awareness</p></div></a><a href="territory-defense.html" class="db-mission db-mission--s"><img src="images/desert-bird/missions/territory-defense.webp" alt="A battle tank driving on a dirt road" loading="lazy"><div class="db-mission__body"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></svg></span><h3 data-i18n="desertBird.sec3t">Territory Defense</h3><p data-i18n="desertBird.sec3d">Early warning, tracking</p></div></a><a href="public-security.html" class="db-mission db-mission--s"><img src="images/desert-bird/missions/public-security.webp" alt="Aerial view of a crowded city square" loading="lazy"><div class="db-mission__body"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span><h3 data-i18n="desertBird.sec4t">Public Security</h3><p data-i18n="desertBird.sec4d">Events, crowds and urban areas</p></div></a><a href="intelligence-missions.html" class="db-mission db-mission--s"><img src="images/usecases/intelligence-missions.jpg" alt="Command room with live video and map screens" loading="lazy"><div class="db-mission__body"><span class="db-badge"><svg class="db-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3 data-i18n="desertBird.sec5t">Intelligence Missions</h3><p data-i18n="desertBird.sec5d">Live feeds, AI detection, shared map</p></div></a></div></div></section>
+
+
+<section class="section section--grey"><div class="container"><div class="section-header reveal "><span class="eyebrow" data-i18n="desertBird.spec.eb">Technical specifications</span><h2 data-i18n="desertBird.spec.h">Under the hood</h2><p class="db-intro" data-i18n="desertBird.spec.p">A local-first system: video, AI, maps and drone control all run on the case itself.</p></div>
+<div class="db-specs__layout"><table class="db-specs reveal"><tbody><tr><th data-i18n="desertBird.sp0t">Platform</th><td data-i18n="desertBird.sp0d">Tactical rugged case with three screens, supplied by us, running the Desert Bird Windows application</td></tr><tr><th data-i18n="desertBird.sp1t">Displays</th><td data-i18n="desertBird.sp1d">Up to 3 operator screens plus 1 broadcast display, assigned per window</td></tr><tr><th data-i18n="desertBird.spwt">Weight</th><td data-i18n="desertBird.spwd">[PLACEHOLDER: client to provide]</td></tr><tr><th data-i18n="desertBird.spdt">Dimensions</th><td data-i18n="desertBird.spdd">[PLACEHOLDER: client to provide]</td></tr><tr><th data-i18n="desertBird.sppt">Power</th><td data-i18n="desertBird.sppd">Internal battery, up to 4 hours of continuous operation. [PLACEHOLDER: client to provide input voltage and draw]</td></tr><tr><th data-i18n="desertBird.spet">Environmental</th><td data-i18n="desertBird.sped">[PLACEHOLDER: client to provide IP rating, operating temperature, shock/vibration]</td></tr><tr><th data-i18n="desertBird.spst">Scope</th><td data-i18n="desertBird.spsd">Each Desert Bird case operates independently and commands up to 4 drones at once. No cross-unit networking at this time</td></tr><tr><th data-i18n="desertBird.sp2t">Video channels</th><td data-i18n="desertBird.sp2d">4 simultaneous live channels</td></tr><tr><th data-i18n="desertBird.sp3t">Video sources</th><td data-i18n="desertBird.sp3d">HDMI/USB video capture devices &middot; Autel drones over the local network (EVO Max 4N) &middot; DJI support planned</td></tr><tr><th data-i18n="desertBird.sp4t">Drone connection</th><td data-i18n="desertBird.sp4d">Built-in local server for the drone's remote controller. No cloud account or internet needed</td></tr><tr><th data-i18n="desertBird.sp5t">Drone telemetry</th><td data-i18n="desertBird.sp5d">Position, heading, altitude, speed and camera direction. Telemetry can also be read from an on-video code on other drones</td></tr><tr><th data-i18n="desertBird.sp6t">AI detection</th><td data-i18n="desertBird.sp6d">RF-DETR object detection model running locally with GPU acceleration (NVIDIA CUDA) &middot; humans, vehicles, trucks, motorcycles &middot; smoothing and motion tracking between frames</td></tr><tr><th data-i18n="desertBird.sp7t">Alerts</th><td data-i18n="desertBird.sp7d">Per-channel sensitivity, detection regions, map alert zones, repeat control, voice and beep sounds</td></tr><tr><th data-i18n="desertBird.sp8t">Autonomous missions</th><td data-i18n="desertBird.sp8d">Area Search and Stationary Look, generated as standard drone mission files (WPML/KMZ) &middot; altitude, speed, line spacing, direction, return altitude, finish action, camera angle, turn mode, obstacle avoidance</td></tr><tr><th data-i18n="desertBird.sp9t">Recording</th><td data-i18n="desertBird.sp9d">24/7 segmented recording on every channel &middot; hardware encoding (NVIDIA, Intel, AMD) with H.264 / HEVC &middot; MP4 or MKV &middot; 15, 30, 60 or 120 minute files</td></tr><tr><th data-i18n="desertBird.sp10t">Maps</th><td data-i18n="desertBird.sp10d">Offline GeoPackage maps &middot; WGS84 and UTM coordinates &middot; metric and imperial units</td></tr><tr><th data-i18n="desertBird.sp11t">Exports</th><td data-i18n="desertBird.sp11d">Event video clips &middot; Excel operational log with snapshots &middot; mission summary PDF &middot; map image</td></tr><tr><th data-i18n="desertBird.sp12t">Reliability</th><td data-i18n="desertBird.sp12d">Crash-safe database, mission recovery after power loss, automatic reconnection of video feeds, automatic storage cleanup</td></tr><tr><th data-i18n="desertBird.sp13t">Languages</th><td data-i18n="desertBird.sp13d">English and Hebrew (full right-to-left)</td></tr></tbody></table><div class="db-specs__photos reveal"><figure class="db-fig db-fig--photo" style="aspect-ratio:4/3"><img src="images/desert-bird/specs-photo-1.webp" alt="The Desert Bird case, open with all three screens showing live content"></figure><figure class="db-fig db-fig--photo" style="aspect-ratio:4/3"><img src="images/desert-bird/specs-photo-2.webp" alt="The Desert Bird case, closed for transport, showing the carry handle and charging ports"></figure></div></div>
+
+<section class="section section--grey"><div class="container db-faq"><div class="section-header reveal"><span class="eyebrow" data-i18n="desertBird.faq.eb">FAQ</span><h2 data-i18n="desertBird.faq.h">Questions before you bring this to your team</h2></div>
+<div class="faq reveal">
+<div class="faq-item"><h3><button class="faq-item__question" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1"><span data-i18n="desertBird.faq.q1">Does this replace our current drone or controller?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1"><p data-i18n="desertBird.faq.a1">No. Desert Bird sits alongside the drones and controllers you already operate. Plug a video feed in over HDMI with no change to your fleet, or connect a supported drone directly for full control.</p></div></div>
+<div class="faq-item"><h3><button class="faq-item__question" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2"><span data-i18n="desertBird.faq.q2">Can one case run more than one drone at a time?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2"><p data-i18n="desertBird.faq.a2">Yes. A single Desert Bird case commands, records and tasks up to 4 drones at once. Each case operates independently; there is no cross-unit networking at this time.</p></div></div>
+<div class="faq-item"><h3><button class="faq-item__question" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3"><span data-i18n="desertBird.faq.q3">What training does an operator need?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER: client to fill in.]</p></div></div>
+<div class="faq-item"><h3><button class="faq-item__question" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4"><span data-i18n="desertBird.faq.q4">Can it integrate with our existing command and control system?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER: client to fill in.]</p></div></div>
+<div class="faq-item"><h3><button class="faq-item__question" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5"><span data-i18n="desertBird.faq.q5">Is the system export-controlled?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER: client to fill in.]</p></div></div>
+<div class="faq-item"><h3><button class="faq-item__question" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6"><span data-i18n="desertBird.faq.q6">What support and warranty come with the case?</span><svg class="faq-item__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="faq-item__answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6"><p data-i18n="desertBird.faq.answerPlaceholder">[PLACEHOLDER: client to fill in.]</p></div></div>
+</div>
+</div></section>
+
+<section class="section section--dark db-cta"><div class="container reveal"><h2 data-i18n="desertBird.cta.h">Put Desert Bird in your operation.</h2><p data-i18n="desertBird.cta.p">Talk to an operator who has run this watch.</p><div class="db-hero__ctas"><a href="contact.html" class="btn btn--white" data-i18n="desertBird.cta.demo2">Request a demo</a></div></div></section>
+</div>
+</main>
+
+  <!-- ============ Video Modal ============ -->
+  <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product overview video" data-i18n-aria-label="video.modalAria">
+    <div class="video-modal__inner">
+      <button class="video-modal__close" id="videoModalClose" type="button" aria-label="Close" data-i18n-aria-label="video.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <video class="video-modal__player" id="videoModalPlayer" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="images/logo.svg" alt="Kabarnit Pro-Tech" class="footer__logo" onerror="this.outerHTML='<span class=&quot;footer__logo-fallback&quot;>KABARNIT</span>'">
+        <p class="footer__tagline" data-i18n="footer.tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.products">Products</h4>
+        <ul class="footer__links">
+          <li><a href="desert-bird.html">Desert Bird</a></li>
+          <li><a href="orion.html">ORION</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.usecases">Use Cases</h4>
+        <ul class="footer__links">
+          <li><a href="general-surveillance.html">General Surveillance</a></li>
+          <li><a href="intelligence-missions.html">Intelligence Missions</a></li>
+          <li><a href="disasters-and-emergencies.html">Disasters and Emergencies</a></li>
+          <li><a href="search-and-rescue.html">Search and Rescue</a></li>
+          <li><a href="public-security.html">Public Security</a></li>
+          <li><a href="territory-defense.html">Territory Defense</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.company">Company</h4>
+        <ul class="footer__links">
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__heading" data-i18n="footer.contactHeading">Contact</h4>
+        <p class="footer__contact"><a href="mailto:info@kabarnitltd.com">info@kabarnitltd.com</a></p>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24V8.31zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.43 3.01 5.43 6.93V23h-4.52v-7.17c0-1.71-.03-3.91-2.38-3.91-2.39 0-2.75 1.86-2.75 3.78V23H8.34V8.31z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span data-i18n="footer.copyright">&copy; 2026 Kabarnit Pro-Tech Ltd. All rights reserved.</span>
+        <div class="footer__bottom-links">
+          <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <button class="footer__cookie-manage" data-cookie-manage-trigger type="button">Manage Cookies</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Accessibility Widget ============ -->
+  <div class="a11y-widget">
+    <button class="a11y-trigger" id="a11yTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" aria-label="Open accessibility options">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+    </button>
+    <div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-label="Accessibility" aria-hidden="true">
+      <div class="a11y-panel__header">
+        <span class="a11y-panel__title">Accessibility</span>
+        <button class="a11y-panel__close" id="a11yClose" type="button" aria-label="Close accessibility panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="a11y-panel__body">
+        <button class="a11y-option" type="button" data-a11y-toggle="bc" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span>
+          <span class="a11y-option__label">B&amp;C</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="contrastDark" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="a11y-option__label">Contrasts Dark</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="contrastWhite" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+          <span class="a11y-option__label">Contrasts White</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="stopMovement" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 13v-1.5a1.5 1.5 0 0 1 3 0V17a5 5 0 0 1-5 5h-2.5a5 5 0 0 1-4.2-2.28L6 16.5c-.5-.83-.24-1.9.6-2.4.77-.46 1.75-.28 2.32.42L10 16"/></svg></span>
+          <span class="a11y-option__label">Stop Movement</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="readableFont" aria-pressed="false">
+          <span class="a11y-option__icon">A</span>
+          <span class="a11y-option__label">Readable Font</span>
+        </button>
+        <button class="a11y-option" type="button" data-a11y-toggle="underlineLinks" aria-pressed="false">
+          <span class="a11y-option__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6"/><path d="M11 6l.9-.9a4 4 0 1 1 5.7 5.7l-2 2"/><path d="M13 18l-.9.9a4 4 0 1 1-5.7-5.7l2-2"/></svg></span>
+          <span class="a11y-option__label">Underline Links</span>
+        </button>
+        <div class="a11y-fontsize">
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--sm" type="button" data-a11y-fontsize="sm" aria-label="Small text size" aria-pressed="false">A</button>
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--md" type="button" data-a11y-fontsize="md" aria-label="Medium text size" aria-pressed="true">A</button>
+          <button class="a11y-fontsize__btn a11y-fontsize__btn--lg" type="button" data-a11y-fontsize="lg" aria-label="Large text size" aria-pressed="false">A</button>
+        </div>
+        <button class="a11y-cancel" id="a11yCancel" type="button">
+          <span class="a11y-option__icon a11y-option__icon--cancel">&times;</span>
+          <span>Cancel accessibility</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Cookie Consent ============ -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent" hidden>
+    <div class="cookie-banner__inner">
+      <p class="cookie-banner__text">We use cookies to improve your experience and analyze site traffic. Read our <a href="cookie-policy.html">Cookie Policy</a> to learn more.</p>
+      <div class="cookie-banner__actions">
+        <button class="btn btn--secondary cookie-banner__manage" id="cookieManageBtn" data-cookie-manage-trigger type="button">Manage Cookies</button>
+        <button class="btn btn--primary" id="cookieAcceptBtn" type="button">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cookie-modal" id="cookieModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Manage Cookies">
+    <div class="cookie-modal__overlay" id="cookieModalOverlay"></div>
+    <div class="cookie-modal__inner">
+      <div class="cookie-modal__header">
+        <h2>Manage Cookies</h2>
+        <button class="cookie-modal__close" id="cookieModalClose" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cookie-modal__body">
+        <p class="cookie-modal__intro">Choose which categories of cookies you allow. Necessary cookies are always active as they are required for the site to function.</p>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Necessary</span>
+            <span class="cookie-toggle cookie-toggle--locked" aria-hidden="true"><span class="cookie-toggle__dot"></span></span>
+          </div>
+          <p class="cookie-category__desc">Required for core site functionality, such as navigation and security. Cannot be disabled.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Functional</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="functional" aria-label="Functional cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Remember preferences such as language and display settings.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Analytics</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="analytics" aria-label="Analytics cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Help us understand how visitors use the site so we can improve it.</p>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category__head">
+            <span class="cookie-category__name">Marketing</span>
+            <button class="cookie-toggle" type="button" role="switch" aria-checked="false" data-cookie-category="marketing" aria-label="Marketing cookies"><span class="cookie-toggle__dot"></span></button>
+          </div>
+          <p class="cookie-category__desc">Used to deliver relevant advertising and measure campaign performance.</p>
+        </div>
+      </div>
+      <div class="cookie-modal__footer">
+        <button class="btn btn--secondary" id="cookieRejectBtn" type="button">Reject All</button>
+        <button class="btn btn--primary" id="cookieSaveBtn" type="button">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="js/navbar.js"></script>
+  <script src="js/scroll-reveal.js"></script>
+  <script src="js/faq.js"></script>
+  <script src="js/video.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/desert-bird.js"></script>
+</body>
+</html>

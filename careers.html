@@ -32,7 +32,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/reset.css">
@@ -44,13 +44,14 @@
   <link rel="stylesheet" href="css/rtl.css">
   <link rel="stylesheet" href="css/accessibility.css">
   <link rel="stylesheet" href="css/cookie-consent.css">
+  <link rel="stylesheet" href="css/tactical.css">
 </head>
 <body>
 
   <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
 
   <!-- ============ Navbar — transparent-to-solid on scroll ============ -->
-  <header class="navbar" id="navbar">
+  <header class="navbar navbar--on-dark" id="navbar">
     <div class="navbar__inner">
       <a href="index.html" class="navbar__logo" aria-label="Kabarnit Pro-Tech — Home" data-i18n-aria-label="nav.logoAria">
         <img src="images/logo.svg" alt="Kabarnit Pro-Tech" onerror="this.outerHTML='<span class=&quot;navbar__logo-fallback&quot;>KABARNIT</span>'">
@@ -63,11 +64,11 @@
             <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
           <div class="navbar__dropdown">
-            <a href="tacbird.html">
-              <img class="navbar__dropdown-thumb" src="images/tacbird/tacbird-logo.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
+            <a href="desert-bird.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/desert-bird-logo.webp" alt="" onerror="this.outerHTML='<span class=&quot;navbar__dropdown-thumb navbar__dropdown-thumb--placeholder&quot;>IMAGE</span>'">
               <span>
-                <span class="navbar__dropdown-name">TacBird</span>
-                <span class="navbar__dropdown-desc" data-i18n="nav.tacBirdDesc">Rugged C4I system</span>
+                <span class="navbar__dropdown-name">Desert Bird</span>
+                <span class="navbar__dropdown-desc" data-i18n="nav.desertBirdDesc">Tactical rugged C4I case</span>
               </span>
             </a>
             <a href="orion.html">
@@ -80,15 +81,15 @@
           </div>
         </li>
         <li class="has-dropdown">
-          <a href="tacbird.html#usecases" aria-haspopup="true"><span data-i18n="nav.usecases">Use Cases</span>
+          <a href="desert-bird.html#usecases" aria-haspopup="true"><span data-i18n="nav.usecases">Use Cases</span>
             <svg class="navbar__chevron" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </a>
           <div class="navbar__dropdown">
-            <a href="force-protection.html">
-              <img class="navbar__dropdown-thumb" src="images/usecases/force-protection.jpg" alt="">
+            <a href="general-surveillance.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/general-surveillance.webp" alt="">
               <span>
-                <span class="navbar__dropdown-name">Force Protection</span>
-                <span class="navbar__dropdown-desc">Perimeter watch, AI-flagged threats</span>
+                <span class="navbar__dropdown-name">General Surveillance</span>
+                <span class="navbar__dropdown-desc">Perimeter, site and border overwatch</span>
               </span>
             </a>
             <a href="intelligence-missions.html">
@@ -98,18 +99,32 @@
                 <span class="navbar__dropdown-desc">Live feeds, AI detection, shared map</span>
               </span>
             </a>
-            <a href="natural-disasters.html">
-              <img class="navbar__dropdown-thumb" src="images/usecases/natural-disasters.jpg" alt="">
+            <a href="disasters-and-emergencies.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/disasters.webp" alt="">
               <span>
-                <span class="navbar__dropdown-name">Natural Disasters</span>
-                <span class="navbar__dropdown-desc">Rapid aerial situational awareness</span>
+                <span class="navbar__dropdown-name">Disasters and Emergencies</span>
+                <span class="navbar__dropdown-desc">Rapid situational awareness</span>
               </span>
             </a>
-            <a href="missing-persons-search.html">
-              <img class="navbar__dropdown-thumb" src="images/usecases/missing-persons-search.jpg" alt="">
+            <a href="search-and-rescue.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/search-and-rescue.webp" alt="">
               <span>
-                <span class="navbar__dropdown-name">Missing Persons Search</span>
-                <span class="navbar__dropdown-desc">AI-assisted wide-area search</span>
+                <span class="navbar__dropdown-name">Search and Rescue</span>
+                <span class="navbar__dropdown-desc">Land, urban, collapse and maritime</span>
+              </span>
+            </a>
+            <a href="public-security.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/public-security.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Public Security</span>
+                <span class="navbar__dropdown-desc">Events, crowds, urban areas</span>
+              </span>
+            </a>
+            <a href="territory-defense.html">
+              <img class="navbar__dropdown-thumb" src="images/desert-bird/missions/territory-defense.webp" alt="">
+              <span>
+                <span class="navbar__dropdown-name">Territory Defense</span>
+                <span class="navbar__dropdown-desc">Early warning, tracking</span>
               </span>
             </a>
           </div>
@@ -132,17 +147,19 @@
         <li class="navbar__mobile-group">
           <span class="navbar__mobile-label" data-i18n="nav.systems">Systems</span>
           <ul class="navbar__mobile-sublist">
-            <li><a href="tacbird.html" class="navbar__mobile-sub">TacBird</a></li>
+            <li><a href="desert-bird.html" class="navbar__mobile-sub">Desert Bird</a></li>
             <li><a href="orion.html" class="navbar__mobile-sub">ORION</a></li>
           </ul>
         </li>
         <li class="navbar__mobile-group">
           <span class="navbar__mobile-label" data-i18n="nav.usecases">Use Cases</span>
           <ul class="navbar__mobile-sublist">
-            <li><a href="force-protection.html" class="navbar__mobile-sub">Force Protection</a></li>
+            <li><a href="general-surveillance.html" class="navbar__mobile-sub">General Surveillance</a></li>
             <li><a href="intelligence-missions.html" class="navbar__mobile-sub">Intelligence Missions</a></li>
-            <li><a href="natural-disasters.html" class="navbar__mobile-sub">Natural Disasters</a></li>
-            <li><a href="missing-persons-search.html" class="navbar__mobile-sub">Missing Persons Search</a></li>
+            <li><a href="disasters-and-emergencies.html" class="navbar__mobile-sub">Disasters and Emergencies</a></li>
+            <li><a href="search-and-rescue.html" class="navbar__mobile-sub">Search and Rescue</a></li>
+            <li><a href="public-security.html" class="navbar__mobile-sub">Public Security</a></li>
+            <li><a href="territory-defense.html" class="navbar__mobile-sub">Territory Defense</a></li>
           </ul>
         </li>
         <li><a href="about.html" data-i18n="nav.about">About</a></li>
@@ -156,7 +173,9 @@
   <main id="main-content" tabindex="-1">
 
     <!-- ============ Page Header — White ============ -->
-    <section class="page-header">
+    <section class="page-header page-header--tx">
+      <div class="tx-frame" aria-hidden="true"></div>
+      <div class="container tx-hudwrap" aria-hidden="true"><div class="tx-hud"><div><b>[ PAGE ]</b><span>CAREERS //</span></div><div><b>[ POSITIONS ]</b><span>OPEN //</span></div><div><b>[ STATUS ]</b><span>RECRUITING //</span></div></div></div>
       <div class="container">
         <span class="eyebrow fade-up" data-i18n="careers.header.eyebrow">Careers</span>
         <h1 class="fade-up" data-i18n="careers.header.title">Build What Matters.</h1>
@@ -256,23 +275,25 @@
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <span class="footer__logo-fallback">KABARNIT</span>
+        <img src="images/logo.svg" alt="Kabarnit Pro-Tech" class="footer__logo" onerror="this.outerHTML='<span class=&quot;footer__logo-fallback&quot;>KABARNIT</span>'">
         <p class="footer__tagline" data-i18n="footer.tagline">Kabarnit Ltd. specializes in the development of dedicated technological systems for the fields of defense, security, and operational intelligence gathering.</p>
       </div>
       <div>
         <h4 class="footer__heading" data-i18n="footer.products">Products</h4>
         <ul class="footer__links">
-          <li><a href="tacbird.html">TacBird</a></li>
+          <li><a href="desert-bird.html">Desert Bird</a></li>
           <li><a href="orion.html">ORION</a></li>
         </ul>
       </div>
       <div>
         <h4 class="footer__heading" data-i18n="footer.usecases">Use Cases</h4>
         <ul class="footer__links">
-          <li><a href="force-protection.html">Force Protection</a></li>
+          <li><a href="general-surveillance.html">General Surveillance</a></li>
           <li><a href="intelligence-missions.html">Intelligence Missions</a></li>
-          <li><a href="natural-disasters.html">Natural Disasters</a></li>
-          <li><a href="missing-persons-search.html">Missing Persons Search</a></li>
+          <li><a href="disasters-and-emergencies.html">Disasters and Emergencies</a></li>
+          <li><a href="search-and-rescue.html">Search and Rescue</a></li>
+          <li><a href="public-security.html">Public Security</a></li>
+          <li><a href="territory-defense.html">Territory Defense</a></li>
         </ul>
       </div>
       <div>
@@ -286,7 +307,7 @@
       </div>
       <div>
         <h4 class="footer__heading" data-i18n="footer.contactHeading">Contact</h4>
-        <p class="footer__contact"><a href="mailto:sales@kabarnitltd.com">sales@kabarnitltd.com</a></p>
+        <p class="footer__contact"><a href="mailto:info@kabarnitltd.com">info@kabarnitltd.com</a></p>
         <div class="footer__social">
           <a href="https://www.linkedin.com/company/kabarnit-pro-tech/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.31h4.52V23H.24V8.31zM8.34 8.31h4.33v2h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.43 3.01 5.43 6.93V23h-4.52v-7.17c0-1.71-.03-3.91-2.38-3.91-2.39 0-2.75 1.86-2.75 3.78V23H8.34V8.31z"/></svg>
@@ -312,13 +333,7 @@
   <!-- ============ Accessibility Widget ============ -->
   <div class="a11y-widget">
     <button class="a11y-trigger" id="a11yTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel" aria-label="Open accessibility options">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="10"/>
-        <circle cx="12" cy="8" r="1.4" fill="currentColor" stroke="none"/>
-        <path d="M6 10.3c2-.7 4-1 6-1s4 .3 6 1"/>
-        <path d="M12 9.3V13l-2.4 5.4"/>
-        <path d="M12 13l2.4 5.4"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
     </button>
     <div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="true" aria-label="Accessibility" aria-hidden="true">
       <div class="a11y-panel__header">
