@@ -4,11 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>
-    (function () {
-      var lang = localStorage.getItem('kabarnit-lang') || 'en';
-      document.documentElement.lang = lang === 'he' ? 'he' : 'en';
-      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
-    })();
+    /* English only: clear any stale Hebrew/RTL setting from the old language switcher */
+    try { localStorage.removeItem('kabarnit-lang'); } catch (e) {}
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
   </script>
   <script>
     (function () {
