@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Full-Width Navbar
+   Kabarnit Pro-Tech - Full-Width Navbar
    Transparent over the hero, solidifies to a blurred bar once scrolled.
    Pages with a dark photo hero add the `navbar--on-dark` modifier so nav
    text stays white until the bar solidifies; everything else defaults to
@@ -98,7 +98,7 @@
   color: #000;
 }
 
-/* Wayfinding — the current page stays visible even without a hover */
+/* Wayfinding - the current page stays visible even without a hover */
 .navbar__links a[aria-current="page"] {
   background: rgba(0, 0, 0, 0.06);
   font-weight: 600;
@@ -411,3 +411,26 @@
     padding: 16px var(--container-pad);
   }
 }
+
+/* "Use Cases" is a menu label, not a link: a button that only opens the dropdown */
+.navbar__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--grey-900);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: default;
+  transition: background var(--transition-hover), color var(--transition-hover);
+}
+.navbar__trigger:hover,
+.has-dropdown:focus-within > .navbar__trigger { background: rgba(0, 0, 0, 0.06); color: #000; }
+.navbar--on-dark:not(.scrolled) .navbar__trigger { color: rgba(255, 255, 255, 0.92); }
+.navbar--on-dark:not(.scrolled) .navbar__trigger:hover,
+.navbar--on-dark:not(.scrolled) .has-dropdown:focus-within > .navbar__trigger { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+.has-dropdown:hover .navbar__trigger .navbar__chevron { transform: rotate(180deg); }

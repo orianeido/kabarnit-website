@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Careers Page
+   Kabarnit Pro-Tech - Careers Page
    ========================================================================== */
 
 .page-header {
@@ -79,7 +79,7 @@
   flex-shrink: 0;
 }
 
-/* ---- CTA Band — Dark ---- */
+/* ---- CTA Band - Dark ---- */
 
 .careers-cta {
   background: var(--dark-navy);

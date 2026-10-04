@@ -294,7 +294,6 @@ a.db-drone--more:active{transform:scale(.97);transition:transform var(--transiti
 .db-hero__bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-6);flex-wrap:wrap}
 .db-hero__side{max-width:440px}
 .db-hero__sub{margin:0 0 var(--space-3);font-size:20px;line-height:1.4;color:#e9e9e6}
-.db-hero__sub::before{content:'';display:inline-block;width:11px;height:11px;background:#ececea;margin-right:16px}
 .db-hero__ctas{justify-content:flex-start}
 @media(max-width:768px){.db-hero__bottom{flex-direction:column;align-items:flex-start}.db-hero__title{max-width:none}}
 /* Plain icons (no background, frame or corners) replace the index numbers */
@@ -346,3 +345,27 @@ a.db-mission{text-decoration:none;color:inherit}
 .db-switch__text p{font-size:14px;color:var(--grey-500)}
 .db-switch__media{position:sticky;top:100px}
 @media(max-width:900px){.db-switch{grid-template-columns:1fr}.db-switch__media{position:static;order:-1}}
+
+/* Spec tabs */
+.db-specs__main{min-width:0}
+.db-tabs{display:flex;gap:4px;margin-bottom:var(--space-3);border-bottom:1px solid rgba(20,23,26,.25)}
+.db-tab{font:inherit;font-family:var(--font-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--grey-500);cursor:pointer;transition:color var(--transition-hover),border-color var(--transition-hover)}
+.db-tab:hover{color:var(--grey-900)}
+.db-tab[aria-selected="true"]{color:var(--grey-900);border-bottom-color:var(--accent-d)}
+.db-tab:focus-visible{outline:2px solid var(--accent-d);outline-offset:2px}
+@media(max-width:480px){.db-tab{padding:12px 14px;font-size:12px}}
+
+/* Downloads banner */
+.db-dl-wrap{padding-top:var(--space-6);padding-bottom:var(--space-6)}
+.db-dl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);padding:var(--space-5, 40px) var(--space-5, 40px);background:var(--dark-navy);border-radius:var(--radius-card)}
+.db-dl h2{color:#fff;font-size:clamp(24px,2.4vw,34px);margin:0 0 var(--space-1)}
+.db-dl p{color:rgba(255,255,255,.7);margin:0}
+.db-dl__btns{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.db-dl__btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.db-dl__btn::after{display:none}
+.db-dl__i{width:18px;height:18px;flex-shrink:0}
+.db-dl__btn.is-soon{opacity:.55;cursor:default;pointer-events:none}
+@media(max-width:768px){.db-dl{padding:var(--space-4) var(--space-3)}.db-dl__btns{flex-direction:column;width:100%}.db-dl__btn{justify-content:center}}
+.db-dl,.db-dl__btns{min-width:0}
+.db-dl__btn{max-width:100%;white-space:normal;text-align:center;height:auto;min-height:50px}
+@media(max-width:768px){.db-dl__btns{align-items:stretch}.db-dl__btn{width:100%}}

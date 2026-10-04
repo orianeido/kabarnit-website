@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Blog Page
+   Kabarnit Pro-Tech - Blog Page
    ========================================================================== */
 
-/* ---- Page header — white, clears the floating navbar ---- */
+/* ---- Page header - white, clears the floating navbar ---- */
 
 .page-header {
   padding: calc(var(--section-pad) + 64px) 0 var(--space-6);
@@ -82,7 +82,7 @@
   color: var(--grey-500);
 }
 
-/* ---- Subscribe CTA — dark ---- */
+/* ---- Subscribe CTA - dark ---- */
 
 .blog-cta {
   background: var(--dark-navy);
@@ -142,7 +142,7 @@
 .post__cta p{color:rgba(255,255,255,.75)}
 .post__cta p:last-child{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-3) 0 0}
 .post__cta .btn{text-decoration:none}
-.post__cta .btn--white{color:#14171a!important}
+.post__cta .btn--white{color:#fff!important}.post__cta .btn--white:hover{color:#14171a!important}
 .post__cta .btn--ghost-light{color:#fff!important}
 
 /* FAQ accordion */
@@ -155,3 +155,96 @@
 .faq-item__answer{max-height:0;overflow:hidden;opacity:0;transition:max-height var(--transition-hover),opacity var(--transition-hover)}
 .faq-item.open .faq-item__answer{opacity:1}
 .faq-item__answer p{padding-bottom:var(--space-3);margin:0}
+
+/* Comparison table in posts */
+.post__table-wrap{overflow-x:auto;margin:var(--space-3) 0 var(--space-4)}
+.post__table{width:100%;border-collapse:collapse;font-size:16px}
+.post__table th,.post__table td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--grey-200)}
+.post__table thead th{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-500);border-bottom:2px solid var(--grey-900)}
+.post__table tbody th{font-weight:600;color:var(--grey-900)}
+.post__table td{color:var(--grey-700)}
+.post__table tbody tr td:last-child{font-weight:600;color:var(--accent-d)}
+
+/* ---- Editorial layout: heading column left, text right ---- */
+.post{max-width:1240px}
+.post__lead{max-width:960px;margin-bottom:var(--space-6)}
+.post__lead p{font-size:21px;line-height:1.7;color:var(--grey-900)}
+.post__sec{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:var(--space-8);padding:var(--space-6) 0;border-top:1px solid rgba(20,23,26,.2)}
+.post__sec>h2{font-size:clamp(22px,2vw,30px);line-height:1.15;margin:0!important;position:sticky;top:110px;align-self:start}
+.post__sec-body{max-width:860px}
+.post__sec-body>*:first-child{margin-top:0}
+.post__sec-body p,.post__sec-body li{font-size:18px;line-height:1.75;color:var(--grey-700)}
+.post__sec-body h3{font-size:22px;font-weight:700;margin:var(--space-5, 40px) 0 var(--space-1);color:var(--grey-900)}
+.post__table-wrap{max-width:none}
+.post__table tbody tr td:last-child{background:rgba(79,98,68,.1)}
+.post__table thead th:last-child{color:var(--accent-d)}
+.post__table td,.post__table th{padding:16px 18px}
+.post__table td{text-align:center}
+.post__table thead th:nth-child(n+2){text-align:center}
+.tick{display:inline-flex;align-items:center;justify-content:center}
+.tick svg{width:30px;height:30px}
+.tick svg circle{stroke:none}
+.tick svg path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tick--yes svg circle{fill:#2e8b57}
+.tick--no svg circle{fill:#c9cdd1}
+.tick--no svg path{stroke:#6b7078}
+/* FAQ as cards */
+.post__sec .faq{display:flex;flex-direction:column;gap:12px}
+.post__sec .faq-item{border:1px solid rgba(20,23,26,.2);border-radius:var(--radius-card);background:#efefec;padding:0 var(--space-3)}
+.post__sec .faq-item__question{font-size:19px;padding:var(--space-3) 0}
+.post__sec .faq-item__answer p{font-size:17px;padding-bottom:var(--space-3)}
+.post__cta{margin-top:var(--space-6)}
+@media(max-width:900px){.post__sec{grid-template-columns:1fr;gap:var(--space-2)}.post__sec>h2{position:static}.post__lead p{font-size:19px}}
+
+/* ---- Section headings: above the text, sentence case, numbered ---- */
+.post__sec{display:block;padding:var(--space-6) 0 var(--space-4)}
+.post__sec>h2{position:static;text-transform:none;font-size:clamp(28px,2.8vw,40px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0 0 var(--space-3)!important;max-width:900px}
+.post__sec-body{max-width:960px}
+.post__sec-body h3{font-size:22px;letter-spacing:-.01em}
+
+/* Checklist table */
+.post__table--check td,.post__table--check th{text-align:left}
+.post__table--check .check__tick{width:56px;padding-right:0}
+.post__table--check tbody th{font-size:17px;width:34%}
+.post__table--check tbody td:last-child{background:rgba(79,98,68,.1);font-weight:400;color:var(--grey-900);font-size:16px}
+.post__table--check tbody tr td:last-child{font-weight:400;color:var(--grey-900)}
+.post__table--check thead th:nth-child(n+2){text-align:left}
+@media(max-width:700px){.post__table--check tbody th{width:auto}}
+
+/* Equal-height cards: date and Read link line up across the row */
+.blog-list__grid{align-items:stretch}
+.blog-post{display:flex;flex-direction:column;height:100%}
+.blog-post__body{display:flex;flex-direction:column;flex:1}
+.blog-post__meta{margin-top:auto}
+.blog-post__excerpt{margin-bottom:var(--space-3)}
+
+/* Brand strip: partner logo + drone image */
+.post__brand{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-4);margin:0 0 var(--space-3);padding:var(--space-3);background:#fff;border:1px solid rgba(20,23,26,.15);border-radius:var(--radius-card)}
+.post__brand figure{margin:0}
+.post__brand-logo img{height:64px;width:auto;display:block}
+.post__brand-drone{flex:1;min-width:240px;text-align:center}
+.post__brand-drone img{max-height:260px;width:auto;max-width:100%;margin:0 auto;display:block;object-fit:contain}
+.post__brand-drone figcaption{margin-top:var(--space-1);font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-500)}
+.post__brand{justify-content:space-between}
+.post__brand-drone{min-width:200px}
+.post__brand-drone img{max-height:220px}
+.post__meta{color:rgba(255,255,255,.82)!important}
+.post__meta a{color:#fff!important;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Image carousel ---- */
+.post__gallery[hidden]{display:none}
+.carousel{position:relative}
+.carousel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--radius-card)}
+.carousel__track::-webkit-scrollbar{display:none}
+.carousel__slide{flex:0 0 100%;scroll-snap-align:start;margin:0;aspect-ratio:16/9;background:#0b0e0c}
+.carousel__slide img{width:100%;height:100%;object-fit:cover;display:block}
+.carousel__btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(255,255,255,.5);background:rgba(11,14,12,.6);color:#fff;font-size:22px;line-height:1;cursor:pointer;border-radius:2px;transition:background var(--transition-hover)}
+.carousel__btn:hover{background:rgba(11,14,12,.9)}
+.carousel__btn:disabled{opacity:.3;cursor:default}
+.carousel__btn--prev{left:12px}.carousel__btn--next{right:12px}
+.carousel__dots{display:flex;gap:8px;justify-content:center;margin-top:var(--space-2)}
+.carousel__dot{width:28px;height:3px;border:0;padding:0;background:rgba(20,23,26,.25);cursor:pointer;position:relative}
+.carousel__dot::after{content:'';position:absolute;inset:-12px 0}
+.carousel__dot.is-active{background:var(--grey-900)}
+.post__source{font-size:15px;color:var(--grey-500)}
+@media(prefers-reduced-motion:reduce){.carousel__track{scroll-behavior:auto}}

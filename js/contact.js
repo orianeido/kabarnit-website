@@ -1,9 +1,12 @@
-/* Kabarnit Pro-Tech — Contact form validation + mailto submit (PRD Section 8)
+/* Kabarnit Pro-Tech - Contact form validation + mailto submit (PRD Section 8)
  * Validates required fields inline, then opens a pre-filled email to
  * info@kabarnitltd.com and shows an inline success message (no page reload).
  */
 
 (function () {
+  var topic = new URLSearchParams(location.search).get('topic');
+  var sel = document.getElementById('subject');
+  if (sel && topic) [].forEach.call(sel.options, function (o) { if (o.value.toLowerCase() === topic.toLowerCase()) sel.value = o.value; });
   var form = document.getElementById('contactForm');
   if (!form) return;
 
@@ -87,6 +90,9 @@
       company: document.getElementById('company').value.trim(),
       email: document.getElementById('email').value.trim(),
       phone: document.getElementById('phone').value.trim(),
+      role: document.getElementById('role').value.trim(),
+      orgType: document.getElementById('orgType').value,
+      country: document.getElementById('country').value.trim(),
       subject: document.getElementById('subject').value,
       message: document.getElementById('message').value.trim()
     };
@@ -96,16 +102,36 @@
       'Company: ' + data.company + '\n' +
       'Email: ' + data.email + '\n' +
       (data.phone ? 'Phone: ' + data.phone + '\n' : '') +
+      (data.role ? 'Role: ' + data.role + '\n' : '') +
+      (data.orgType ? 'Organisation type: ' + data.orgType + '\n' : '') +
+      (data.country ? 'Country: ' + data.country + '\n' : '') +
       '\n' + data.message;
 
-    var mailto = 'mailto:' + SALES_EMAIL +
-      '?subject=' + encodeURIComponent('[' + data.subject + '] ' + data.fullName + ' — ' + data.company) +
-      '&body=' + encodeURIComponent(body);
-
-    window.location.href = mailto;
-
-    // Inline success state, no page reload
     var success = document.getElementById('contactSuccess');
+    var subject = '[' + data.subject + '] ' + data.fullName + ' | ' + data.company;
+    var endpoint = form.dataset.endpoint;
+
+    // Backend mode: set data-endpoint on the form (e.g. a Formspree URL). Empty = mailto fallback.
+    if (endpoint) {
+      if (form.elements.website.value) return; // honeypot
+      var btn = form.querySelector('[type=submit]');
+      btn.disabled = true;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.assign({ _subject: subject }, data))
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        success.textContent = 'Thank you, your message was sent. We typically respond within 1 business day.';
+        success.hidden = false; form.reset();
+      }).catch(function () {
+        success.textContent = 'Sorry, the message could not be sent. Please email ' + SALES_EMAIL + ' directly.';
+        success.hidden = false;
+      }).then(function () { btn.disabled = false; });
+      return;
+    }
+
+    window.location.href = 'mailto:' + SALES_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     if (success) success.hidden = false;
     form.reset();
   });

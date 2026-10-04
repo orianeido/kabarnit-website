@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — Accessibility widget: vision/motion/reading toggles */
+/* Kabarnit Pro-Tech - Accessibility widget: vision/motion/reading toggles */
 
 (function () {
   var STORAGE_KEY = 'kabarnit-a11y';

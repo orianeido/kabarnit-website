@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — Position detail page: render role data + apply form (mailto submit) */
+/* Kabarnit Pro-Tech - Position detail page: render role data + apply form (mailto submit) */
 
 (function () {
   var SALES_EMAIL = 'info@kabarnitltd.com';
@@ -25,7 +25,7 @@
   if (!position) {
     if (notFoundEl) notFoundEl.hidden = false;
   } else {
-    document.title = position.title + ' — Careers — Kabarnit Pro-Tech';
+    document.title = position.title + ', Careers | Kabarnit Pro-Tech';
 
     var titleEl = document.getElementById('positionTitle');
     var locationEl = document.getElementById('positionLocation');
@@ -151,7 +151,7 @@
       (data.notes ? '\nNotes:\n' + data.notes : '');
 
     var mailto = 'mailto:' + SALES_EMAIL +
-      '?subject=' + encodeURIComponent('Job Application: ' + roleTitle + ' — ' + data.name) +
+      '?subject=' + encodeURIComponent('Job Application: ' + roleTitle + ' | ' + data.name) +
       '&body=' + encodeURIComponent(body);
 
     window.location.href = mailto;

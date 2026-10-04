@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — Stat count-up on scroll into view (PRD Section 9)
+/* Kabarnit Pro-Tech - Stat count-up on scroll into view (PRD Section 9)
    Usage: <span class="stat-number" data-count-to="120" data-suffix="+">0</span> */
 
 (function () {

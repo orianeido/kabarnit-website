@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Home Page (PRD Section 5)
+   Kabarnit Pro-Tech - Home Page (PRD Section 5)
    ========================================================================== */
 
-/* ---- Hero — Dark ---- */
+/* ---- Hero - Dark ---- */
 
 .hero {
   position: relative;
@@ -57,7 +57,7 @@
   flex-wrap: wrap;
 }
 
-/* ---- Partners Strip — Light ---- */
+/* ---- Partners Strip - Light ---- */
 
 .partners {
   padding: var(--space-6) 0;
@@ -120,7 +120,7 @@
   }
 }
 
-/* ---- Systems Showcase — Grey-50 ---- */
+/* ---- Systems Showcase - Grey-50 ---- */
 
 .systems__grid {
   display: grid;
@@ -198,7 +198,7 @@
   transform: translateX(4px);
 }
 
-/* ---- About Us — White ---- */
+/* ---- About Us - White ---- */
 
 .about__grid {
   display: grid;
@@ -232,7 +232,7 @@
   color: var(--grey-500);
 }
 
-/* ---- Blog Preview — Grey-50 ---- */
+/* ---- Blog Preview - Grey-50 ---- */
 
 .blog__grid {
   display: grid;

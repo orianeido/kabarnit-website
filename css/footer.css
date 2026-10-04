@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Footer (PRD Section 4)
+   Kabarnit Pro-Tech - Footer (PRD Section 4)
    ========================================================================== */
 
 .footer {
@@ -90,7 +90,7 @@
   margin-top: var(--space-3);
 }
 
-.footer__social a {
+.footer__social a, .footer__social span {
   display: flex;
   align-items: center;
   justify-content: center;

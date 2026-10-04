@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — FAQ accordion, single open at a time (PRD 6.8) */
+/* Kabarnit Pro-Tech - FAQ accordion, single open at a time (PRD 6.8) */
 
 (function () {
   var items = document.querySelectorAll('.faq-item');

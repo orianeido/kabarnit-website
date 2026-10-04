@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Legal Pages (Privacy Policy, Cookie Policy)
+   Kabarnit Pro-Tech - Legal Pages (Privacy Policy, Cookie Policy)
    ========================================================================== */
 
-/* ---- Page header — white, clears the floating navbar ---- */
+/* ---- Page header - white, clears the floating navbar ---- */
 
 .page-header {
   padding: calc(var(--section-pad) + 64px) 0 var(--space-6);

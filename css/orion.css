@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — ORION Page (PRD Section 7)
+   Kabarnit Pro-Tech - ORION Page (PRD Section 7)
    ========================================================================== */
 
-/* ---- Hero — dark ---- */
+/* ---- Hero - dark ---- */
 
 .orion-hero {
   position: relative;
@@ -85,7 +85,7 @@
   color: var(--grey-500);
 }
 
-/* ---- Core capabilities — 6 icon cards ---- */
+/* ---- Core capabilities - 6 icon cards ---- */
 
 .orion-caps__grid {
   display: grid;
@@ -109,7 +109,7 @@
   color: var(--grey-500);
 }
 
-/* ---- Training areas — terrain database ---- */
+/* ---- Training areas - terrain database ---- */
 
 .orion-areas__intro {
   max-width: 720px;
@@ -315,7 +315,7 @@
   font-size: 14px;
 }
 
-/* ---- Use cases — dark (same pattern as Desert Bird) ---- */
+/* ---- Use cases - dark (same pattern as Desert Bird) ---- */
 
 .orion-usecases__grid {
   display: grid;
@@ -374,7 +374,7 @@
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* ---- Demo CTA band — dark ---- */
+/* ---- Demo CTA band - dark ---- */
 
 .orion-cta {
   background: var(--dark-navy);
@@ -453,3 +453,76 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Tactical pass (matches Desert Bird / site-wide tactical language) ---- */
+.orion-hero__title{max-width:12ch}
+.orion-hero .db-accent{color:#b9c9b0}
+.orion-hero__sub{font-size:20px;color:#e9e9e6;max-width:560px}
+.orion-about__stat{border-top:1px solid rgba(20,23,26,.25);padding-top:var(--space-2)}
+.orion-about__stat-number{font-weight:600}
+.orion-about__stat-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.orion-cap__icon{color:var(--accent-d)}
+.orion-cap{border-top:2px solid var(--accent-d)}
+.orion-area .tag,.orion-team__tags .tag{font-family:var(--font-mono);letter-spacing:.08em;border:1px solid rgba(20,23,26,.3);background:transparent;color:var(--tx-ink)}
+.video-player,.orion-gallery__item,.orion-usecase,.orion-specs{border-radius:2px;box-shadow:none}
+.video-player{border:1px solid rgba(20,23,26,.35)}
+.orion-gallery__item{border:1px solid rgba(20,23,26,.2)}
+.orion-specs{background:#efefec;border-color:rgba(20,23,26,.25)}
+.orion-specs__row:nth-child(even){background:rgba(20,23,26,.05)}
+.orion-specs__name{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.orion-usecase{border:1px solid rgba(255,255,255,.16)}
+.orion-usecase__body h3{color:#ececea}
+.orion-cta{background:var(--dark-navy)}
+.orion-team__text{max-width:760px;margin-top:var(--space-2)}
+.orion-split{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--space-8);align-items:center}
+.orion-split__text h2:not(:first-child){margin-top:var(--space-6)}
+.orion-split__text .section-header{margin-bottom:var(--space-3)}
+.orion-areas__intro{margin-top:0}
+.orion-split__img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(20,23,26,.35)}
+@media(max-width:900px){.orion-split{grid-template-columns:1fr}}
+
+
+/* Capabilities switcher */
+.orion-switch{display:grid;grid-template-columns:1fr 1.2fr;gap:var(--space-6);align-items:start}
+.orion-switch__list{display:flex;flex-direction:column}
+.orion-switch__item{display:flex;gap:var(--space-2);text-align:left;font:inherit;color:#ececea;background:none;border:0;border-top:1px solid rgba(255,255,255,.2);padding:var(--space-3) 0;cursor:pointer;opacity:.55;transition:opacity var(--transition-hover)}
+.orion-switch__item:hover,.orion-switch__item[aria-selected="true"]{opacity:1}
+.orion-switch__item[aria-selected="true"]{border-top-color:var(--accent)}
+.orion-switch__item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.orion-switch__icon{flex:none;width:30px;height:30px;color:var(--accent)}
+.orion-switch__text h3{font-size:20px;color:#ececea;margin-bottom:4px}
+.orion-switch__text p{font-size:15px;color:rgba(255,255,255,.7);margin:0}
+.orion-switch__media{position:sticky;top:100px}
+.orion-switch__fig{margin:0;aspect-ratio:16/10;border:1px solid rgba(255,255,255,.2);overflow:hidden}
+.orion-switch__fig img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.orion-switch{grid-template-columns:1fr}.orion-switch__media{position:static;order:-1}}
+
+/* Supported drones: image cards */
+.orion-drones__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2)}
+.orion-drone{position:relative;min-height:420px;overflow:hidden;isolation:isolate;border:1px solid rgba(20,23,26,.3);display:flex;align-items:flex-end}
+.orion-drone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s var(--ease-spring)}
+.orion-drone::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,13,.05) 30%,rgba(5,8,13,.9))}
+.orion-drone:hover img{transform:scale(1.05)}
+.orion-drone__body{padding:var(--space-4);color:#fff}
+.orion-drone__tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b9c9b0}
+.orion-drone__body h3{color:#fff;font-size:clamp(24px,2.4vw,34px);margin:6px 0}
+.orion-drone__body p{color:rgba(255,255,255,.8);font-size:16px;max-width:46ch}
+@media(max-width:768px){.orion-drones__grid{grid-template-columns:1fr}.orion-drone{min-height:340px}}
+
+/* Missions */
+.orion-missions__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
+.orion-mission{position:relative;aspect-ratio:4/3;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;border:1px solid rgba(20,23,26,.3);text-decoration:none}
+.orion-mission img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s var(--ease-spring)}
+.orion-mission::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,13,.05) 30%,rgba(5,8,13,.9))}
+.orion-mission:hover img{transform:scale(1.05)}
+.orion-mission__body{padding:var(--space-3);color:#fff}
+.orion-mission__no{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:#b9c9b0}
+.orion-mission__body h3{color:#fff;font-size:clamp(19px,1.8vw,24px);margin:4px 0}
+.orion-mission__body p{color:rgba(255,255,255,.8);font-size:14px;margin:0}
+.orion-mission--more{background:var(--dark-navy);border-color:var(--accent-d)}
+.orion-mission--more::after{display:none}
+.orion-mission--more:hover{background:#151b17}
+.orion-mission__plus{display:block;font-family:var(--font-mono);font-size:56px;line-height:1;color:var(--accent);margin-bottom:var(--space-1)}
+@media(max-width:1024px){.orion-missions__grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.orion-missions__grid{grid-template-columns:1fr}.orion-mission{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.orion-drone img,.orion-mission img{transition:none}}

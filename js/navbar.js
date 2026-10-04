@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — Navbar: scroll shadow + mobile menu toggle (PRD Section 4) */
+/* Kabarnit Pro-Tech - Navbar: scroll shadow + mobile menu toggle (PRD Section 4) */
 
 (function () {
   var navbar = document.getElementById('navbar');

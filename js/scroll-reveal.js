@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — IntersectionObserver scroll reveals (PRD Section 9) */
+/* Kabarnit Pro-Tech - IntersectionObserver scroll reveals (PRD Section 9) */
 
 (function () {
   var targets = document.querySelectorAll('.reveal, .reveal-stagger');

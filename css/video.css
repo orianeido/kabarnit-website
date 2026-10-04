@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Product Overview Video (Inline Player + Modal)
+   Kabarnit Pro-Tech - Product Overview Video (Inline Player + Modal)
    ========================================================================== */
 
 .video-player {
@@ -73,7 +73,7 @@
   visibility: visible;
 }
 
-/* The player materializes as a surface arriving, not just a fade —
+/* The player materializes as a surface arriving, not just a fade -
    scale and opacity move together. */
 .video-modal__inner {
   position: relative;

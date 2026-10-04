@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — Global Typography, Base Elements, Utilities
+   Kabarnit Pro-Tech - Global Typography, Base Elements, Utilities
    ========================================================================== */
 
 body {
@@ -82,7 +82,7 @@ section[id],
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* ---- Eyebrow label — above every H2 (PRD 2.4) ---- */
+/* ---- Eyebrow label - above every H2 (PRD 2.4) ---- */
 
 .eyebrow {
   display: block;
@@ -154,7 +154,7 @@ section[id],
   transform: translateY(-1px);
 }
 
-/* Respond the instant the button is pressed, not on release — feedback
+/* Respond the instant the button is pressed, not on release - feedback
    starts immediately and settles faster than the hover motion. */
 .btn--primary:active,
 .btn--secondary:active,
@@ -235,7 +235,7 @@ section[id],
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Only clickable cards get press feedback — a card that isn't an
+/* Only clickable cards get press feedback - a card that isn't an
    affordance shouldn't react to a tap that does nothing. */
 a.card:active,
 button.card:active {

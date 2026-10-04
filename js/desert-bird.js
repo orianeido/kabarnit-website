@@ -40,3 +40,39 @@ document.querySelectorAll('[data-dialog]').forEach(function (b) {
     });
   });
 })();
+
+/* Specifications: Software / Case and hardware tabs (ARIA tabs, arrow keys). */
+(function () {
+  var tabs = document.querySelectorAll('[data-spec-tab]');
+  if (!tabs.length) return;
+  function show(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (n === null) return;
+      var target = tabs[(n + tabs.length) % tabs.length];
+      show(target); target.focus(); e.preventDefault();
+    });
+  });
+})();
+
+/* Downloads: a button whose file is not published yet shows "Coming soon" instead of a broken link. */
+(function () {
+  document.querySelectorAll('[data-download]').forEach(function (a) {
+    fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) throw new Error('missing');
+    }).catch(function () {
+      a.removeAttribute('href'); a.removeAttribute('download');
+      a.setAttribute('aria-disabled', 'true'); a.classList.add('is-soon');
+      a.querySelector('span').textContent += ' (coming soon)';
+    });
+  });
+})();

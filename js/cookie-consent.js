@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — Cookie consent banner + manage preferences modal */
+/* Kabarnit Pro-Tech - Cookie consent banner + manage preferences modal */
 
 (function () {
   var STORAGE_KEY = 'kabarnit-cookie-consent';

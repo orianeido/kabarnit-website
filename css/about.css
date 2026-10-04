@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — About Page
+   Kabarnit Pro-Tech - About Page
    ========================================================================== */
 
-/* ---- Page header — white, clears the floating navbar ---- */
+/* ---- Page header - white, clears the floating navbar ---- */
 
 .page-header {
   padding: calc(var(--section-pad) + 64px) 0 var(--space-6);
@@ -123,7 +123,7 @@
   object-fit: cover;
 }
 
-/* Featured leadership card — large photo, left-aligned text */
+/* Featured leadership card - large photo, left-aligned text */
 
 .about-member--featured {
   display: flex;
@@ -173,7 +173,7 @@
   color: var(--grey-500);
 }
 
-/* ---- CTA band — dark ---- */
+/* ---- CTA band - dark ---- */
 
 .about-cta {
   background: var(--dark-navy);

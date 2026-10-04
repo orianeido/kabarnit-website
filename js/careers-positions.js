@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — Open position data, keyed by URL slug (?role=) */
+/* Kabarnit Pro-Tech - Open position data, keyed by URL slug (?role=) */
 
 window.KABARNIT_POSITIONS = {
   'embedded-systems-engineer': {
@@ -6,7 +6,7 @@ window.KABARNIT_POSITIONS = {
     location: 'Israel · On-site',
     type: 'Full-time',
     summary: 'Design and integrate embedded hardware and firmware for our mobile surveillance and drone systems.',
-    about: "Desert Bird's command station and its connected sensors depend on tightly integrated embedded hardware and firmware. As our Embedded Systems Engineer, you'll own the low-level systems that keep video, power, and communications running reliably in the field — from board bring-up to the drivers that connect cameras, storage, and radios to our operational software.",
+    about: "Desert Bird's command station and its connected sensors depend on tightly integrated embedded hardware and firmware. As our Embedded Systems Engineer, you'll own the low-level systems that keep video, power, and communications running reliably in the field, from board bring-up to the drivers that connect cameras, storage, and radios to our operational software.",
     responsibilities: [
       'Design, bring up, and debug embedded hardware for field-deployed systems',
       'Develop and maintain firmware for video capture, power management, and communications interfaces',
@@ -27,7 +27,7 @@ window.KABARNIT_POSITIONS = {
     location: 'Israel · On-site',
     type: 'Full-time',
     summary: 'Develop and optimize real-time video processing and detection pipelines for field-deployed systems.',
-    about: "Our AI object detection pipeline — identifying humans, vehicles, trucks, motorcycles, and more in real time — runs directly on field hardware under real-world conditions. As our Computer Vision Engineer, you'll build and optimize the models and pipelines that turn raw video from Desert Bird and ORION into operationally useful, real-time detections.",
+    about: "Our AI object detection pipeline, identifying humans, vehicles, trucks, motorcycles, and more in real time, runs directly on field hardware under real-world conditions. As our Computer Vision Engineer, you'll build and optimize the models and pipelines that turn raw video from Desert Bird and ORION into operationally useful, real-time detections.",
     responsibilities: [
       'Develop, train, and optimize real-time object detection and tracking models',
       'Build efficient video processing pipelines that run reliably on embedded hardware',
@@ -48,7 +48,7 @@ window.KABARNIT_POSITIONS = {
     location: 'Israel · Field',
     type: 'Full-time',
     summary: 'Support deployment, training, and operational use of our systems with clients in the field.',
-    about: "Our systems are built from accumulated field experience, and that connection to real operational use doesn't stop at deployment. As a Field Operations Specialist, you'll work directly with clients to deploy, train on, and support Desert Bird and ORION in the field — making sure every system performs when it matters.",
+    about: "Our systems are built from accumulated field experience, and that connection to real operational use doesn't stop at deployment. As a Field Operations Specialist, you'll work directly with clients to deploy, train on, and support Desert Bird and ORION in the field, making sure every system performs when it matters.",
     responsibilities: [
       'Deploy and configure systems on-site for client operations',
       'Train operators on system use, from initial setup to advanced features',

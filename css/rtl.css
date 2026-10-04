@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kabarnit Pro-Tech — RTL overrides (Hebrew)
+   Kabarnit Pro-Tech - RTL overrides (Hebrew)
    Flexbox/grid direction already mirrors automatically with [dir="rtl"];
    this file only fixes hard-coded left/right and text-align values.
    ========================================================================== */

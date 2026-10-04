@@ -1,4 +1,4 @@
-/* Kabarnit Pro-Tech — ORION gallery lightbox: open, close, prev/next navigation */
+/* Kabarnit Pro-Tech - ORION gallery lightbox: open, close, prev/next navigation */
 
 (function () {
   var lightbox = document.getElementById('galleryLightbox');
