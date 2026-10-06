@@ -261,3 +261,21 @@ body.has-news .navbar{top:36px}
 .about-cta .btn--primary:hover,.careers-cta .btn--primary:hover,.orion-cta .btn--primary:hover,.blog-cta .btn--primary:hover,.hm-cta .btn--primary:hover{background:#fff;color:#14171a;border-color:#fff}
 .about-cta .btn--secondary,.careers-cta .btn--secondary,.orion-cta .btn--secondary,.blog-cta .btn--secondary{color:#fff;border-color:rgba(255,255,255,.4)}
 .about-cta .btn--secondary:hover,.careers-cta .btn--secondary:hover,.orion-cta .btn--secondary:hover,.blog-cta .btn--secondary:hover{background:#fff;color:#14171a}
+
+/* ==== Forms: square, outlined, mono labels; selects match inputs ==== */
+.form-field label{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-700)}
+.form-field label span{color:var(--accent-d)}
+.form-field input,.form-field select,.form-field textarea,
+.position-apply .form-field input,.position-apply .form-field select,.position-apply .form-field textarea{
+  -webkit-appearance:none;appearance:none;font-family:inherit;font-size:16px;line-height:1.2;
+  background:transparent;border:1px solid rgba(20,23,26,.4);border-radius:0;padding:0 16px;color:var(--grey-900)}
+.form-field input,.form-field select,.position-apply .form-field input:not([type="file"]),.position-apply .form-field select{height:52px}
+.form-field select{padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%2314171a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px}
+.form-field textarea,.position-apply .form-field textarea{padding:14px 16px;min-height:160px}
+.form-field input:hover,.form-field select:hover,.form-field textarea:hover{border-color:var(--grey-900)}
+.form-field input:focus-visible,.form-field select:focus-visible,.form-field textarea:focus-visible{outline:none;border-color:var(--grey-900);box-shadow:0 0 0 1px var(--grey-900)}
+.form-field.invalid input,.form-field.invalid textarea,.form-field.invalid select{border-color:#a4473f}
+.position-apply .form-field label{font-size:12px}
+
+/* Desktop: render at 90% (the site looked too large at 100%) */
+@media (min-width:1100px){html{zoom:.9}}

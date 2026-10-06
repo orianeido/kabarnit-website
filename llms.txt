@@ -3,25 +3,25 @@
 > Kabarnit Ltd. (trading as Kabarnit Pro-Tech) develops dedicated technology for defence, security and operational intelligence. Products: Desert Bird, a tactical rugged case with three built-in screens that commands and records up to four drones fully offline, and ORION, a drone operator training simulator. Founded by experienced operators. Based in Ashkelon, Israel. Contact: info@kabarnitltd.com
 
 ## Products
-- [Desert Bird](https://www.kabarnitltd.com/desert-bird.html): Tactical rugged case with three screens running the Desert Bird app. Commands and records up to 4 drones, on-device AI detection of people and vehicles (trained on drone footage), tactical map with offline maps, autonomous tasking (Area Search, Stationary Look), 24/7 recording, event clips and reports. No cloud or internet needed. Connects by HDMI (video only) or full integration with Autel EVO Max 4T and 4N over cable or Wi-Fi.
-- [ORION](https://www.kabarnitltd.com/orion.html): Drone simulation platform for training drone operators.
+- [Desert Bird](https://kabarnitltd.com/desert-bird): Tactical rugged case with three screens running the Desert Bird app. Commands and records up to 4 drones, on-device AI detection of people and vehicles (trained on drone footage), tactical map with offline maps, autonomous tasking (Area Search, Stationary Look), 24/7 recording, event clips and reports. No cloud or internet needed. Connects by HDMI (video only) or full integration with Autel EVO Max 4T and 4N over cable or Wi-Fi.
+- [ORION](https://kabarnitltd.com/orion): Drone simulation platform for training drone operators.
 
 ## Use cases
-- [General Surveillance](https://www.kabarnitltd.com/general-surveillance.html): Perimeter, site and border overwatch.
-- [Intelligence Missions](https://www.kabarnitltd.com/intelligence-missions.html): Live feeds, AI detection and a shared map.
-- [Disasters and Emergencies](https://www.kabarnitltd.com/disasters-and-emergencies.html): Rapid situational awareness.
-- [Search and Rescue](https://www.kabarnitltd.com/search-and-rescue.html): Wide-area search on land, urban, collapse and maritime.
-- [Territory Defense](https://www.kabarnitltd.com/territory-defense.html): Early warning and tracking.
-- [Public Security](https://www.kabarnitltd.com/public-security.html): Events, crowds and urban areas.
+- [General Surveillance](https://kabarnitltd.com/general-surveillance): Perimeter, site and border overwatch.
+- [Intelligence Missions](https://kabarnitltd.com/intelligence-missions): Live feeds, AI detection and a shared map.
+- [Disasters and Emergencies](https://kabarnitltd.com/disasters-and-emergencies): Rapid situational awareness.
+- [Search and Rescue](https://kabarnitltd.com/search-and-rescue): Wide-area search on land, urban, collapse and maritime.
+- [Territory Defense](https://kabarnitltd.com/territory-defense): Early warning and tracking.
+- [Public Security](https://kabarnitltd.com/public-security): Events, crowds and urban areas.
 
 ## Articles
-- [Desert Bird Now Integrates with Autel Drones](https://www.kabarnitltd.com/blog-autel-integration.html): What full Autel integration adds over an HDMI feed.
-- [Five Questions to Ask Before Buying a Field Command System](https://www.kabarnitltd.com/blog-five-questions-field-command-system.html): A buyer's checklist with Desert Bird's answers.
-- [Search and Rescue from the Air](https://www.kabarnitltd.com/blog-search-and-rescue-from-the-air.html): How a team covers a wide area faster.
+- [Desert Bird Now Integrates with Autel Drones](https://kabarnitltd.com/blog-autel-integration): What full Autel integration adds over an HDMI feed.
+- [Five Questions to Ask Before Buying a Field Command System](https://kabarnitltd.com/blog-five-questions-field-command-system): A buyer's checklist with Desert Bird's answers.
+- [Search and Rescue from the Air](https://kabarnitltd.com/blog-search-and-rescue-from-the-air): How a team covers a wide area faster.
 
 ## Company
-- [About](https://www.kabarnitltd.com/about.html): Team and story.
-- [Careers](https://www.kabarnitltd.com/careers.html): Open positions.
-- [Contact](https://www.kabarnitltd.com/contact.html): Request a demo or ask a question.
-- [Privacy Policy](https://www.kabarnitltd.com/privacy-policy.html)
-- [Cookie Policy](https://www.kabarnitltd.com/cookie-policy.html)
+- [About](https://kabarnitltd.com/about): Team and story.
+- [Careers](https://kabarnitltd.com/careers): Open positions.
+- [Contact](https://kabarnitltd.com/contact): Request a demo or ask a question.
+- [Privacy Policy](https://kabarnitltd.com/privacy-policy)
+- [Cookie Policy](https://kabarnitltd.com/cookie-policy)

@@ -1,6 +1,5 @@
 /* Kabarnit Pro-Tech - Contact form validation + mailto submit (PRD Section 8)
- * Validates required fields inline, then opens a pre-filled email to
- * info@kabarnitltd.com and shows an inline success message (no page reload).
+ * Validates required fields inline, then posts to /send-form.php (emails info@kabarnitltd.com), with a mailto fallback.
  */
 
 (function () {
@@ -108,31 +107,28 @@
       '\n' + data.message;
 
     var success = document.getElementById('contactSuccess');
-    var subject = '[' + data.subject + '] ' + data.fullName + ' | ' + data.company;
-    var endpoint = form.dataset.endpoint;
+    var btn = form.querySelector('[type=submit]');
+    var fd = new FormData();
+    fd.append('type', 'contact');
+    fd.append('name', data.fullName);
+    ['company', 'email', 'phone', 'role', 'orgType', 'country', 'subject', 'message'].forEach(function (k) { fd.append(k, data[k]); });
+    fd.append('_honey', form.elements._honey.value);
+    btn.disabled = true;
 
-    // Backend mode: set data-endpoint on the form (e.g. a Formspree URL). Empty = mailto fallback.
-    if (endpoint) {
-      if (form.elements.website.value) return; // honeypot
-      var btn = form.querySelector('[type=submit]');
-      btn.disabled = true;
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({ _subject: subject }, data))
-      }).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
+    fetch('/send-form.php', { method: 'POST', body: fd })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.error);
         success.textContent = 'Thank you, your message was sent. We typically respond within 1 business day.';
-        success.hidden = false; form.reset();
-      }).catch(function () {
-        success.textContent = 'Sorry, the message could not be sent. Please email ' + SALES_EMAIL + ' directly.';
         success.hidden = false;
-      }).then(function () { btn.disabled = false; });
-      return;
-    }
-
-    window.location.href = 'mailto:' + SALES_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    if (success) success.hidden = false;
-    form.reset();
+        form.reset();
+      })
+      .catch(function () {
+        // Fallback: open a pre-filled email if the form service is unreachable
+        window.location.href = 'mailto:' + SALES_EMAIL + '?subject=' + encodeURIComponent('[' + data.subject + '] ' + data.fullName + ' | ' + data.company) + '&body=' + encodeURIComponent(body);
+        success.textContent = 'We could not send the form, so we opened an email for you instead. You can also write to ' + SALES_EMAIL + '.';
+        success.hidden = false;
+      })
+      .then(function () { btn.disabled = false; });
   });
 })();

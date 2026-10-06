@@ -8,7 +8,7 @@
   var today = new Date().toISOString().slice(0, 10);
   var upcoming = EVENTS.filter(function (e) { return e.end >= today; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
   var past = EVENTS.filter(function (e) { return e.end < today; }).sort(function (a, b) { return a.start < b.start ? 1 : -1; });
-  var meet = 'contact.html?topic=Meeting';
+  var meet = '/contact?topic=Meeting';
 
   function card(ev, isPast) {
     return '<div class="events__card reveal">' +
@@ -30,7 +30,7 @@
   if (host) {
     if (!ev) host.hidden = true;
     else host.innerHTML = '<div class="container"><div class="section-header section-header--center reveal"><span class="eyebrow">Events</span><h2>Where to find us.</h2></div>' +
-      card(ev) + '<p class="events__all reveal"><a class="text-link" href="events.html">All events &rarr;</a></p></div>';
+      card(ev) + '<p class="events__all reveal"><a class="text-link" href="/events">All events &rarr;</a></p></div>';
   }
 
   // top bar

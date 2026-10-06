@@ -140,27 +140,28 @@
     };
 
     var roleTitle = position ? position.title : 'Open Position';
-
-    var body =
-      'Name: ' + data.name + '\n' +
-      'Email: ' + data.email + '\n' +
-      (data.phone ? 'Phone: ' + data.phone + '\n' : '') +
-      (data.linkedin ? 'LinkedIn: ' + data.linkedin + '\n' : '') +
-      (data.github ? 'GitHub: ' + data.github + '\n' : '') +
-      '\nResume: ' + data.resumeName + ' (please attach this file before sending)\n' +
-      (data.notes ? '\nNotes:\n' + data.notes : '');
-
-    var mailto = 'mailto:' + SALES_EMAIL +
-      '?subject=' + encodeURIComponent('Job Application: ' + roleTitle + ' | ' + data.name) +
-      '&body=' + encodeURIComponent(body);
-
-    window.location.href = mailto;
-
     var success = document.getElementById('applySuccess');
-    if (success) {
-      success.hidden = false;
-      success.querySelector('[data-resume-name]').textContent = data.resumeName;
-    }
-    form.reset();
+    var btn = form.querySelector('[type=submit]');
+
+    var fd = new FormData();
+    fd.append('type', 'apply');
+    fd.append('position', roleTitle);
+    ['name', 'email', 'phone', 'linkedin', 'github', 'notes'].forEach(function (k) { fd.append(k, data[k]); });
+    fd.append('resume', resumeFile);
+    fd.append('_honey', form.elements._honey.value);
+    btn.disabled = true;
+
+    fetch('/send-form.php', { method: 'POST', body: fd })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.error);
+        success.hidden = false;
+        success.querySelector('[data-resume-name]').textContent = data.resumeName;
+        form.reset();
+      })
+      .catch(function (err) {
+        setError('applyResume', (err && err.message && err.message.length < 80 ? err.message + ' ' : '') + 'Your application could not be sent. Please email ' + SALES_EMAIL + ' with your resume.');
+      })
+      .then(function () { btn.disabled = false; });
   });
 })();

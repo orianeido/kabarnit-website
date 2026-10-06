@@ -3,6 +3,7 @@
 # Crawlers that collect content to train AI models are not allowed.
 
 User-agent: *
+Disallow: /send-form.php
 Allow: /
 
 # AI search and answer engines: allowed (they cite and link back)
@@ -49,4 +50,4 @@ Disallow: /
 User-agent: Amazonbot
 Disallow: /
 
-Sitemap: https://www.kabarnitltd.com/sitemap.xml
+Sitemap: https://kabarnitltd.com/sitemap.xml
