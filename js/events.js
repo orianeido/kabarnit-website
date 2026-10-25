@@ -2,8 +2,7 @@
    Add an event here; it moves to "Past events" after its end date. Dates are YYYY-MM-DD. */
 (function () {
   var EVENTS = [
-    { name: 'UVID 2026', full: 'The 14th International Conference on Unmanned Systems', place: 'Expo Tel Aviv, Israel',
-      start: '2026-11-12', end: '2026-11-12', dateText: '12 Nov 2026', url: 'https://www.uvidtech.com', image: 'images/events/uvid-2026.webp' }
+    // { name: 'Event name', full: 'Full title', place: 'City, Country', start: '2027-01-01', end: '2027-01-03', dateText: '1-3 Jan 2027', url: 'https://example.com', image: 'images/events/event.webp' }
   ];
   var today = new Date().toISOString().slice(0, 10);
   var upcoming = EVENTS.filter(function (e) { return e.end >= today; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
