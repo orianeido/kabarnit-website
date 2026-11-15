@@ -16,6 +16,7 @@ RewriteRule ^ https://kabarnitltd.com%{REQUEST_URI} [L,R=301]
 RewriteRule ^home/?$ / [R=301,L]
 RewriteRule ^blank/?$ / [R=301,L]
 RewriteRule ^blank-1(/.*)?$ /desert-bird [R=301,L]
+RewriteRule ^position/?$ /careers [R=301,L]
 
 # /page.html and /index.html -> /page and /
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]

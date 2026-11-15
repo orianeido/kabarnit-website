@@ -21,7 +21,7 @@
 
 ## Company
 - [About](https://kabarnitltd.com/about): Team and story.
-- [Careers](https://kabarnitltd.com/careers): Open positions.
+- [Careers](https://kabarnitltd.com/careers): Working at Kabarnit.
 - [Contact](https://kabarnitltd.com/contact): Request a demo or ask a question.
 - [Privacy Policy](https://kabarnitltd.com/privacy-policy)
 - [Cookie Policy](https://kabarnitltd.com/cookie-policy)
